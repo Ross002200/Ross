@@ -51,7 +51,8 @@ test("asistanDongusu: araç sonucu tool_result olarak döner, geçmiş değişti
   assert.equal(r.durum,"tamam");assert.equal(r.cevap,"Bu ay Migros'a 750 ₺ harcadın.");
   assert.deepEqual(calisan,[["harcamalari_bul",{arama:"migros"}]]);
   assert.equal(r.yeni.length,3);assert.deepEqual(r.yeni[0].content[0],{type:"thinking",thinking:"",signature:"s"},"düşünme bloğu korunur");
-  assert.deepEqual(c.istekler[1].messages.at(-1),{role:"user",content:[{type:"tool_result",tool_use_id:"t1",content:'{"toplam":"750 ₺"}'}]});
+  assert.deepEqual(c.istekler[1].messages.at(-1),{role:"user",content:[{type:"tool_result",tool_use_id:"t1",content:'{"toplam":"750 ₺"}',cache_control:{type:"ephemeral"}}]});
+  assert.deepEqual(r.yeni[1],{role:"user",content:[{type:"tool_result",tool_use_id:"t1",content:'{"toplam":"750 ₺"}'}]},"saklanan sonuçta önbellek işareti yok");
   assert.equal(c.istekler[0].model,"claude-opus-5-5");assert.deepEqual(c.istekler[0].output_config,{effort:"low"});
   assert.equal(c.istekler[0].fallbacks,"default");assert.deepEqual(c.istekler[0].betas,["server-side-fallback-2026-07-01"]);
   assert.equal(c.istekler[0].tool_choice,undefined);
@@ -61,7 +62,7 @@ test("asistanDongusu: araç sonucu tool_result olarak döner, geçmiş değişti
 test("asistanDongusu: araç hatası is_error olur; tur sınırında tool_choice none; red", async () => {
   const c=sahte([{stop_reason:"tool_use",content:[{type:"tool_use",id:"a",name:"karne",input:{}},{type:"tool_use",id:"b",name:"varliklar",input:{}}],usage:u},metin("Tamam.")]);
   const r=await A.asistanDongusu({client:c,gecmis:soru,calistir:async ad=>{if(ad==="karne")throw new Error("Ay geçersiz.");return "{}";}});
-  assert.deepEqual(c.istekler[1].messages.at(-1).content,[{type:"tool_result",tool_use_id:"a",content:"Ay geçersiz.",is_error:true},{type:"tool_result",tool_use_id:"b",content:"{}"}]);
+  assert.deepEqual(c.istekler[1].messages.at(-1).content,[{type:"tool_result",tool_use_id:"a",content:"Ay geçersiz.",is_error:true},{type:"tool_result",tool_use_id:"b",content:"{}",cache_control:{type:"ephemeral"}}]);
   assert.equal(r.cevap,"Tamam.");
   const hep=sahte((p,n)=>p.tool_choice?metin("Eldeki bilgiyle: …"):arac("x"+n,"piyasa",{}));
   const s=await A.asistanDongusu({client:hep,gecmis:soru,calistir:async()=>"{}",maxTur:2});
@@ -69,4 +70,22 @@ test("asistanDongusu: araç hatası is_error olur; tur sınırında tool_choice 
   const red=await A.asistanDongusu({client:sahte([{stop_reason:"refusal",content:[],usage:u}]),gecmis:soru,calistir:async()=>"{}"});
   assert.equal(red.durum,"red");assert.match(red.cevap,/cevap veremiyorum/);
   await assert.rejects(A.asistanDongusu({client:sahte([new Error("ağ")]),gecmis:soru,calistir:async()=>"{}"}),/ağ/);
+});
+
+test("İnceleme: araç çağrısı ortasında kesilen cevap geçmişi bozmaz", async () => {
+  const c=sahte([{stop_reason:"max_tokens",content:[{type:"thinking",thinking:"",signature:"s"},{type:"tool_use",id:"k1",name:"karne",input:{}}],usage:u}]);
+  const r=await A.asistanDongusu({client:c,gecmis:soru,calistir:async()=>"{}"});
+  assert.match(r.cevap,/uzadı/);
+  assert.deepEqual(r.yeni.at(-1),{role:"user",content:[{type:"tool_result",tool_use_id:"k1",content:"Cevap yarıda kesildi.",is_error:true}]},"her tool_use'un sonucu var");
+  let p=0;const dur=sahte(()=>(++p,{stop_reason:"pause_turn",content:[{type:"text",text:"…"}],usage:u}));
+  await A.asistanDongusu({client:dur,gecmis:soru,calistir:async()=>"{}",maxTur:2}).catch(()=>{});
+  assert.ok(p<=5,"pause_turn sınırsız dönmez (en çok maxTur+3 istek): "+p);
+});
+test("İnceleme: son mesaj önbelleğe işaretlenir, saklanan geçmiş değişmez; sohbet boyutu sınırı", async () => {
+  const gecmis=JSON.parse(JSON.stringify(soru));const c=sahte([metin("Tamam.")]);
+  await A.asistanDongusu({client:c,gecmis,calistir:async()=>"{}"});
+  assert.deepEqual(c.istekler[0].messages.at(-1).content.at(-1).cache_control,{type:"ephemeral"});
+  assert.equal(gecmis[0].content[0].cache_control,undefined,"geçmiş nesnesi değiştirilmez");
+  assert.equal(A.sohbetDolu([{icerik_json:"x".repeat(A.SOHBET_BOYUT)}]),true);
+  assert.equal(A.sohbetDolu([{icerik_json:"x".repeat(1000)}]),false);
 });

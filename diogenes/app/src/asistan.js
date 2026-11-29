@@ -3,7 +3,11 @@
 import {Hata,tl} from "./core.js";
 import {katla} from "./dazai.js";
 
-export const MODEL="claude-opus-5-5",MAX_TUR=6,GUNLUK_SORU=50,SOHBET_TUR=40,MESAJ_MAX=1000;
+export const MODEL="claude-opus-5-5",MAX_TUR=6,GUNLUK_SORU=50,SOHBET_TUR=40,MESAJ_MAX=1000,SOHBET_BOYUT=300_000;
+// Saklanan sohbetin toplam JSON boyutu (yaklaşık 100 bin token) aşılınca yeni sohbet istenir: her soruda geçmiş yeniden gönderilir.
+export const sohbetDolu=satirlar=>satirlar.reduce((t,r)=>t+r.icerik_json.length,0)>=SOHBET_BOYUT;
+// Son mesajın son bloğuna önbellek işareti (kopya üzerinde; saklanan geçmiş değişmez). Böylece büyüyen geçmiş de önbellekten okunur.
+const onbellekli=ms=>{if(!ms.length)return ms;const s=ms.at(-1),c=Array.isArray(s.content)?s.content:[{type:"text",text:String(s.content)}];return [...ms.slice(0,-1),{...s,content:[...c.slice(0,-1),{...c.at(-1),cache_control:{type:"ephemeral"}}]}];};
 
 export const SISTEM=`Sen Diogenes'sin: Diyar'ın kişisel bütçe (zarf) ve piyasa asistanı. Türkçe, kısa (1-5 cümle) ve düz metinle cevap ver; markdown kullanma, gerekirse "- " ile kısa liste yap.
 Kurallar:
@@ -76,17 +80,20 @@ const SISTEM_BLOK=[{type:"text",text:SISTEM,cache_control:{type:"ephemeral"}}];
 // Araç döngüsü. Yeni mesajlar (asistan blokları değiştirilmeden, araç sonuçları tek mesajda) "yeni" içinde döner; çağıran saklar.
 // API hatası yukarı fırlatılır (o tur kaydedilmez). maxTur araç turundan sonra model yalnız metinle cevap verebilir (tool_choice none).
 export async function asistanDongusu({client,gecmis,calistir,maxTur=MAX_TUR}){
-  const yeni=[],kullanim={girdi:0,cikti:0};let tur=0;
+  const yeni=[],kullanim={girdi:0,cikti:0};let tur=0,adim=0;
   while(true){
-    const r=await client.beta.messages.create({model:MODEL,max_tokens:16000,system:SISTEM_BLOK,tools:ARACLAR,messages:[...gecmis,...yeni],
+    if(++adim>maxTur+3)return {yeni,cevap:"Cevap üretilemedi; soruyu daralt.",durum:"tamam",kullanim};
+    const r=await client.beta.messages.create({model:MODEL,max_tokens:16000,system:SISTEM_BLOK,tools:ARACLAR,messages:onbellekli([...gecmis,...yeni]),
       output_config:{effort:"low"},betas:["server-side-fallback-2026-07-01"],fallbacks:"default",...(tur>=maxTur?{tool_choice:{type:"none"}}:{})});
     const us=r.usage||{};
     kullanim.girdi+=(us.input_tokens||0)+(us.cache_read_input_tokens||0)+(us.cache_creation_input_tokens||0);kullanim.cikti+=us.output_tokens||0;
     if(r.stop_reason==="refusal")return {yeni,cevap:"Bu soruya cevap veremiyorum. Başka türlü sormayı dene.",durum:"red",kullanim};
     yeni.push({role:"assistant",content:r.content});
-    if(r.stop_reason==="pause_turn")continue;
+    if(r.stop_reason==="pause_turn"){tur++;continue;}
     const araclar=r.content.filter(b=>b.type==="tool_use");
     if(r.stop_reason!=="tool_use"||!araclar.length){
+      // Araç çağrısı ortasında kesildiyse (ör. max_tokens) her tool_use'a hata sonucu eklenir: saklanan geçmiş geçerli kalır.
+      if(araclar.length)yeni.push({role:"user",content:araclar.map(b=>({type:"tool_result",tool_use_id:b.id,content:"Cevap yarıda kesildi.",is_error:true}))});
       const m=r.content.filter(b=>b.type==="text").map(b=>b.text).join("\n").trim();
       return {yeni,cevap:m||(r.stop_reason==="max_tokens"?"Cevap çok uzadı; soruyu daralt.":"Cevap üretilemedi."),durum:"tamam",kullanim};
     }

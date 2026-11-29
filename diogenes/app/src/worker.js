@@ -6,7 +6,7 @@ import {zarfAdiCoz,zarfBul,esleKelimeleri,planBul,bugunCevabi} from "./dazai.js"
 import {karneHesapla,dokum,sikHarcamalar,gecmisTahmin,uyariKontrol,karneBildirimi,harcamaHizi,zarfTahmini} from "./harcama.js";
 import {degerle,politikaKontrol,tufeYillik} from "./varlik.js";
 import Anthropic from "@anthropic-ai/sdk";
-import {aracGirdisi,harcamaSuz,taslakOzeti,asistanDongusu,GUNLUK_SORU,SOHBET_TUR,MESAJ_MAX} from "./asistan.js";
+import {aracGirdisi,harcamaSuz,taslakOzeti,asistanDongusu,sohbetDolu,GUNLUK_SORU,SOHBET_TUR,MESAJ_MAX} from "./asistan.js";
 
 const COOKIE="diogenes_oturum",SESSION_SECONDS=180*24*3600,MAX_GOVDE=64*1024;
 const enc=new TextEncoder();
@@ -452,13 +452,15 @@ async function asistanSor(env,b,bugun){
   if(!env.ANTHROPIC_API_KEY)return json({error:"Asistanın Claude bağlantısı henüz kurulmadı."},503);
   const sohbet=typeof b.sohbet==="string"&&/^[a-z0-9-]{8,40}$/.test(b.sohbet)?b.sohbet:crypto.randomUUID();
   const satirlar=await hepsi(env,"SELECT rol,icerik_json FROM asistan_mesaj WHERE sohbet=? ORDER BY id",sohbet);
-  if(satirlar.filter(r=>r.rol==="user").length>=SOHBET_TUR)return json({error:"Bu sohbet uzadı; Yeni sohbet başlat."},409);
+  if(satirlar.filter(r=>r.rol==="user").length>=SOHBET_TUR||sohbetDolu(satirlar))return json({error:"Bu sohbet uzadı; Yeni sohbet başlat."},409);
   const gecmis=satirlar.map(r=>({role:r.rol==="assistant"?"assistant":"user",content:JSON.parse(r.icerik_json)}));
   const soru={role:"user",content:[{type:"text",text:`[bağlam] Bugün ${bugun} (${ayAdi(bugun.slice(0,7))}).\n${mesaj}`}]};
   const oncekiTaslak=(await env.DB.prepare("SELECT COALESCE(MAX(id),0) AS m FROM asistan_taslak").first()).m;
   let s;
   try{s=await asistanDongusu({client:new Anthropic({apiKey:env.ANTHROPIC_API_KEY,timeout:55_000,maxRetries:1}),gecmis:[...gecmis,soru],calistir:(ad,g)=>aracCalistir(env,ad,g,bugun,sohbet)});}
-  catch(e){console.error("asistan",e&&e.status,e&&e.message);return json({error:"Asistan şu an cevap veremedi, birazdan tekrar dene."},502);}
+  catch(e){console.error("asistan",e&&e.status,e&&e.message);
+    if(e&&e.status===400&&/too long|context/i.test(String(e.message)))return json({error:"Bu sohbet uzadı; Yeni sohbet başlat."},409);
+    return json({error:"Asistan şu an cevap veremedi, birazdan tekrar dene."},502);}
   const t=nowIso(),ekle=(rol,icerik)=>env.DB.prepare("INSERT INTO asistan_mesaj(sohbet,rol,icerik_json,olusturma) VALUES(?,?,?,?)").bind(sohbet,rol,JSON.stringify(icerik),t);
   await env.DB.batch([
     ...(s.durum==="red"?[]:[ekle("user",soru.content),...s.yeni.map(m=>ekle(m.role==="assistant"?"assistant":"arac",m.content))]),
