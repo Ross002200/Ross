@@ -1,5 +1,6 @@
 // Diogenes arayüzü: tek sayfa, dört sekme ve Ayarlar. Veri /api/durum'dan; hesaplar sunucuda.
-import {tl,kurusa,ayAdi,ozgurlukSuresi,VARSAYILAN_MERDIVEN,BIRIKIM_TURLERI} from "/core.js";
+import {tl,kurusa,ayAdi,ozgurlukSuresi,VARSAYILAN_MERDIVEN,VARLIK_TURLERI,SINIFLAR,ondalikOku} from "/core.js";
+import {projeksiyon,mevduatHesabi,hedefIcinAylik} from "/varlik.js";
 import {harcamaHizi,zarfTahmini} from "/harcama.js";
 
 const $=(s,k=document)=>k.querySelector(s);
@@ -36,7 +37,7 @@ function ciz(){
   const ekran={zarflar:zarflarEkrani,hedefler:hedeflerEkrani,gecmis:gecmisEkrani,karne:karneEkrani,piyasa:piyasaEkrani,ayarlar:ayarlarEkrani}[sekme]();
   kok.append(ust(),ekran,alt());
 }
-const SEKMELER=[["zarflar","Zarflar"],["hedefler","Hedefler"],["gecmis","Geçmiş"],["karne","Karne"],["piyasa","Piyasa"]];
+const SEKMELER=[["zarflar","Zarflar"],["hedefler","Varlıklar"],["gecmis","Geçmiş"],["karne","Karne"],["piyasa","Piyasa"]];
 const ust=()=>h("header",{class:"ust"},h("h1",{},sekme==="ayarlar"?"Ayarlar":"Diogenes"),
   h("button",{class:"ikon","aria-label":sekme==="ayarlar"?"Ayarları kapat":"Ayarlar",onclick:()=>{sekme=sekme==="ayarlar"?"zarflar":"ayarlar";ciz();}},sekme==="ayarlar"?"✕":"⚙︎"));
 const alt=()=>h("nav",{class:"alt"},SEKMELER.map(([k,ad])=>h("button",{class:sekme===k?"secili":"",onclick:()=>{sekme=k;ciz();}},ad)));
@@ -138,6 +139,10 @@ function gelirFormu(k=null){
   });
 }
 // Görev 8 ve 9 bu satırın üstüne ekler.
+// Sunucudaki varlık satırı → düzenlenebilir satır (kod öneksiz, sayılar virgüllü). Gizli alanlar da taşınır ki liste kaydı onları silmesin.
+const sayiYaz=x=>x==null?"":String(x).replace(".",",");
+const varlikSatiri=r=>({id:r.id,tur:r.tur,ad:r.ad,kod:r.tur==="doviz"?r.kod.replace(/TRY$/,""):r.kod.replace(/^(FON|BIST):/,""),miktar:sayiYaz(r.miktar),
+  alis_tarihi:r.alis_tarihi||"",maliyet:r.maliyet_kurus==null?"":tlYaz(r.maliyet_kurus),faiz:sayiYaz(r.faiz_yillik),vade_bitis:r.vade_bitis||""});
 const LISTELER={
   gelir_plani:{baslik:"Gelir planı",yeni:{ad:"",tutar:"",gun:""},alanlar:[["ad","Ad"],["tutar","Tutar (₺)","para"],["gun","Gün","sayi"]],
     kaynak:()=>D.gelirPlani,donustur:r=>({id:r.id,ad:r.ad,tutar:tlYaz(r.tutar_kurus),gun:String(r.gun)}),
@@ -148,8 +153,10 @@ const LISTELER={
     kaynak:()=>D.abonelikler,donustur:r=>({id:r.id,ad:r.ad,tutar:tlYaz(r.tutar_kurus),gun:String(r.gun),zarf_id:r.zarf_id,aktif:r.aktif})},
   borclar:{baslik:"Borçlar",yeni:{ad:"",kalan:"",aylik:"",kalan_taksit:""},alanlar:[["ad","Ad"],["kalan","Kalan (₺)","para"],["aylik","Aylık ödeme (₺)","para"],["kalan_taksit","Kalan taksit","sayi"]],
     kaynak:()=>D.borclar,donustur:r=>({id:r.id,ad:r.ad,kalan:tlYaz(r.kalan_kurus),aylik:tlYaz(r.aylik_kurus),kalan_taksit:r.kalan_taksit==null?"":String(r.kalan_taksit)})},
-  birikimler:{baslik:"Birikimler",yeni:{tur:"nakit",ad:"",tutar:""},alanlar:[["tur","Tür","tur"],["ad","Ad"],["tutar","Tutar (₺)","para"]],
-    kaynak:()=>D.birikimler,donustur:r=>({id:r.id,tur:r.tur,ad:r.ad,tutar:tlYaz(r.tutar_kurus)})},
+  varliklar:{baslik:"Varlıklar",yeni:{tur:"tl",ad:"",kod:"",miktar:""},alanlar:[["tur","Tür","varlik"],["ad","Ad"],["kod","Kod (fon/hisse/USD)"],["miktar","Miktar (ör. 5,25)","para"]],
+    kaynak:()=>D.varliklar||[],donustur:varlikSatiri},
+  politika:{baslik:"Politika kuralları",yeni:{tur:"sinif",hedef:"altin",alt:"",ust:""},alanlar:[["tur","Kural","politika"],["hedef","Sınıf","sinif"],["alt","En az (% / ay)","para"],["ust","En çok (%)","para"]],
+    kaynak:()=>D.politika||[],donustur:r=>({id:r.id,tur:r.tur,hedef:r.hedef||"altin",alt:r.alt==null?"":String(r.alt).replace(".",","),ust:r.ust==null?"":String(r.ust).replace(".",",")})},
   merdiven:{baslik:"Hedef merdiveni",yeni:{ad:"",hedef:"",biriken:"",kural:null},alanlar:[["ad","Basamak"],["hedef","Hedef (₺)","para"],["biriken","Biriken (₺)","para"]],sirali:true,
     kaynak:()=>D.merdiven,donustur:r=>({id:r.id,ad:r.ad,kural:r.kural,hedef:r.kural?"":tlYaz(r.hedef_kurus),biriken:tlYaz(r.biriken_kurus)}),
     ilk:()=>VARSAYILAN_MERDIVEN.map(b=>({ad:b.ad,kural:b.kural,hedef:"",biriken:""}))},
@@ -165,7 +172,9 @@ function listeEditoru(anahtar,ekBilgi){
   function girdi(r,[k,etiket,tur]){
     const degis=e=>{r[k]=e.target.value===""&&tur==="zarf"?null:e.target.value;bildirEk();};
     if(tur==="zarf")return h("select",{"aria-label":etiket,onchange:degis},h("option",{value:""},"Atanmamış"),D.zarflar.filter(z=>z.aktif).map(z=>h("option",{value:z.id,selected:String(z.id)===String(r[k])},z.ad)));
-    if(tur==="tur")return h("select",{"aria-label":etiket,onchange:degis},BIRIKIM_TURLERI.map(([v,a])=>h("option",{value:v,selected:v===r[k]},a)));
+    if(tur==="varlik")return h("select",{"aria-label":etiket,onchange:degis},VARLIK_TURLERI.map(([v,a])=>h("option",{value:v,selected:v===r[k]},a)));
+    if(tur==="politika")return h("select",{"aria-label":etiket,onchange:degis},[["sinif","Sınıf bandı"],["tek","Tek varlık sınırı"],["acil","Acil fon (ay)"]].map(([v,a])=>h("option",{value:v,selected:v===r[k]},a)));
+    if(tur==="sinif")return h("select",{"aria-label":etiket,onchange:degis},SINIFLAR.map(([v,a])=>h("option",{value:v,selected:v===r[k]},a)));
     if(tur==="izleme")return h("select",{"aria-label":etiket,onchange:degis},[["bist","BIST"],["abd","ABD"],["fon","Fon"]].map(([v,a])=>h("option",{value:v,selected:v===r[k]},a)));
     const kurallı=k==="hedef"&&r.kural;
     return h("input",{"aria-label":etiket,placeholder:kurallı?"Otomatik":etiket,disabled:!!kurallı,value:r[k]??"",inputmode:tur==="para"?"decimal":tur==="sayi"?"numeric":"text",oninput:degis});
@@ -180,13 +189,14 @@ function listeEditoru(anahtar,ekBilgi){
     bildirEk();
   }
   yeniden();
-  const temiz=()=>satirlar.filter(r=>L.alanlar.some(([k,,t])=>t!=="tur"&&t!=="zarf"&&String(r[k]??"").trim()));
+  const SECIM=new Set(["zarf","izleme","varlik","politika","sinif"]);
+  const temiz=()=>satirlar.filter(r=>L.alanlar.some(([k,,t])=>!SECIM.has(t)&&String(r[k]??"").trim()));
   return {el:kutu,kaydet:()=>api("/api/liste",{method:"PUT",govde:{tablo:anahtar,satirlar:temiz()}})};
 }
 
 const ADIMLAR=[
   ["gelir_plani","Gelirin","Para hangi gün ne kadar geliyor? Kontrol et, gerekirse düzelt."],
-  ["birikimler","Şu anki birikimin","Nakit, banka, altın, döviz, fon: her birini toplam tutar olarak yaz. Yoksa satırı sil."],
+  ["varliklar","Şu anki birikimin","Her varlığı kendi biriminde yaz: TL tutarı, gram, adet ya da dolar. Fon ve hisse için kodu (ör. TTE, THYAO), döviz için USD ya da EUR yaz. Ondalık için virgül: 5,25. Yoksa satırı sil."],
   ["borclar","Borçların","Kredi kartı, KYK, taksit: kalan tutar ve aylık ödeme. Yoksa satırı sil."],
   ["zarflar","Zarfların","Paranı hangi zarflara ayıracaksın? Üstteki zarf, para gelince önce dolar."],
   ["merdiven","Hedef merdivenin","Ay sonunda kalan para, tamamlanmamış ilk basamağa gider. Kurallı basamakların hedefi kendiliğinden hesaplanır."],
@@ -206,15 +216,73 @@ function sihirbaz(){
 function ayarlarEkrani(){
   const bolum=anahtar=>{const ed=listeEditoru(anahtar);return h("details",{class:"kart"},h("summary",{},LISTELER[anahtar].baslik),ed.el,h("div",{class:"dugmeler"},h("button",{class:"ana",onclick:()=>is(ed.kaydet,"Kaydedildi.")},"Kaydet")));};
   const getiri=h("input",{inputmode:"decimal",value:String(D.getiri)});
-  return h("main",{},["zarflar","gelir_plani","abonelikler","borclar","birikimler","merdiven","izleme"].map(bolum),
+  return h("main",{},["zarflar","gelir_plani","abonelikler","borclar","varliklar","merdiven","izleme"].map(bolum),
     h("section",{class:"kart"},h("h2",{},"Bildirimler"),h("p",{},"Hafta içi sabah piyasa ve bütçe özeti telefona gelir. iPhone'da önce uygulamayı ana ekrana ekle, oradan aç."),
       h("button",{onclick:()=>is(bildirimAc,"Bildirimler açıldı.")},"Bildirimleri aç")),
     h("section",{class:"kart"},h("h2",{},"Projeksiyon"),alan("Yıllık getiri varsayımı (%)",getiri),
       h("button",{onclick:()=>is(()=>api("/api/ayar",{method:"POST",govde:{anahtar:"getiri",deger:getiri.value}}),"Kaydedildi.")},"Kaydet")),
     h("button",{class:"tehlike",onclick:()=>is(async()=>{await api("/api/logout",{method:"POST"});location.href="/giris.html";})},"Çıkış yap"));
 }
+const MIKTAR_ETIKET={tl:"Tutar (₺)",mevduat:"Anapara (₺)",altin_gram:"Gram",altin_ceyrek:"Adet",doviz:"Miktar",fon:"Adet",hisse:"Adet"};
+function varlikFormu(id=null){
+  const tum=(D.varliklar||[]).map(varlikSatiri),r=id==null?{tur:"tl",ad:"",kod:"",miktar:"",alis_tarihi:"",maliyet:"",faiz:"",vade_bitis:""}:tum.find(x=>x.id===id);
+  const turG=h("select",{name:"tur"},VARLIK_TURLERI.map(([v,a])=>h("option",{value:v,selected:v===r.tur},a)));
+  const kodA=alan("Kod (ör. TTE, THYAO)",h("input",{name:"kod",value:r.kod,maxlength:12,autocapitalize:"characters"}));
+  const dovA=alan("Para birimi",h("select",{name:"doviz"},[["USD","Dolar ($)"],["EUR","Euro (€)"]].map(([v,a])=>h("option",{value:v,selected:v===r.kod},a))));
+  const faizA=alan("Yıllık faiz (%)",h("input",{name:"faiz",inputmode:"decimal",value:r.faiz}));
+  const vadeA=alan("Vade bitişi",h("input",{name:"vade_bitis",type:"date",value:r.vade_bitis}));
+  const miktarEt=h("span",{});
+  const goster=()=>{const t=turG.value;kodA.hidden=!(t==="fon"||t==="hisse");dovA.hidden=t!=="doviz";faizA.hidden=vadeA.hidden=t!=="mevduat";miktarEt.textContent=MIKTAR_ETIKET[t];};
+  turG.addEventListener("change",goster);
+  let arka;
+  arka=sayfa(id==null?"Varlık ekle":"Varlığı düzenle",[
+    alan("Tür",turG),alan("Ad",h("input",{name:"ad",required:true,maxlength:40,value:r.ad})),kodA,dovA,
+    h("label",{},miktarEt,h("input",{name:"miktar",inputmode:"decimal",required:true,placeholder:"ör. 5,25",value:r.miktar})),faizA,vadeA,
+    alan("Alış tarihi (isteğe bağlı)",h("input",{name:"alis_tarihi",type:"date",value:r.alis_tarihi})),
+    alan("Toplam maliyet ₺ (isteğe bağlı)",h("input",{name:"maliyet",inputmode:"decimal",value:r.maliyet})),
+    id!=null&&h("button",{type:"button",class:"tehlike",onclick:()=>{if(confirm("Bu varlık silinsin mi?")){arka.remove();is(()=>api("/api/liste",{method:"PUT",govde:{tablo:"varliklar",satirlar:tum.filter(x=>x.id!==id)}}),"Silindi.");}}},"Sil"),
+  ],async f=>{
+    const t=f.get("tur"),yeni={id:id??undefined,tur:t,ad:f.get("ad"),kod:t==="doviz"?f.get("doviz"):f.get("kod"),miktar:f.get("miktar"),
+      alis_tarihi:f.get("alis_tarihi"),maliyet:f.get("maliyet"),faiz:f.get("faiz"),vade_bitis:f.get("vade_bitis")};
+    await api("/api/liste",{method:"PUT",govde:{tablo:"varliklar",satirlar:id==null?[...tum,yeni]:tum.map(x=>x.id===id?yeni:x)}});
+    bildir("Kaydedildi.");
+  });
+  goster();
+}
+const miktarYaz=s=>s.tur==="tl"?"":s.tur==="mevduat"?(s.faiz_yillik!=null?`yıllık %${sayiYaz(s.faiz_yillik)}`:""):`${s.miktar.toLocaleString("tr-TR",{maximumFractionDigits:6})} ${s.birim}`;
+function varlikDetay(s){
+  const p=[miktarYaz(s)];
+  if(s.durum==="eski")p.push(`eski fiyat (${s.fiyatGun.slice(8)}.${s.fiyatGun.slice(5,7)})`);
+  if(s.durum==="fiyat_yok")p.push("fiyat yarın sabah gelir");
+  if(s.kar!=null)p.push(`${s.kar>=0?"+":""}${tl(s.kar)} (${yuzdeYaz(s.karOran)}${s.reelOran!=null?`, reel ${yuzdeYaz(s.reelOran)}`:""})`);
+  return p.filter(Boolean).join(" · ");
+}
+function hesapMakineleri(V){
+  const P=D.piyasaVarsayim||{},yzd=x=>x==null?"":sayiYaz(Math.round(x*1000)/10),say=el=>ondalikOku(el.value);
+  const g=(ad,deger="")=>h("input",{inputmode:"decimal",value:deger,"aria-label":ad}),not=h("small",{},"Varsayımlarla yapılmış hesap; tavsiye değil.");
+  const pBas=g("Başlangıç",tlYaz(V.toplam)),pAy=g("Aylık ek"),pSure=g("Süre (ay)","24"),pGet=g("Getiri"),pEnf=g("Enflasyon",yzd(P.tufeYillik)),pSon=h("p",{class:"sayac"});
+  const p=()=>{const ay=Math.round(say(pSure)),r=pGet.value.trim()?projeksiyon({baslangic:kurusa(pBas.value)||0,aylik:kurusa(pAy.value)||0,ay,getiriYillik:say(pGet),enflasyonYillik:say(pEnf)||0}):null;
+    pSon.textContent=r?`${ay} ay sonra ${tl(r.nominal)}; bugünün parasıyla ${tl(r.reel)} (koyduğun ${tl(r.katki)}).`:"Süreyi (1–600 ay) ve beklediğin yıllık getiriyi gir.";};
+  const mAna=g("Anapara"),mFaiz=g("Faiz",P.mevduat==null?"":sayiYaz(P.mevduat)),mGun=g("Gün","32"),mSto=g("Stopaj",sakla.oku("stopaj")||""),mSon=h("p",{class:"sayac"});
+  const m=()=>{sakla.yaz("stopaj",mSto.value);const a=kurusa(mAna.value),f=say(mFaiz),gn=Math.round(say(mGun)),s=say(mSto);
+    if(!(a>0&&f>=0&&gn>0&&s>=0)){mSon.textContent=mSto.value.trim()?"Anapara, faiz ve gün gir.":"Güncel stopaj oranını bankandan kontrol edip yaz.";return;}
+    const r=mevduatHesabi({anapara:a,faizYillik:f,gun:gn,stopaj:s,tufeYillik:P.tufeYillik??null});
+    mSon.textContent=`Brüt ${tl(r.brut)}, stopaj ${tl(r.stopajTutar)}, net ${tl(r.net)}. Net yıllık ${yuzdeYaz(r.netYillik).replace("+","")}${r.reelYillik!=null?`; son 12 ay TÜFE'ye göre reel ${yuzdeYaz(r.reelYillik)}`:""}.`;};
+  const hHed=g("Hedef"),hSure=g("Süre (ay)","36"),hGet=g("Getiri"),hSon=h("p",{class:"sayac"});
+  const hh=()=>{const hd=kurusa(hHed.value),ay=Math.round(say(hSure));
+    if(!(hd>0&&ay>=1&&ay<=600&&hGet.value.trim())){hSon.textContent="Hedef tutarı, süreyi ve beklediğin yıllık getiriyi gir.";return;}
+    const a=hedefIcinAylik({hedef:hd,baslangic:V.toplam,ay,getiriYillik:say(hGet)});
+    hSon.textContent=a===0?"Mevcut birikim hedefe yetiyor.":`Ayda yaklaşık ${tl(a)} (mevcut ${tl(V.toplam)} ile başlayarak).`;};
+  for(const [els,fn] of [[[pBas,pAy,pSure,pGet,pEnf],p],[[mAna,mFaiz,mGun,mSto],m],[[hHed,hSure,hGet],hh]])for(const e of els)e.addEventListener("input",fn);
+  p();m();hh();
+  return h("section",{class:"kart"},h("h2",{},"Hesap makineleri"),
+    h("details",{open:true},h("summary",{},"Birikim projeksiyonu"),alan("Başlangıç (₺)",pBas),alan("Aylık ek (₺)",pAy),alan("Süre (ay)",pSure),alan("Beklenen yıllık getiri (%)",pGet),alan("Yıllık enflasyon varsayımı (%)",pEnf),pSon),
+    h("details",{},h("summary",{},"Mevduat hesabı"),alan("Anapara (₺)",mAna),alan("Yıllık faiz (%)",mFaiz),alan("Vade (gün)",mGun),alan("Stopaj (%)",mSto),mSon),
+    h("details",{},h("summary",{},"Hedefe aylık ne gerekir?"),alan("Hedef (₺)",hHed),alan("Süre (ay)",hSure),alan("Beklenen yıllık getiri (%)",hGet),hSon),not);
+}
 function hedeflerEkrani(){
-  const birikim=D.birikimler.reduce((t,b)=>t+b.tutar_kurus,0)+D.merdiven.reduce((t,b)=>t+b.biriken_kurus,0);
+  const V=D.varlik,S=V.siniflar;
+  const birikim=V.toplam+D.merdiven.reduce((t,b)=>t+b.biriken_kurus,0);
   const yillik=D.aylikToplam*12,hedef=yillik*25,oran=yillik?Math.min(100,Math.round(birikim*0.04/yillik*1000)/10):0;
   const planGelir=D.gelirPlani.reduce((t,g)=>t+g.tutar_kurus,0);
   const ekG=h("input",{inputmode:"decimal",value:tlYaz(Math.max(0,planGelir-D.aylikToplam))});
@@ -226,16 +294,27 @@ function hedeflerEkrani(){
       :`Ayda ${tl(ek)} ile yaklaşık ${Math.floor(s/12)} yıl ${s%12} ay. Yıllık getiri varsayımı %${D.getiri} (Ayarlar'dan değişir). Tavsiye değil, hesap.`;
   };
   ekG.addEventListener("input",hesapla);hesapla();
+  const polEd=listeEditoru("politika");
   return h("main",{},
+    h("section",{class:"kart"},h("h2",{},"Varlıklarım"),h("div",{class:"buyuk"},tl(V.toplam)),
+      V.toplam>0&&h("div",{class:"yigin"},SINIFLAR.map(([k])=>S[k].oran?h("i",{class:"s-"+k,style:`width:${(S[k].oran*100).toFixed(1)}%`}):null)),
+      h("div",{class:"lejant"},SINIFLAR.map(([k,a])=>h("span",{},h("i",{class:"s-"+k}),`${a} ${S[k].oran==null?"—":"%"+Math.round(S[k].oran*100)}`))),
+      h("ul",{class:"gecmis"},V.satirlar.length?V.satirlar.map(s=>h("li",{onclick:()=>varlikFormu(s.id)},h("span",{},s.ad,h("small",{},varlikDetay(s))),h("b",{},s.deger==null?"—":tl(s.deger)))):h("li",{},"Henüz varlık yok.")),
+      h("div",{class:"islemler"},h("button",{onclick:()=>varlikFormu()},"+ Varlık"))),
+    h("section",{class:"kart"},h("h2",{},"Politikam"),
+      V.politika.length?h("ul",{class:"politika"},V.politika.map(x=>h("li",{class:x.durum},h("span",{},x.durum==="uyuyor"?"✓":x.durum==="disinda"?"!":"…"),x.aciklama)))
+        :h("p",{},"Henüz kural koymadın. Örnek kural türleri: sınıf bandı, tek varlık sınırı, acil durum fonu."),
+      h("details",{},h("summary",{},"Kuralları düzenle"),polEd.el,h("div",{class:"dugmeler"},h("button",{class:"ana",onclick:()=>is(polEd.kaydet,"Kaydedildi.")},"Kaydet"))),
+      h("small",{},"Kuralları sen koyarsın; Diogenes yalnız uyup uymadığını gösterir.")),
     h("section",{class:"kart"},h("h2",{},"Finansal özgürlük"),h("div",{class:"buyuk"},`%${oran}`),h("div",{class:"cubuk"},h("i",{style:`width:${oran}%`})),
-      h("small",{},`Birikim ${tl(birikim)} · Hedef ${tl(hedef)} (yıllık zarf giderinin 25 katı, %4 kuralı)`)),
+      h("small",{},`Birikim ${tl(birikim)} · Hedef ${tl(hedef)} (yıllık zarf giderinin 25 katı, %4 kuralı)`),alan("Aylık ek birikim (₺)",ekG),sonuc),
     h("section",{class:"kart"},h("h2",{},"Hedef merdiveni"),h("ol",{class:"merdiven"},D.merdiven.map(b=>{
       const o=b.hedef?Math.min(100,Math.round(b.biriken_kurus/b.hedef*100)):0;
       return h("li",{class:b.tamam?"tamam":""},
         h("div",{class:"zarf-ust"},h("span",{},(b.tamam?"✓ ":"")+b.ad),h("b",{},b.hedef===null?tl(b.biriken_kurus):`${tl(b.biriken_kurus)} / ${tl(b.hedef)}`)),
         b.hedef!==null&&b.hedef>0&&h("div",{class:"cubuk"},h("i",{style:`width:${o}%`})));
     }))),
-    h("section",{class:"kart"},h("h2",{},"Projeksiyon"),alan("Aylık ek birikim (₺)",ekG),sonuc));
+    hesapMakineleri(V));
 }
 function gecmisEkrani(){
   const yer=h("p",{},"Yükleniyor…"),ana=h("main",{},aySecici(),yer);
