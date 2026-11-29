@@ -1,5 +1,6 @@
 // Diogenes arayüzü: tek sayfa, dört sekme ve Ayarlar. Veri /api/durum'dan; hesaplar sunucuda.
 import {tl,kurusa,ayAdi,ozgurlukSuresi,VARSAYILAN_MERDIVEN,BIRIKIM_TURLERI} from "/core.js";
+import {harcamaHizi,zarfTahmini} from "/harcama.js";
 
 const $=(s,k=document)=>k.querySelector(s);
 const h=(tag,attrs={},...kids)=>{
@@ -32,10 +33,10 @@ async function is(fn,mesaj){if(mesgul)return;mesgul=true;try{await fn();if(mesaj
 function ciz(){
   kok.replaceChildren();
   if(!D.kurulum){kok.append(sihirbaz());return;}
-  const ekran={zarflar:zarflarEkrani,hedefler:hedeflerEkrani,gecmis:gecmisEkrani,piyasa:piyasaEkrani,ayarlar:ayarlarEkrani}[sekme]();
+  const ekran={zarflar:zarflarEkrani,hedefler:hedeflerEkrani,gecmis:gecmisEkrani,karne:karneEkrani,piyasa:piyasaEkrani,ayarlar:ayarlarEkrani}[sekme]();
   kok.append(ust(),ekran,alt());
 }
-const SEKMELER=[["zarflar","Zarflar"],["hedefler","Hedefler"],["gecmis","Geçmiş"],["piyasa","Piyasa"]];
+const SEKMELER=[["zarflar","Zarflar"],["hedefler","Hedefler"],["gecmis","Geçmiş"],["karne","Karne"],["piyasa","Piyasa"]];
 const ust=()=>h("header",{class:"ust"},h("h1",{},sekme==="ayarlar"?"Ayarlar":"Diogenes"),
   h("button",{class:"ikon","aria-label":sekme==="ayarlar"?"Ayarları kapat":"Ayarlar",onclick:()=>{sekme=sekme==="ayarlar"?"zarflar":"ayarlar";ciz();}},sekme==="ayarlar"?"✕":"⚙︎"));
 const alt=()=>h("nav",{class:"alt"},SEKMELER.map(([k,ad])=>h("button",{class:sekme===k?"secili":"",onclick:()=>{sekme=k;ciz();}},ad)));
@@ -70,7 +71,8 @@ function zarfSatiri(z){
   return h("div",{class:"zarf"+(z.kalan<0?" eksi":"")},
     h("div",{class:"zarf-ust"},h("span",{},z.ad),h("b",{},tl(z.kalan))),
     h("div",{class:"cubuk"},h("i",{style:`width:${oran}%`})),
-    h("small",{},`Konan ${tl(z.konan)} / ${tl(z.aylik)} · Harcanan ${tl(z.harcanan)}`));
+    h("small",{},`Konan ${tl(z.konan)} / ${tl(z.aylik)} · Harcanan ${tl(z.harcanan)}`),
+    (()=>{const hz=z.kalan>0&&D.ay===D.bugun.slice(0,7)?harcamaHizi(z,D.bugun):null;return hz&&h("small",{class:"hiz"},`Bu hızla ayın ${Number(hz.biter.slice(8))}. günü biter.`);})());
 }
 function oneriKarti(o){
   const karar=k=>is(()=>api("/api/oneri",{method:"POST",govde:{id:o.id,karar:k}}),k==="onayla"?"Uygulandı.":"Reddedildi.");
@@ -94,11 +96,25 @@ function dagitimDuzenle(o){
 }
 function harcamaFormu(k=null){
   const sonZarf=sakla.oku("sonZarf"),istekId=crypto.randomUUID();
+  const tutarG=h("input",{name:"tutar",inputmode:"decimal",required:true,value:k?tlYaz(k.tutar_kurus):""});
+  const zarfG=zarfSecimi("zarf_id",k?k.zarf_id:sonZarf,!!k);
+  const acikG=h("input",{name:"aciklama",required:true,maxlength:80,value:k?k.aciklama:""});
+  // Zarfı Diyar seçtiyse tahmin dokunmaz; açıklamadan çıkınca ya da 300 ms yazma durunca tahmin edilir.
+  let elle=!!k,zaman=null;
+  zarfG.addEventListener("change",()=>{elle=true;});
+  const tahminEt=()=>{if(elle)return;const id=zarfTahmini(acikG.value,D.tahmin||{},new Set(D.durum.zarflar.map(z=>z.id)));if(id!=null)zarfG.value=String(id);};
+  acikG.addEventListener("input",()=>{clearTimeout(zaman);zaman=setTimeout(tahminEt,300);});
+  acikG.addEventListener("blur",tahminEt);
+  const sik=!k&&D.sik&&D.sik.length?h("div",{class:"sik"},D.sik.map(s=>h("button",{type:"button",onclick:()=>{
+    tutarG.value=tlYaz(s.tutar);acikG.value=s.aciklama;
+    if(s.zarf_id!=null&&D.durum.zarflar.some(z=>z.id===s.zarf_id)){zarfG.value=String(s.zarf_id);elle=true;}else tahminEt();
+    tutarG.focus();tutarG.select();}},`${s.aciklama} · ${tl(s.tutar)}`))):null;
   let arka;
   arka=sayfa(k?"Harcamayı düzenle":"Harcama ekle",[
-    alan("Tutar (₺)",h("input",{name:"tutar",inputmode:"decimal",required:true,value:k?tlYaz(k.tutar_kurus):""})),
-    alan("Zarf",zarfSecimi("zarf_id",k?k.zarf_id:sonZarf,!!k)),
-    alan("Açıklama",h("input",{name:"aciklama",required:true,maxlength:80,value:k?k.aciklama:""})),
+    sik,
+    alan("Tutar (₺)",tutarG),
+    alan("Zarf",zarfG),
+    alan("Açıklama",acikG),
     alan("Tarih",h("input",{name:"tarih",type:"date",value:k?k.tarih:D.bugun})),
     k&&h("button",{type:"button",class:"tehlike",onclick:()=>{if(confirm("Bu harcama silinsin mi?")){arka.remove();is(()=>api("/api/harcama/sil",{method:"POST",govde:{id:k.id}}),"Silindi.");}}},"Sil"),
   ],async f=>{
@@ -260,6 +276,34 @@ function piyasaKarti(k){
   return h("div",{class:`pkart ${yonSinifi(k.degisim)}`,role:"button",tabindex:"0","aria-expanded":"false",onclick:e=>{detay.hidden=!detay.hidden;e.currentTarget.setAttribute("aria-expanded",String(!detay.hidden));}},
     h("div",{class:"pust"},h("span",{},k.ad),h("b",{},degerYaz(k.deger,k.birim))),
     h("div",{class:"palt"},h("small",{},etiket?`${etiket}${k.gun?` · son: ${k.gun.slice(8)}.${k.gun.slice(5,7)}`:""}`:yuzdeYaz(k.degisim)),cizgi(k.seri)),detay);
+}
+function karneEkrani(){
+  const yer=h("p",{},"Yükleniyor…"),ana=h("main",{},aySecici(),yer);
+  api(`/api/karne?ay=${ay}`).then(k=>{
+    const t=k.toplam,zad=new Map(D.zarflar.map(z=>[z.id,z.ad])),zarfAdi=id=>id==null?"Zarfsız":zad.get(id)||"Silinmiş zarf";
+    const dokumYer=h("div",{});
+    const dokumCiz=d=>dokumYer.replaceChildren(
+      d.kucukler.length?h("div",{class:"kucukler"},h("h3",{},"Tekrar eden küçük harcamalar"),
+        d.kucukler.map(x=>h("p",{},`${x.ad}: ${x.adet} kez, ${tl(x.toplam)}, yılda yaklaşık ${tl(x.yillik)}`))):"",
+      h("ul",{class:"gecmis"},d.gruplar.length?d.gruplar.map(x=>h("li",{},h("span",{},x.ad,h("small",{},`${x.adet} kez · ${zarfAdi(x.zarf_id)}`)),h("b",{},tl(x.toplam)))):h("li",{},"Bu ay harcama yok.")));
+    const secim=h("select",{"aria-label":"Zarfa göre süz"},h("option",{value:""},"Tüm zarflar"),h("option",{value:"yok"},"Zarfsız"),D.zarflar.map(z=>h("option",{value:z.id},z.ad)));
+    secim.addEventListener("change",()=>api(`/api/karne?ay=${k.ay}&zarf=${secim.value}`).then(j=>dokumCiz(j.dokum)).catch(e=>bildir(e.message,true)));
+    dokumCiz(k.dokum);
+    const veriVar=k.zarflar.some(z=>z.harcanan>0)||k.zarfsiz>0||t.gelir>0;
+    yer.replaceWith(
+      h("section",{class:"kart"},h("h2",{},k.kapandi?"Ay karnesi":"Şimdiye kadar"),
+        h("div",{class:"kozet"},[["Gelir",tl(t.gelir)],["Harcanan",tl(t.harcanan)],["Tasarruf",t.tasarrufOrani==null?"—":`%${Math.round(t.tasarrufOrani*100)}`]]
+          .map(([a,b])=>h("div",{},h("small",{},a),h("b",{},b)))),
+        t.birikime>0&&h("small",{},`Birikime aktarılan: ${tl(t.birikime)}`)),
+      h("section",{class:"kart"},h("h2",{},"Zarflar"),
+        veriVar?h("table",{class:"karne"},h("tr",{},h("th",{},""),h("th",{},"Plan"),h("th",{},"Harcanan"),h("th",{},"Fark"),h("th",{},"Geçen aya göre")),
+          k.zarflar.map(z=>h("tr",{},h("td",{},z.ad+(z.aktif?"":" (kapalı)")),h("td",{},tl(z.plan)),h("td",{},tl(z.harcanan)),
+            h("td",{class:z.fark<0?"eksi":""},tl(z.fark)),h("td",{},yuzdeYaz(z.degisim),z.ort3!=null&&h("small",{class:"puzun"},`3 ay ort. ${tl(z.ort3)}`)))),
+          k.zarfsiz>0&&h("tr",{},h("td",{},"Zarfsız"),h("td",{},"—"),h("td",{},tl(k.zarfsiz)),h("td",{},"—"),h("td",{},"—"))):h("p",{},"Bu ay için veri yok."),
+        h("small",{},"Geçen ay ve 3 aylık ortalama karşılaştırma içindir. Tavsiye değil, hesap.")),
+      h("section",{class:"kart"},h("h2",{},"Nereye gitti?"),secim,dokumYer));
+  }).catch(e=>{yer.textContent=e.message;});
+  return ana;
 }
 function piyasaEkrani(){
   const yer=h("p",{},"Yükleniyor…"),ana=h("main",{},yer);
