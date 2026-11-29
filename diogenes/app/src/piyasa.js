@@ -1,5 +1,7 @@
 // Piyasa panosu ve günlük özet hesapları (saf). Fiyatlar REAL; günler YYYY-AA-GG, aylar YYYY-AA. Tavsiye değil, hesap.
-import {Hata,tl,gunEkle,gecerliGun,ayinSonGunu} from "./core.js";
+import {Hata,tl,gunEkle,gecerliGun} from "./core.js";
+import {harcamaHizi} from "./harcama.js";
+export {harcamaHizi};
 
 export const GRUPLAR=[["altin_doviz","Altın ve döviz"],["tr","Türkiye"],["abd","ABD"],["faiz","Faiz, enflasyon, fon"]];
 const GRUP_SET=new Set(GRUPLAR.map(([g])=>g)),TIP_SET=new Set(["doviz","altin","endeks","hisse","fon","faiz"]);
@@ -59,16 +61,6 @@ export function uzunDegisim(aylik,kod){
 export function karne(aylik,kalemler){
   const aylar=aylik.filter(x=>x.kod==="TUFE").map(x=>x.ay).sort(),sonAy=aylar[aylar.length-1]||null;
   return {sonAy,satirlar:kalemler.map(k=>({...k,r1:sonAy?reelGetiri(aylik,k.kod,sonAy,1):null,r3:sonAy?reelGetiri(aylik,k.kod,sonAy,3):null,r12:sonAy?reelGetiri(aylik,k.kod,sonAy,12):null}))};
-}
-
-// Zarfın bu hızla biteceği gün (ay sonundan önceyse). İlk 3 günde ya da harcama yoksa tahmin yok.
-export function harcamaHizi(z,bugun){
-  const gun=Number(bugun.slice(8,10));
-  if(gun<=3||!(z.harcanan>0))return null;
-  const ort=z.harcanan/gun;
-  if(z.kalan<=0)return {biter:bugun,ort};
-  const bitis=gun+Math.floor(z.kalan/ort);
-  return bitis<ayinSonGunu(bugun.slice(0,7))?{biter:`${bugun.slice(0,8)}${String(bitis).padStart(2,"0")}`,ort}:null;
 }
 
 const yuzde=x=>`${x>=0?"+":"−"}%${Math.abs(x*100).toLocaleString("tr-TR",{minimumFractionDigits:1,maximumFractionDigits:1})}`;
