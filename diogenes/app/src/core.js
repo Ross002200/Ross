@@ -169,10 +169,14 @@ export const BIRIKIM_TURLERI=[["nakit","Nakit"],["banka","Banka"],["altin","Alt�
 export const VARLIK_TURLERI=[["tl","TL (nakit/hesap)"],["mevduat","Mevduat"],["altin_gram","Gram altın"],["altin_ceyrek","Çeyrek altın"],["doviz","Döviz"],["fon","Fon (TEFAS)"],["hisse","Hisse (BIST)"]];
 export const SINIFLAR=[["tl","TL"],["altin","Altın"],["doviz","Döviz"],["fon_hisse","Fon ve hisse"]];
 const ONDALIK={tl:2,mevduat:2,altin_gram:3,altin_ceyrek:3,doviz:3,fon:6,hisse:6};
-// "5,25" → 5.25 · "1.250" → 1250 · "1.250,5" → 1250.5 · "5.25" → 5.25 (nokta binlik ancak 3'lü gruplardaysa).
-const ondalikMetin=v=>{let s=String(v??"").trim();if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s))s=s.replace(/\./g,"");s=s.replace(",",".");return /^\d+(\.\d+)?$/.test(s)?s:null;};
+// "5,25" → 5.25 · "1.250" → 1250 · "1.250,5" → 1250.5 · "5.25" → 5.25 · "0.125" → 0.125 (nokta binlik ancak 0 ile başlamayan 3'lü gruplardaysa).
+const ondalikMetin=v=>{let s=String(v??"").trim();if(/^[1-9]\d{0,2}(\.\d{3})+(,\d+)?$/.test(s))s=s.replace(/\./g,"");s=s.replace(",",".");return /^\d+(\.\d+)?$/.test(s)?s:null;};
 export const ondalikOku=v=>{const s=ondalikMetin(v);return s==null?NaN:Number(s);};
-function miktarDogrula(v,ondalik){
+// Hesap makinesi girdisi: eksi ve yüzde işaretine izin verir ("-5", "−2,5", "%30"); okunamazsa NaN.
+export const isaretliOku=v=>{let s=String(v??"").trim().replace(/%/g,"").trim();const eksi=/^[-−]/.test(s);if(eksi)s=s.slice(1);const n=ondalikOku(s);return eksi?-n:n;};
+function miktarDogrula(v,ondalik,para){
+  // TL dışındaki birimlerde "2.500" hem 2,5 hem 2500 olabilir: sessizce 1000 kat yanılmak yerine sorulur.
+  if(!para&&/^[1-9]\d*(\.\d{3})+$/.test(String(v??"").trim()))throw new Hata("Ondalık için virgül kullan (2,5); binlik ayırıcı yazma (2500).");
   const s=ondalikMetin(v);if(s==null)throw new Hata("Miktar okunamadı. Örnek: 5,25");
   const n=Number(s);if(!(n>0)||n>=1e9)throw new Hata("Miktar 0'dan büyük olmalı.");
   if((s.split(".")[1]||"").length>ondalik)throw new Hata(`Miktar en çok ${ondalik} ondalık olabilir.`);
@@ -227,7 +231,7 @@ export function listeDogrula(tablo,satirlar){
         const mev=r.tur==="mevduat",tarih=(v,ad)=>{if(bos(v))return null;if(!gecerliGun(v))throw new Hata(`${ad} YYYY-AA-GG biçiminde olmalı.`);return v;};
         const faiz=mev&&!bos(r.faiz)?ondalikOku(r.faiz):null;
         if(faiz!==null&&!(faiz>=0&&faiz<=200))throw new Hata("Faiz 0 ile 200 arasında olmalı.");
-        return {id,tur:r.tur,ad:metinDogrula(r.ad,"Varlık adı",40),kod:varlikKodu(r.tur,r.kod),miktar:miktarDogrula(r.miktar,ONDALIK[r.tur]),
+        return {id,tur:r.tur,ad:metinDogrula(r.ad,"Varlık adı",40),kod:varlikKodu(r.tur,r.kod),miktar:miktarDogrula(r.miktar,ONDALIK[r.tur],r.tur==="tl"||mev),
           alis_tarihi:tarih(r.alis_tarihi,"Alış tarihi"),maliyet_kurus:bos(r.maliyet)?null:tutarDogrula(r.maliyet),faiz_yillik:faiz,vade_bitis:mev?tarih(r.vade_bitis,"Vade"):null,sira:i+1};
       }
       case "politika":{
@@ -247,6 +251,8 @@ export function listeDogrula(tablo,satirlar){
       }
     }
   });
+  // Her fon/hisse kodu sabah fiyat gövdesine ~30 satır ekler (sınır 2000): farklı kod sayısı sınırlı.
+  if(tablo==="varliklar"&&new Set(out.filter(r=>r.kod.includes(":")).map(r=>r.kod)).size>20)throw new Hata("En çok 20 farklı fon/hisse kodu eklenebilir.");
   if(tablo==="izleme")for(const [tur,ad,max] of [["bist","BIST hissesi",10],["abd","ABD hissesi",10],["fon","fon",5]])
     if(out.filter(r=>r.tur===tur).length>max)throw new Hata(`En çok ${max} ${ad} eklenebilir.`);
   return out;

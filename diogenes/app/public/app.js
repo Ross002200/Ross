@@ -1,5 +1,5 @@
 // Diogenes arayüzü: tek sayfa, dört sekme ve Ayarlar. Veri /api/durum'dan; hesaplar sunucuda.
-import {tl,kurusa,ayAdi,ozgurlukSuresi,VARSAYILAN_MERDIVEN,VARLIK_TURLERI,SINIFLAR,ondalikOku} from "/core.js";
+import {tl,kurusa,ayAdi,ozgurlukSuresi,VARSAYILAN_MERDIVEN,VARLIK_TURLERI,SINIFLAR,ondalikOku,isaretliOku} from "/core.js";
 import {projeksiyon,mevduatHesabi,hedefIcinAylik} from "/varlik.js";
 import {harcamaHizi,zarfTahmini} from "/harcama.js";
 
@@ -258,18 +258,18 @@ function varlikDetay(s){
   return p.filter(Boolean).join(" · ");
 }
 function hesapMakineleri(V){
-  const P=D.piyasaVarsayim||{},yzd=x=>x==null?"":sayiYaz(Math.round(x*1000)/10),say=el=>ondalikOku(el.value);
+  const P=D.piyasaVarsayim||{},yzd=x=>x==null?"":sayiYaz(Math.round(x*1000)/10),say=el=>isaretliOku(el.value),okunmaz=(...els)=>els.some(e=>e.value.trim()&&Number.isNaN(isaretliOku(e.value)));
   const g=(ad,deger="")=>h("input",{inputmode:"decimal",value:deger,"aria-label":ad}),not=h("small",{},"Varsayımlarla yapılmış hesap; tavsiye değil.");
   const pBas=g("Başlangıç",tlYaz(V.toplam)),pAy=g("Aylık ek"),pSure=g("Süre (ay)","24"),pGet=g("Getiri"),pEnf=g("Enflasyon",yzd(P.tufeYillik)),pSon=h("p",{class:"sayac"});
-  const p=()=>{const ay=Math.round(say(pSure)),r=pGet.value.trim()?projeksiyon({baslangic:kurusa(pBas.value)||0,aylik:kurusa(pAy.value)||0,ay,getiriYillik:say(pGet),enflasyonYillik:say(pEnf)||0}):null;
+  const p=()=>{if(okunmaz(pSure,pGet,pEnf)){pSon.textContent="Süre, getiri ya da enflasyon okunamadı. Örnek: 30 ya da -5,5";return;}const ay=Math.round(say(pSure)),r=pGet.value.trim()?projeksiyon({baslangic:kurusa(pBas.value)||0,aylik:kurusa(pAy.value)||0,ay,getiriYillik:say(pGet),enflasyonYillik:say(pEnf)||0}):null;
     pSon.textContent=r?`${ay} ay sonra ${tl(r.nominal)}; bugünün parasıyla ${tl(r.reel)} (koyduğun ${tl(r.katki)}).`:"Süreyi (1–600 ay) ve beklediğin yıllık getiriyi gir.";};
   const mAna=g("Anapara"),mFaiz=g("Faiz",P.mevduat==null?"":sayiYaz(P.mevduat)),mGun=g("Gün","32"),mSto=g("Stopaj",sakla.oku("stopaj")||""),mSon=h("p",{class:"sayac"});
-  const m=()=>{sakla.yaz("stopaj",mSto.value);const a=kurusa(mAna.value),f=say(mFaiz),gn=Math.round(say(mGun)),s=say(mSto);
+  const m=()=>{sakla.yaz("stopaj",mSto.value);if(okunmaz(mFaiz,mGun,mSto)){mSon.textContent="Faiz, gün ya da stopaj okunamadı.";return;}const a=kurusa(mAna.value),f=say(mFaiz),gn=Math.round(say(mGun)),s=say(mSto);
     if(!(a>0&&f>=0&&gn>0&&s>=0)){mSon.textContent=mSto.value.trim()?"Anapara, faiz ve gün gir.":"Güncel stopaj oranını bankandan kontrol edip yaz.";return;}
     const r=mevduatHesabi({anapara:a,faizYillik:f,gun:gn,stopaj:s,tufeYillik:P.tufeYillik??null});
     mSon.textContent=`Brüt ${tl(r.brut)}, stopaj ${tl(r.stopajTutar)}, net ${tl(r.net)}. Net yıllık ${yuzdeYaz(r.netYillik).replace("+","")}${r.reelYillik!=null?`; son 12 ay TÜFE'ye göre reel ${yuzdeYaz(r.reelYillik)}`:""}.`;};
   const hHed=g("Hedef"),hSure=g("Süre (ay)","36"),hGet=g("Getiri"),hSon=h("p",{class:"sayac"});
-  const hh=()=>{const hd=kurusa(hHed.value),ay=Math.round(say(hSure));
+  const hh=()=>{if(okunmaz(hSure,hGet)){hSon.textContent="Süre ya da getiri okunamadı. Örnek: 30 ya da -5,5";return;}const hd=kurusa(hHed.value),ay=Math.round(say(hSure));
     if(!(hd>0&&ay>=1&&ay<=600&&hGet.value.trim())){hSon.textContent="Hedef tutarı, süreyi ve beklediğin yıllık getiriyi gir.";return;}
     const a=hedefIcinAylik({hedef:hd,baslangic:V.toplam,ay,getiriYillik:say(hGet)});
     hSon.textContent=a===0?"Mevcut birikim hedefe yetiyor.":`Ayda yaklaşık ${tl(a)} (mevcut ${tl(V.toplam)} ile başlayarak).`;};

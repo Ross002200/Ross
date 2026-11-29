@@ -1,14 +1,14 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
 import * as V from "../src/varlik.js";
-import {listeDogrula,ondalikOku} from "../src/core.js";
+import {listeDogrula,ondalikOku,isaretliOku} from "../src/core.js";
 
 const yakin=(a,b,e=1e-9)=>assert.ok(Math.abs(a-b)<=e,`${a} ≈ ${b}`);
 
 test("listeDogrula varliklar: miktar biçimi, ondalık sınırı, kod normalleştirme, mevduat alanları", () => {
   const r=listeDogrula("varliklar",[
     {tur:"altin_gram",ad:"Gram",miktar:"5,25"},
-    {tur:"fon",ad:"TTE",kod:"tte",miktar:"1.250"},
+    {tur:"fon",ad:"TTE",kod:"tte",miktar:"1250"},
     {tur:"doviz",ad:"Dolar",kod:"usd",miktar:"200"},
     {tur:"hisse",ad:"THY",kod:"BIST:thyao",miktar:"10"},
     {tur:"mevduat",ad:"Vadeli",miktar:"20.000",faiz:"45,5",vade_bitis:"2026-12-31",alis_tarihi:"2026-11-01",maliyet:"20.000"},
@@ -91,4 +91,25 @@ test("projeksiyon, hedefIcinAylik, mevduatHesabi, tufeYillik", () => {
   assert.deepEqual([y.brut,y.stopajTutar,y.net,y.reelYillik],[4500000,675000,3825000,null]);yakin(y.netYillik,0.3825);
   const t=Array.from({length:13},(_,i)=>({ay:`${i<3?2025:2026}-${String(i<3?i+10:i-2).padStart(2,"0")}`,deger:100+i*2.75}));
   yakin(V.tufeYillik(t),133/100-1);assert.equal(V.tufeYillik(t.slice(1)),null);assert.equal(V.tufeYillik([]),null);
+});
+
+test("İnceleme: noktalı miktar 1000 kat sessizce büyümez", () => {
+  const m=(tur,miktar,kod)=>listeDogrula("varliklar",[{tur,ad:"x",miktar,kod}])[0].miktar;
+  assert.equal(m("altin_gram","0.125"),0.125,"baştaki 0 binlik grubu olamaz");
+  assert.equal(m("altin_gram","5.25"),5.25);
+  assert.throws(()=>m("altin_gram","2.500"),/virgül/,"gramda nokta+3 hane belirsiz");
+  assert.throws(()=>m("fon","12.345","TTE"),/virgül/);
+  assert.equal(m("fon","12,345","TTE"),12.345);
+  assert.equal(m("tl","20.000"),20000,"TL tutarında nokta binliktir");
+  assert.equal(ondalikOku("0.125"),0.125);
+});
+test("İnceleme: en çok 20 farklı fon/hisse kodu (sabah fiyat gövdesi sınırı)", () => {
+  const xs=n=>Array.from({length:n},(_,i)=>({tur:"fon",ad:"F"+i,kod:"F"+String(i).padStart(2,"0"),miktar:"1"}));
+  assert.equal(listeDogrula("varliklar",xs(20)).length,20);
+  assert.throws(()=>listeDogrula("varliklar",xs(21)),/En çok 20/);
+  assert.equal(listeDogrula("varliklar",[...xs(20),{tur:"fon",ad:"tekrar",kod:"F00",miktar:"2"}]).length,21,"aynı kod tekrar sayılmaz");
+});
+test("İnceleme: hesap makinesi girdisi işaretli ve yüzde işaretli okunur, okunamazsa NaN", () => {
+  assert.equal(isaretliOku("-5"),-5);assert.equal(isaretliOku("−2,5"),-2.5);assert.equal(isaretliOku("%30"),30);assert.equal(isaretliOku("30%"),30);
+  assert.ok(Number.isNaN(isaretliOku("otuz")));assert.ok(Number.isNaN(isaretliOku("")));
 });
