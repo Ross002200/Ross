@@ -4,6 +4,7 @@ import {Hata,istanbulGun,durumOlusturucu,bekleyenDus,merdivenDurumu,dagitimOner,
 import {panoGorunum,seritOlustur,karne,ozetMetni,piyasaGovdeDogrula,uzunDegisim} from "./piyasa.js";
 import {zarfAdiCoz,zarfBul,esleKelimeleri,planBul,bugunCevabi} from "./dazai.js";
 import {karneHesapla,dokum,sikHarcamalar,gecmisTahmin,uyariKontrol,karneBildirimi} from "./harcama.js";
+import {degerle,politikaKontrol,tufeYillik} from "./varlik.js";
 
 const COOKIE="diogenes_oturum",SESSION_SECONDS=180*24*3600,MAX_GOVDE=64*1024;
 const enc=new TextEncoder();
@@ -36,11 +37,11 @@ async function login(req,env){
 const hepsi=async(env,sql,...p)=>(await env.DB.prepare(sql).bind(...p).all()).results;
 async function veriYukle(env){
   const q=s=>hepsi(env,s);
-  const [zarflar,gelirler,dagitimlar,harcamalar,aktarimlar,gelirPlani,abonelikler,borclar,birikimler,merdiven,ayarSatir,izleme]=await Promise.all([
+  const [zarflar,gelirler,dagitimlar,harcamalar,aktarimlar,gelirPlani,abonelikler,borclar,birikimler,merdiven,ayarSatir,izleme,varliklar,politika]=await Promise.all([
     q("SELECT * FROM zarflar"),q("SELECT * FROM gelirler"),q("SELECT * FROM dagitimlar"),q("SELECT * FROM harcamalar"),q("SELECT * FROM aktarimlar"),
     q("SELECT * FROM gelir_plani ORDER BY gun,id"),q("SELECT * FROM abonelikler ORDER BY gun,id"),q("SELECT * FROM borclar ORDER BY id"),
-    q("SELECT * FROM birikimler ORDER BY id"),q("SELECT * FROM merdiven ORDER BY sira,id"),q("SELECT * FROM ayarlar"),q("SELECT * FROM izleme ORDER BY sira,id")]);
-  const v={zarflar,gelirler,dagitimlar,harcamalar,aktarimlar,gelirPlani,abonelikler,borclar,birikimler,merdiven,izleme,ayarlar:Object.fromEntries(ayarSatir.map(r=>[r.anahtar,r.deger]))};
+    q("SELECT * FROM birikimler ORDER BY id"),q("SELECT * FROM merdiven ORDER BY sira,id"),q("SELECT * FROM ayarlar"),q("SELECT * FROM izleme ORDER BY sira,id"),q("SELECT * FROM varliklar ORDER BY sira,id"),q("SELECT * FROM politika ORDER BY id")]);
+  const v={zarflar,gelirler,dagitimlar,harcamalar,aktarimlar,gelirPlani,abonelikler,borclar,birikimler,merdiven,izleme,varliklar,politika,ayarlar:Object.fromEntries(ayarSatir.map(r=>[r.anahtar,r.deger]))};
   v.durum=durumOlusturucu(v,istanbulGun(new Date()).slice(0,7));
   v.bekleyen=(await hepsi(env,"SELECT detay_json FROM oneriler WHERE tur='dagitim' AND durum='bekliyor'")).map(r=>JSON.parse(r.detay_json));
   v.dagitimDurumu=ay=>bekleyenDus(v.durum(ay),v.bekleyen);
@@ -54,9 +55,14 @@ async function durumYaniti(env,ay,bugun){
   const v=await veriYukle(env),zarfAd=new Map(v.zarflar.map(z=>[z.id,z.ad]));
   const bekleyen=await hepsi(env,"SELECT * FROM oneriler WHERE durum='bekliyor' ORDER BY id");
   const esleme=(await hepsi(env,"SELECT kelime,zarf_id FROM zarf_eslemeleri")).map(r=>[r.kelime,r.zarf_id]);
+  const kodlar=[...new Set(v.varliklar.map(x=>x.kod).filter(Boolean))];
+  const fiyatSatir=kodlar.length?await hepsi(env,`SELECT p.kod,p.deger,p.gun FROM piyasa p JOIN (SELECT kod,MAX(gun) AS g FROM piyasa WHERE durum='ok' AND kod IN (${kodlar.map(()=>"?").join(",")}) GROUP BY kod) s ON p.kod=s.kod AND p.gun=s.g`,...kodlar):[];
+  const tufe=await hepsi(env,"SELECT ay,deger FROM piyasa_aylik WHERE kod='TUFE' ORDER BY ay");
+  const mevduatSon=await env.DB.prepare("SELECT deger FROM piyasa_aylik WHERE kod='MEVDUAT' ORDER BY ay DESC LIMIT 1").first();
+  const deg=degerle(v.varliklar,Object.fromEntries(fiyatSatir.map(r=>[r.kod,{deger:r.deger,gun:r.gun}])),bugun,tufe);
   return {bugun,ay,kurulum:v.ayarlar.kurulum==="1",getiri:Number(v.ayarlar.getiri||"0"),durum:v.durum(ay),
     oneriler:bekleyen.map(r=>oneriGorunum({id:r.id,tur:r.tur,detay:JSON.parse(r.detay_json)},{durum:v.durum,zarfAd,merdiven:v.merdiven,mctx:v.mctx})),
-    merdiven:merdivenDurumu(v.merdiven,v.mctx),zarflar:v.zarflar,gelirPlani:v.gelirPlani,abonelikler:v.abonelikler,borclar:v.borclar,birikimler:v.birikimler,aylikToplam:v.mctx.aylikToplam,izleme:v.izleme,serit:seritOlustur(await hepsi(env,"SELECT * FROM piyasa WHERE kod IN ('USDTRY','GRAM','XU100') AND gun>=?",gunEkle(bugun,-10)),bugun),sik:sikHarcamalar(v.harcamalar,bugun),tahmin:{esleme,gecmis:gecmisTahmin(v.harcamalar,bugun)}};
+    merdiven:merdivenDurumu(v.merdiven,v.mctx),zarflar:v.zarflar,gelirPlani:v.gelirPlani,abonelikler:v.abonelikler,borclar:v.borclar,birikimler:v.birikimler,aylikToplam:v.mctx.aylikToplam,izleme:v.izleme,serit:seritOlustur(await hepsi(env,"SELECT * FROM piyasa WHERE kod IN ('USDTRY','GRAM','XU100') AND gun>=?",gunEkle(bugun,-10)),bugun),sik:sikHarcamalar(v.harcamalar,bugun),tahmin:{esleme,gecmis:gecmisTahmin(v.harcamalar,bugun)},varlik:{...deg,politika:politikaKontrol(deg,v.politika,v.mctx.aylikToplam)},varliklar:v.varliklar,politika:v.politika,piyasaVarsayim:{tufeYillik:tufeYillik(tufe),mevduat:mevduatSon?mevduatSon.deger:null}};
 }
 async function zarfKontrol(env,zarfId){
   if(zarfId==null)return;
@@ -261,7 +267,13 @@ async function piyasaYaz(env,b,bugun){
 async function piyasaApi(req,env,url,bugun){
   if(!(await piyasaYetkili(req,env)))return json({error:"Yetkisiz."},401);
   try{
-    if(url.pathname==="/api/izleme-listesi"&&req.method==="GET")return json({izleme:await hepsi(env,"SELECT tur,kod FROM izleme ORDER BY sira,id")});
+    if(url.pathname==="/api/izleme-listesi"&&req.method==="GET"){
+      // Sahip olunan fon ve hisselerin fiyatı da toplansın (pano yalnız izleme listesini gösterir).
+      const [iz,vr]=await Promise.all([hepsi(env,"SELECT tur,kod FROM izleme ORDER BY sira,id"),hepsi(env,"SELECT kod FROM varliklar WHERE kod LIKE 'FON:%' OR kod LIKE 'BIST:%' ORDER BY sira,id")]);
+      const gor=new Set(iz.map(x=>`${x.tur}:${x.kod}`)),ek=[];
+      for(const {kod} of vr){const [on,k]=kod.split(":"),tur=on==="FON"?"fon":"bist";if(!gor.has(`${tur}:${k}`)){gor.add(`${tur}:${k}`);ek.push({tur,kod:k});}}
+      return json({izleme:[...iz,...ek]});
+    }
     if(url.pathname==="/api/piyasa"&&req.method==="POST"){
       if(Number(req.headers.get("content-length")||0)>PIYASA_GOVDE)throw new Hata("İstek çok büyük (en çok 512 KB).");
       const t=await req.text();if(t.length>PIYASA_GOVDE)throw new Hata("İstek çok büyük (en çok 512 KB).");
@@ -290,7 +302,7 @@ async function uyariGonder(env,zarfId,tarih,bugun){
   for(const u of uyariKontrol(z,bugun,gonderilmis))if(await bildirimGonder(env,u,"uyari"))await uyariYaz(env,u.anahtar,bugun);
 }
 const arkada=(ctx,is)=>{const p=is.catch(e=>console.error("uyarı",e&&e.message));if(ctx&&ctx.waitUntil)ctx.waitUntil(p);};
-const LISTE_VERI={zarflar:"zarflar",gelir_plani:"gelirPlani",abonelikler:"abonelikler",borclar:"borclar",birikimler:"birikimler",merdiven:"merdiven",izleme:"izleme"};
+const LISTE_VERI={zarflar:"zarflar",gelir_plani:"gelirPlani",abonelikler:"abonelikler",borclar:"borclar",birikimler:"birikimler",merdiven:"merdiven",izleme:"izleme",varliklar:"varliklar",politika:"politika"};
 async function listeKaydet(env,b,bugun){
   const tablo=b.tablo,rows=listeDogrula(tablo,b.satirlar),cols=LISTE_SUTUNLARI[tablo],v=await veriYukle(env);
   const eski=v[LISTE_VERI[tablo]].filter(r=>tablo!=="zarflar"||r.aktif),mevcut=new Set(eski.map(r=>r.id)),tut=new Set(rows.filter(r=>r.id).map(r=>r.id));

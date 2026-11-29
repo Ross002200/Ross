@@ -186,4 +186,22 @@ assert.ok(kz.dokum.gruplar.length===1&&kz.dokum.gruplar.every(g=>g.zarf_id===kar
 const dk=await fetch(TABAN+"/api/dazai/harcama",{method:"POST",headers:{"Content-Type":"application/json","x-dazai-key":vars.DAZAI_KEY},
   body:JSON.stringify({istek_id:"duman-teyit-1",tutar:"51",aciklama:"Simit",zarf:"Karne"})}).then(r=>r.json());
 assert.match(dk.mesaj,/^51 ₺ Simit Karne zarfına yazıldı\. Karne kalan /,"Dazai tutarı, zarfı ve kalanı söyler");
+// ---- Varlıklar
+const gramF=(await tamam("/api/piyasa")).pano.gruplar.flatMap(g=>g.kartlar).find(k=>k.kod==="GRAM").deger;
+await tamam("/api/liste",{method:"PUT",govde:{tablo:"varliklar",satirlar:[
+  {tur:"altin_gram",ad:"Gram",miktar:"2"},{tur:"tl",ad:"Nakit",miktar:"1.000"},{tur:"fon",ad:"AFT fonu",kod:"aft",miktar:"10"}]}});
+let dv=await tamam("/api/durum");
+assert.deepEqual(dv.varliklar.map(x=>x.kod),["GRAM","","FON:AFT"]);
+const gramS=dv.varlik.satirlar.find(s=>s.ad==="Gram");
+assert.equal(gramS.deger,Math.round(2*gramF*100),"gram değeri sabah fiyatıyla");
+assert.equal(dv.varlik.satirlar.find(s=>s.ad==="AFT fonu").durum,"fiyat_yok");
+assert.equal(dv.varlik.toplam,gramS.deger+100000);
+assert.ok("tufeYillik" in dv.piyasaVarsayim&&"mevduat" in dv.piyasaVarsayim);
+const izl=await fetch(TABAN+"/api/izleme-listesi",{headers:{"x-piyasa-key":vars.PIYASA_KEY}}).then(r=>r.json());
+assert.ok(izl.izleme.some(x=>x.tur==="fon"&&x.kod==="AFT"),"varlıktaki fon fiyat toplama listesinde");
+assert.equal(izl.izleme.filter(x=>x.tur==="fon"&&x.kod==="AFT").length,1);
+await tamam("/api/liste",{method:"PUT",govde:{tablo:"politika",satirlar:[{tur:"acil",alt:"24"},{tur:"tek",ust:"10"}]}});
+dv=await tamam("/api/durum");
+assert.deepEqual(dv.varlik.politika.map(x=>x.durum),[dv.durum&&dv.aylikToplam>0?"disinda":"veri_yok","veri_yok"],"acil fon kuralı; fon fiyatı yokken tek varlık veri_yok");
+assert.equal((await istek("/api/liste",{method:"PUT",govde:{tablo:"varliklar",satirlar:[{tur:"altin_gram",ad:"x",miktar:"0,1234"}]}})).status,400);
 console.log("Duman testi GEÇTİ");
