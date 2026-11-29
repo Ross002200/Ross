@@ -284,11 +284,14 @@ function karneEkrani(){
     const dokumYer=h("div",{});
     const dokumCiz=d=>dokumYer.replaceChildren(
       d.kucukler.length?h("div",{class:"kucukler"},h("h3",{},"Tekrar eden küçük harcamalar"),
-        d.kucukler.map(x=>h("p",{},`${x.ad}: ${x.adet} kez, ${tl(x.toplam)}, yılda yaklaşık ${tl(x.yillik)}`))):"",
+        d.kucukler.map(x=>h("p",{},`${x.ad}: ${x.adet} kez, ${tl(x.toplam)}${x.yillik!=null?`, yılda yaklaşık ${tl(x.yillik)}`:""}`))):"",
       h("ul",{class:"gecmis"},d.gruplar.length?d.gruplar.map(x=>h("li",{},h("span",{},x.ad,h("small",{},`${x.adet} kez · ${zarfAdi(x.zarf_id)}`)),h("b",{},tl(x.toplam)))):h("li",{},"Bu ay harcama yok.")));
     const secim=h("select",{"aria-label":"Zarfa göre süz"},h("option",{value:""},"Tüm zarflar"),h("option",{value:"yok"},"Zarfsız"),D.zarflar.map(z=>h("option",{value:z.id},z.ad)));
     secim.addEventListener("change",()=>api(`/api/karne?ay=${k.ay}&zarf=${secim.value}`).then(j=>dokumCiz(j.dokum)).catch(e=>bildir(e.message,true)));
     dokumCiz(k.dokum);
+    const [onceki,sonraki]=ana.querySelectorAll(".ay button");
+    if(onceki)onceki.disabled=k.ay<=k.aylar[k.aylar.length-1];
+    if(sonraki)sonraki.disabled=k.ay>=k.aylar[0];
     const veriVar=k.zarflar.some(z=>z.harcanan>0)||k.zarfsiz>0||t.gelir>0;
     yer.replaceWith(
       h("section",{class:"kart"},h("h2",{},k.kapandi?"Ay karnesi":"Şimdiye kadar"),

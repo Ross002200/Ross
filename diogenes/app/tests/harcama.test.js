@@ -91,18 +91,28 @@ test("gecmisTahmin ve zarfTahmini: önce öğrenilmiş eşleme, sonra geçmiş; 
 
 test("harcamaHizi (taşındı) ve uyariKontrol: ilk 3 gün sessiz, ayda bir, bitince ayrı uyarı", () => {
   assert.deepEqual(H.harcamaHizi({kalan:300000,harcanan:300000},"2026-11-10"),{biter:"2026-11-20",ort:30000});
-  const z={id:2,kalan:300000,harcanan:300000};
+  const z={id:2,konan:600000,kalan:300000,harcanan:300000};
   assert.deepEqual(H.uyariKontrol(z,"2026-11-10",new Set()),[{anahtar:"hiz:2026-11:2",baslik:"Diogenes · harcama hızı",metin:"Bir zarfın hızı yüksek. Ayrıntı Diogenes'te."}]);
   assert.deepEqual(H.uyariKontrol(z,"2026-11-10",new Set(["hiz:2026-11:2"])),[]);
   assert.deepEqual(H.uyariKontrol(z,"2026-11-03",new Set()),[]);
-  const biten={id:2,kalan:0,harcanan:600000};
+  const biten={id:2,konan:600000,kalan:0,harcanan:600000};
   assert.deepEqual(H.uyariKontrol(biten,"2026-11-02",new Set(["hiz:2026-11:2"])).map(u=>u.anahtar),["bitti:2026-11:2"],"bitme ilk günlerde de gider");
   assert.deepEqual(H.uyariKontrol({...biten,kalan:-5},"2026-11-12",new Set(["bitti:2026-11:2"])),[],"bitti gönderildiyse hız uyarısına düşmez");
-  assert.deepEqual(H.uyariKontrol({id:9,kalan:0,harcanan:0},"2026-11-12",new Set()),[],"boş zarf uyarı vermez");
+  assert.deepEqual(H.uyariKontrol({id:9,konan:0,kalan:0,harcanan:0},"2026-11-12",new Set()),[],"boş zarf uyarı vermez");
 });
 
 test("karneBildirimi: yalnız ayın 1'inde, önceki ay için, bir kez", () => {
   assert.deepEqual(H.karneBildirimi("2026-12-01",new Set()),{anahtar:"karne:2026-11",baslik:"Diogenes · karne",metin:"Kasım 2026 karnesi hazır. Ayrıntı Diogenes'te."});
   assert.equal(H.karneBildirimi("2026-12-01",new Set(["karne:2026-11"])),null);
   assert.equal(H.karneBildirimi("2026-12-02",new Set()),null);
+});
+
+test("İnceleme: henüz para konmamış zarfta (konan 0) uyarı gitmez, ayın asıl uyarısı harcanmaz", () => {
+  assert.deepEqual(H.uyariKontrol({id:2,konan:0,kalan:-8500,harcanan:8500},"2026-11-02",new Set()),[]);
+  assert.deepEqual(H.uyariKontrol({id:2,konan:0,kalan:-80000,harcanan:80000},"2026-11-10",new Set()),[]);
+});
+test("İnceleme: kapanmamış ayın ilk 6 gününde yıllık karşılık gösterilmez", () => {
+  const xs=[1,2,3,4,5].map(i=>hc(`2026-11-0${i}`,1000,2,"Simit"));
+  assert.equal(H.dokum(xs,"2026-11","2026-11-06").kucukler[0].yillik,null);
+  assert.equal(H.dokum(xs,"2026-11","2026-11-07").kucukler[0].yillik,Math.round(5000*30/7*12));
 });

@@ -45,9 +45,10 @@ export function dokum(harcamalar,ay,bugun,zarfId){
   for(const h of harcamalar.filter(h=>ayOf(h)===ay&&(zarfId===undefined||h.zarf_id===zarfId))){const k=normalAd(h.aciklama)||"—";if(!g.has(k))g.set(k,[]);g.get(k).push(h);}
   const gruplar=[...g.values()].map(hs=>({ad:enSik(hs.map(h=>String(h.aciklama).trim())),adet:hs.length,toplam:topla(hs),zarf_id:enSik(hs.map(h=>h.zarf_id)),enBuyuk:Math.max(...hs.map(h=>h.tutar_kurus))}))
     .sort((a,b)=>b.toplam-a.toplam);
-  const olcek=ay<bugun.slice(0,7)?12:ayinSonGunu(ay)/Number(bugun.slice(8,10))*12;
+  // Kapanmamış ayın ilk 6 gününde yıllığa ölçek çok büyük çıkar (×360'a kadar): yıllık gösterilmez (null).
+  const gun=Number(bugun.slice(8,10)),acik=ay>=bugun.slice(0,7),olcek=acik?(gun<7?null:ayinSonGunu(ay)/gun*12):12;
   return {gruplar:gruplar.map(({enBuyuk,...x})=>x),
-    kucukler:gruplar.filter(x=>x.enBuyuk<=KUCUK_TUTAR&&x.adet>KUCUK_ADET).map(x=>({ad:x.ad,adet:x.adet,toplam:x.toplam,yillik:Math.round(x.toplam*olcek)}))};
+    kucukler:gruplar.filter(x=>x.enBuyuk<=KUCUK_TUTAR&&x.adet>KUCUK_ADET).map(x=>({ad:x.ad,adet:x.adet,toplam:x.toplam,yillik:olcek==null?null:Math.round(x.toplam*olcek)}))};
 }
 
 const son60=(harcamalar,bugun)=>{const bas=gunEkle(bugun,-60);return harcamalar.filter(h=>h.tarih>=bas&&h.tarih<=bugun);};
@@ -72,6 +73,8 @@ export function zarfTahmini(aciklama,{esleme=[],gecmis=[]}={},aktifIdler){
 
 // Bildirim metninde tutar ve zarf adı yok: bildirim servisinin son bildirimleri herkese açık okunur.
 export function uyariKontrol(z,bugun,gonderilmis=new Set()){
+  // Zarfa bu ay henüz para konmadıysa "bitti/hızlı" anlamsız; ayın tek uyarı hakkı da boşa gitmesin.
+  if(!(z.konan>0))return [];
   const ay=bugun.slice(0,7);
   if(z.kalan<=0&&z.harcanan>0){const a=`bitti:${ay}:${z.id}`;return gonderilmis.has(a)?[]:[{anahtar:a,baslik:"Diogenes · zarf bitti",metin:"Bir zarf bitti. Ayrıntı Diogenes'te."}];}
   const a=`hiz:${ay}:${z.id}`;
