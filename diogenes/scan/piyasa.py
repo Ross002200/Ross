@@ -203,7 +203,8 @@ def main():
     if ozet.get("bildirim"):
         import scan
         # ntfy yedeği kullanılmaz (konu adı herkese açık depoda); yalnız Diogenes uygulama bildirimi.
-        scan._uygulama_bildirimi("Diogenes · günün özeti", ozet["bildirim"], ["chart_with_upwards_trend"], 3)
+        abone = scan._uygulama_bildirimi("Diogenes · günün özeti", ozet["bildirim"], ["chart_with_upwards_trend"], 3)
+        print("bildirim: abone", abone if abone is not None else "servis yanıt vermedi")
 
 
 if __name__ == "__main__":
