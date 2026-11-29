@@ -189,3 +189,21 @@ Ek atma yapılmaz (plan aşamasında karar verildi). Kural tabanlı ek atma kök
 2. Token yenilenir (§5).
 3. Diogenes ve bildirim Worker'ları yayınlanır.
 4. Önbellek v3 olduğu için PWA'nın bir kez yenilenmesi yeterlidir.
+
+## 12. Uygulama notları (2026-11-29)
+
+Yayında: migrasyon 0004 uzakta uygulandı, bildirim anahtarı yenilendi (bildirim servisi `GONDER_TOKEN`, Diogenes `BILDIRIM_TOKEN`, GitHub `DIOGENES_PUSH_TOKEN`), Diogenes yayınlandı. Doğrulama: `/api/karne` oturumsuz 401; piyasa işi yeni anahtarla `bildirim: abone 2`.
+
+Kararlar:
+- Uyarılar yalnız bu ay içine para konmuş zarfta (`konan > 0`) çalışır; dağıtımdan önceki harcama ayın uyarı hakkını harcamaz (inceleme bulgusu).
+- Kapanmamış ayın ilk 6 gününde küçük harcamaların yıllık karşılığı gösterilmez (`yillik: null`); ölçek ×360'a kadar çıkıyordu.
+- Karne ay seçicisi `aylar` listesinin uçlarında durur.
+- `normalAd` ek atmaz; yalnız kesme işareti, katlama, ilk kelime.
+- `public/dazai.js` ve `public/harcama.js` derleme kopyasıdır, git'te yok sayılır.
+
+Ertelenen küçük bulgular:
+- Bildirim servisi aynı metni 20 saat düşürür; aynı gün ikinci zarfın uyarısı gitmez ama anahtarı yazılır.
+- Karne bildirimi yalnız ayın 1'inde denenir; o gün başarısızsa tekrarlanmaz; verisiz ay için de gider.
+- Sık harcama düğmesinin zarfı pasif ya da boşsa ve tahmin yoksa önceki zarf seçili kalır.
+- `/api/karne?zarf=abc` 400 yerine boş döküm döner.
+- Test boşlukları: `normalAd` ek/kısa kelime, 60 gün sınırı, geçmiş ay için uyarı gitmemesi (worker).
