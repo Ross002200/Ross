@@ -1,6 +1,10 @@
 // Uçtan uca duman testi: `npm run dev` açıkken temiz yerel veritabanına karşı çalışır.
 import fs from "node:fs";
 import assert from "node:assert/strict";
+import {execFileSync} from "node:child_process";
+import {fileURLToPath} from "node:url";
+const APP=fileURLToPath(new URL("..",import.meta.url));
+const d1=sql=>execFileSync(process.execPath,["node_modules/wrangler/bin/wrangler.js","d1","execute","diogenes","--local","--command",sql],{cwd:APP,stdio:"pipe"});
 const TABAN=process.env.DIOGENES_TABAN||"http://127.0.0.1:8787";
 const vars=Object.fromEntries(fs.readFileSync(new URL("../.dev.vars",import.meta.url),"utf8").split(/\r?\n/).filter(Boolean).map(l=>l.split(/=(.*)/s).slice(0,2)));
 let cerez="";
@@ -204,4 +208,24 @@ await tamam("/api/liste",{method:"PUT",govde:{tablo:"politika",satirlar:[{tur:"a
 dv=await tamam("/api/durum");
 assert.deepEqual(dv.varlik.politika.map(x=>x.durum),[dv.durum&&dv.aylikToplam>0?"disinda":"veri_yok","veri_yok"],"acil fon kuralı; fon fiyatı yokken tek varlık veri_yok");
 assert.equal((await istek("/api/liste",{method:"PUT",govde:{tablo:"varliklar",satirlar:[{tur:"altin_gram",ad:"x",miktar:"0,1234"}]}})).status,400);
+// ---- Asistan (yerelde anahtar yok: soru 503; taslak onayı doğrudan yazılan taslakla)
+const bugunA=(await tamam("/api/durum")).bugun;
+assert.equal((await istek("/api/asistan",{method:"POST",govde:{mesaj:"Merhaba"}})).status,503,"anahtarsız 503");
+d1(`INSERT INTO asistan_kullanim(gun,soru) VALUES('${bugunA}',50) ON CONFLICT(gun) DO UPDATE SET soru=50`);
+const sinir=await istek("/api/asistan",{method:"POST",govde:{mesaj:"Merhaba"}});
+assert.equal(sinir.status,429);assert.match(sinir.j.error,/50/);
+d1(`DELETE FROM asistan_kullanim`);
+assert.equal((await istek("/api/asistan",{method:"POST",govde:{mesaj:"x".repeat(1001)}})).status,400,"1000 karakter sınırı");
+const tz=JSON.stringify({tutar_kurus:4500,aciklama:"Asistan kahve",tarih:bugunA,zarf_id:karneZ,zarf_ad:"Karne"});
+d1(`INSERT INTO asistan_taslak(id,sohbet,tur,detay_json,olusturma) VALUES(9001,'duman-sohbet','harcama','${tz}','${new Date().toISOString()}'),(9002,'duman-sohbet','gelir','{"tutar_kurus":100,"aciklama":"x","tarih":"${bugunA}"}','${new Date().toISOString()}'),(9003,'duman-sohbet','gelir','{"tutar_kurus":100,"aciklama":"eski","tarih":"${bugunA}"}','2000-01-01T00:00:00.000Z')`);
+const ona=await tamam("/api/asistan/onayla",{method:"POST",govde:{taslak_id:9001}});
+assert.match(ona.ozet,/^Karne zarfına 45 ₺ · Asistan kahve/);
+assert.equal((await istek("/api/asistan/onayla",{method:"POST",govde:{taslak_id:9001}})).status,409,"ikinci onay 409");
+assert.equal((await tamam("/api/gecmis")).harcamalar.filter(x=>x.aciklama==="Asistan kahve").length,1,"tek kayıt");
+await tamam("/api/asistan/vazgec",{method:"POST",govde:{taslak_id:9002}});
+assert.equal((await istek("/api/asistan/onayla",{method:"POST",govde:{taslak_id:9002}})).status,409,"vazgeçilen onaylanmaz");
+assert.equal((await istek("/api/asistan/onayla",{method:"POST",govde:{taslak_id:9003}})).status,409,"24 saatten eski");
+const sg=await tamam("/api/asistan?sohbet=duman-sohbet");
+assert.deepEqual(sg.taslaklar.map(t=>[t.id,t.durum]),[[9001,"onaylandi"],[9002,"vazgecildi"],[9003,"bekliyor"]]);
+assert.ok(sg.mesajlar.some(m=>m.rol==="not"&&/onayladı/.test(m.metin)));assert.equal(sg.kalan_soru,50);
 console.log("Duman testi GEÇTİ");

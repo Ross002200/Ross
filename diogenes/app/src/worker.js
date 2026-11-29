@@ -1,10 +1,12 @@
 // Diogenes sunucusu (Cloudflare Worker + D1). Tek kullanıcı: şifreli giriş, imzalı çerez.
 // Bütün hesaplar src/core.js'te (saf, testli); burası yalnız HTTP, D1 ve zamanlayıcı.
-import {Hata,istanbulGun,durumOlusturucu,bekleyenDus,merdivenDurumu,dagitimOner,gunlukOneriler,uygulaSql,oneriGorunum,listeDogrula,LISTE_SUTUNLARI,harcamaDogrula,gelirDogrula,gecerliGun,tl,metinDogrula,gunEkle} from "./core.js";
+import {Hata,ayAdi,istanbulGun,durumOlusturucu,bekleyenDus,merdivenDurumu,dagitimOner,gunlukOneriler,uygulaSql,oneriGorunum,listeDogrula,LISTE_SUTUNLARI,harcamaDogrula,gelirDogrula,gecerliGun,tl,metinDogrula,gunEkle} from "./core.js";
 import {panoGorunum,seritOlustur,karne,ozetMetni,piyasaGovdeDogrula,uzunDegisim} from "./piyasa.js";
 import {zarfAdiCoz,zarfBul,esleKelimeleri,planBul,bugunCevabi} from "./dazai.js";
-import {karneHesapla,dokum,sikHarcamalar,gecmisTahmin,uyariKontrol,karneBildirimi} from "./harcama.js";
+import {karneHesapla,dokum,sikHarcamalar,gecmisTahmin,uyariKontrol,karneBildirimi,harcamaHizi,zarfTahmini} from "./harcama.js";
 import {degerle,politikaKontrol,tufeYillik} from "./varlik.js";
+import Anthropic from "@anthropic-ai/sdk";
+import {aracGirdisi,harcamaSuz,taslakOzeti,asistanDongusu,GUNLUK_SORU,SOHBET_TUR,MESAJ_MAX} from "./asistan.js";
 
 const COOKIE="diogenes_oturum",SESSION_SECONDS=180*24*3600,MAX_GOVDE=64*1024;
 const enc=new TextEncoder();
@@ -51,18 +53,22 @@ async function veriYukle(env){
 }
 const oneriEkle=(env,tur,anahtar,detay)=>env.DB.prepare("INSERT INTO oneriler(tur,anahtar,detay_json,olusturma) VALUES(?,?,?,?) ON CONFLICT(anahtar) DO NOTHING").bind(tur,anahtar,JSON.stringify(detay),nowIso()).run();
 
-async function durumYaniti(env,ay,bugun){
-  const v=await veriYukle(env),zarfAd=new Map(v.zarflar.map(z=>[z.id,z.ad]));
-  const bekleyen=await hepsi(env,"SELECT * FROM oneriler WHERE durum='bekliyor' ORDER BY id");
-  const esleme=(await hepsi(env,"SELECT kelime,zarf_id FROM zarf_eslemeleri")).map(r=>[r.kelime,r.zarf_id]);
+async function varlikDurumu(env,v,bugun){
   const kodlar=[...new Set(v.varliklar.map(x=>x.kod).filter(Boolean))];
   const fiyatSatir=kodlar.length?await hepsi(env,`SELECT p.kod,p.deger,p.gun FROM piyasa p JOIN (SELECT kod,MAX(gun) AS g FROM piyasa WHERE durum='ok' AND kod IN (${kodlar.map(()=>"?").join(",")}) GROUP BY kod) s ON p.kod=s.kod AND p.gun=s.g`,...kodlar):[];
   const tufe=await hepsi(env,"SELECT ay,deger FROM piyasa_aylik WHERE kod='TUFE' ORDER BY ay");
   const mevduatSon=await env.DB.prepare("SELECT deger FROM piyasa_aylik WHERE kod='MEVDUAT' ORDER BY ay DESC LIMIT 1").first();
   const deg=degerle(v.varliklar,Object.fromEntries(fiyatSatir.map(r=>[r.kod,{deger:r.deger,gun:r.gun}])),bugun,tufe);
+  return {varlik:{...deg,politika:politikaKontrol(deg,v.politika,v.mctx.aylikToplam)},piyasaVarsayim:{tufeYillik:tufeYillik(tufe),mevduat:mevduatSon?mevduatSon.deger:null}};
+}
+async function durumYaniti(env,ay,bugun){
+  const v=await veriYukle(env),zarfAd=new Map(v.zarflar.map(z=>[z.id,z.ad]));
+  const bekleyen=await hepsi(env,"SELECT * FROM oneriler WHERE durum='bekliyor' ORDER BY id");
+  const esleme=(await hepsi(env,"SELECT kelime,zarf_id FROM zarf_eslemeleri")).map(r=>[r.kelime,r.zarf_id]);
+  const vd=await varlikDurumu(env,v,bugun);
   return {bugun,ay,kurulum:v.ayarlar.kurulum==="1",getiri:Number(v.ayarlar.getiri||"0"),durum:v.durum(ay),
     oneriler:bekleyen.map(r=>oneriGorunum({id:r.id,tur:r.tur,detay:JSON.parse(r.detay_json)},{durum:v.durum,zarfAd,merdiven:v.merdiven,mctx:v.mctx})),
-    merdiven:merdivenDurumu(v.merdiven,v.mctx),zarflar:v.zarflar,gelirPlani:v.gelirPlani,abonelikler:v.abonelikler,borclar:v.borclar,birikimler:v.birikimler,aylikToplam:v.mctx.aylikToplam,izleme:v.izleme,serit:seritOlustur(await hepsi(env,"SELECT * FROM piyasa WHERE kod IN ('USDTRY','GRAM','XU100') AND gun>=?",gunEkle(bugun,-10)),bugun),sik:sikHarcamalar(v.harcamalar,bugun),tahmin:{esleme,gecmis:gecmisTahmin(v.harcamalar,bugun)},varlik:{...deg,politika:politikaKontrol(deg,v.politika,v.mctx.aylikToplam)},varliklar:v.varliklar,politika:v.politika,piyasaVarsayim:{tufeYillik:tufeYillik(tufe),mevduat:mevduatSon?mevduatSon.deger:null}};
+    merdiven:merdivenDurumu(v.merdiven,v.mctx),zarflar:v.zarflar,gelirPlani:v.gelirPlani,abonelikler:v.abonelikler,borclar:v.borclar,birikimler:v.birikimler,aylikToplam:v.mctx.aylikToplam,izleme:v.izleme,serit:seritOlustur(await hepsi(env,"SELECT * FROM piyasa WHERE kod IN ('USDTRY','GRAM','XU100') AND gun>=?",gunEkle(bugun,-10)),bugun),sik:sikHarcamalar(v.harcamalar,bugun),tahmin:{esleme,gecmis:gecmisTahmin(v.harcamalar,bugun)},varlik:vd.varlik,varliklar:v.varliklar,politika:v.politika,piyasaVarsayim:vd.piyasaVarsayim};
 }
 async function zarfKontrol(env,zarfId){
   if(zarfId==null)return;
@@ -364,6 +370,7 @@ async function api(req,env,url,ctx){
       const v=await veriYukle(env);
       return json({...karneHesapla(v,a,bugun),dokum:dokum(v.harcamalar,a,bugun,zarfId)});
     }
+    if(p==="/api/asistan"&&m==="GET")return await asistanGecmis(env,url,bugun);
     if(p==="/api/gecmis"&&m==="GET"){
       const ay=ayParam(url,bugun);
       const [harcamalar,gelirler,aktarimlar,zarflar]=await Promise.all([
@@ -373,6 +380,9 @@ async function api(req,env,url,ctx){
       return json({ay,harcamalar,gelirler,aktarimlar,zarflar});
     }
     const b=await govde(req);
+    if(p==="/api/asistan"&&m==="POST")return await asistanSor(env,b,bugun);
+    if(p==="/api/asistan/onayla"&&m==="POST")return await asistanOnay(env,b,bugun,ctx);
+    if(p==="/api/asistan/vazgec"&&m==="POST")return await asistanVazgec(env,b);
     if(p==="/api/bildirim/abone"&&m==="POST"){
       if(!b||typeof b.endpoint!=="string"||!b.endpoint.startsWith("https://"))throw new Hata("Geçersiz abonelik.");
       const r=await bildirimFetch(env,"/abone",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({endpoint:b.endpoint,keys:b.keys||null})});
@@ -392,6 +402,104 @@ async function api(req,env,url,ctx){
   return json({error:"Bulunamadı."},404);
 }
 
+// ---- Yazılı asistan. Araçlar D1'i okur; yazma araçları yalnız taslak üretir, kayıt /api/asistan/onayla'da.
+async function taslakYaz(env,sohbet,tur,d){
+  const r=await env.DB.prepare("INSERT INTO asistan_taslak(sohbet,tur,detay_json,olusturma) VALUES(?,?,?,?)").bind(sohbet,tur,JSON.stringify(d),nowIso()).run();
+  return {taslak_id:r.meta.last_row_id,ozet:taslakOzeti(tur,d),durum:"Onay kartı çıktı; kayıt Diyar Onayla'ya basınca yapılır."};
+}
+async function aracCalistir(env,ad,girdi,bugun,sohbet){
+  const g=aracGirdisi(ad,girdi,bugun),v=await veriYukle(env),zarfAd=new Map(v.zarflar.map(z=>[z.id,z.ad])),J=x=>JSON.stringify(x),aktif=v.zarflar.filter(z=>z.aktif);
+  switch(ad){
+    case "zarf_durumu":{
+      const d=v.dagitimDurumu(g.ay),buAy=g.ay===bugun.slice(0,7);
+      const bek=(await hepsi(env,"SELECT * FROM oneriler WHERE durum='bekliyor' ORDER BY id")).map(r=>{const o=oneriGorunum({id:r.id,tur:r.tur,detay:JSON.parse(r.detay_json)},{durum:v.durum,zarfAd,merdiven:v.merdiven,mctx:v.mctx});return {id:r.id,baslik:o.baslik,satirlar:o.satirlar.map(s=>`${s.ad} ${tl(s.tutar)}`)};});
+      return J({ay:g.ay,atanmamis:tl(d.atanmamis),zarflar:d.zarflar.map(z=>({ad:z.ad,aylik:tl(z.aylik),konan:tl(z.konan),harcanan:tl(z.harcanan),kalan:tl(z.kalan),bu_hizla_biter:buAy?harcamaHizi(z,bugun)?.biter??null:null})),bekleyen_oneriler:bek});
+    }
+    case "harcamalari_bul":{
+      let zarfId;if(g.zarf){const z=zarfAdiCoz(g.zarf,v.zarflar);if(!z)throw new Hata(`"${g.zarf}" adında zarf yok. Zarflar: ${aktif.map(z=>z.ad).join(", ")}.`);zarfId=z.id;}
+      return J(harcamaSuz(v.harcamalar,{ay:g.ay,zarfId,arama:g.arama,en_cok:g.en_cok},zarfAd));
+    }
+    case "karne":return J({...karneHesapla(v,g.ay,bugun),dokum:dokum(v.harcamalar,g.ay,bugun)});
+    case "varliklar":return J(await varlikDurumu(env,v,bugun));
+    case "piyasa":{const p=await piyasaGorunumu(env,bugun);return J({son_gun:p.pano.sonGun,bayat:p.pano.bayat,kartlar:p.pano.gruplar.flatMap(gr=>gr.kartlar.map(k=>({grup:gr.ad,ad:k.ad,deger:k.deger,birim:k.birim,gun:k.gun,durum:k.durum,degisim:k.degisim,uzun:k.uzun}))),reel_getiri:p.karne});}
+    case "plan_bilgisi":return J({gelir_plani:v.gelirPlani.map(x=>({ad:x.ad,tutar:tl(x.tutar_kurus),gun:x.gun})),abonelikler:v.abonelikler.map(x=>({ad:x.ad,tutar:tl(x.tutar_kurus),gun:x.gun,aktif:!!x.aktif})),
+      borclar:v.borclar.map(x=>({ad:x.ad,kalan:tl(x.kalan_kurus),aylik:tl(x.aylik_kurus),kalan_taksit:x.kalan_taksit})),merdiven:merdivenDurumu(v.merdiven,v.mctx),aylik_zarf_gideri:tl(v.mctx.aylikToplam)});
+    case "harcama_taslagi":{
+      const h=harcamaDogrula({tutar:g.tutar,aciklama:g.aciklama,tarih:g.tarih},bugun);
+      let z=null;
+      if(g.zarf){z=zarfAdiCoz(g.zarf,aktif);if(!z)throw new Hata(`"${g.zarf}" adında zarf yok. Zarflar: ${aktif.map(z=>z.ad).join(", ")}.`);}
+      else{
+        const es=await hepsi(env,"SELECT kelime,zarf_id FROM zarf_eslemeleri");
+        z=zarfBul(h,aktif,es);
+        if(!z){const id=zarfTahmini(h.aciklama,{esleme:es.map(e=>[e.kelime,e.zarf_id]),gecmis:gecmisTahmin(v.harcamalar,bugun)},new Set(aktif.map(x=>x.id)));z=aktif.find(x=>x.id===id)||null;}
+      }
+      return J(await taslakYaz(env,sohbet,"harcama",{tutar_kurus:h.tutar_kurus,aciklama:h.aciklama,tarih:h.tarih,zarf_id:z?z.id:null,zarf_ad:z?z.ad:null}));
+    }
+    case "gelir_taslagi":{const x=gelirDogrula({tutar:g.tutar,aciklama:g.aciklama,tarih:g.tarih},bugun);return J(await taslakYaz(env,sohbet,"gelir",{tutar_kurus:x.tutar_kurus,aciklama:x.aciklama,tarih:x.tarih}));}
+    case "oneri_karari_taslagi":{
+      const r=await env.DB.prepare("SELECT * FROM oneriler WHERE id=? AND durum='bekliyor'").bind(g.oneri_id).first();if(!r)throw new Hata("Bekleyen böyle bir öneri yok.");
+      const o=oneriGorunum({id:r.id,tur:r.tur,detay:JSON.parse(r.detay_json)},{durum:v.durum,zarfAd,merdiven:v.merdiven,mctx:v.mctx});
+      return J(await taslakYaz(env,sohbet,"oneri",{oneri_id:g.oneri_id,karar:g.karar,baslik:o.baslik}));
+    }
+  }
+}
+const kalanSoru=async(env,bugun)=>{const k=await env.DB.prepare("SELECT soru FROM asistan_kullanim WHERE gun=?").bind(bugun).first();return GUNLUK_SORU-(k?k.soru:0);};
+const taslakGorunum=t=>({id:t.id,tur:t.tur,ozet:taslakOzeti(t.tur,JSON.parse(t.detay_json)),durum:t.durum});
+async function asistanSor(env,b,bugun){
+  const kalan=await kalanSoru(env,bugun);
+  if(kalan<=0)return json({error:`Bugünlük soru sınırı doldu (${GUNLUK_SORU}).`},429);
+  const mesaj=metinDogrula(b.mesaj,"Mesaj",MESAJ_MAX);
+  if(!env.ANTHROPIC_API_KEY)return json({error:"Asistanın Claude bağlantısı henüz kurulmadı."},503);
+  const sohbet=typeof b.sohbet==="string"&&/^[a-z0-9-]{8,40}$/.test(b.sohbet)?b.sohbet:crypto.randomUUID();
+  const satirlar=await hepsi(env,"SELECT rol,icerik_json FROM asistan_mesaj WHERE sohbet=? ORDER BY id",sohbet);
+  if(satirlar.filter(r=>r.rol==="user").length>=SOHBET_TUR)return json({error:"Bu sohbet uzadı; Yeni sohbet başlat."},409);
+  const gecmis=satirlar.map(r=>({role:r.rol==="assistant"?"assistant":"user",content:JSON.parse(r.icerik_json)}));
+  const soru={role:"user",content:[{type:"text",text:`[bağlam] Bugün ${bugun} (${ayAdi(bugun.slice(0,7))}).\n${mesaj}`}]};
+  const oncekiTaslak=(await env.DB.prepare("SELECT COALESCE(MAX(id),0) AS m FROM asistan_taslak").first()).m;
+  let s;
+  try{s=await asistanDongusu({client:new Anthropic({apiKey:env.ANTHROPIC_API_KEY,timeout:55_000,maxRetries:1}),gecmis:[...gecmis,soru],calistir:(ad,g)=>aracCalistir(env,ad,g,bugun,sohbet)});}
+  catch(e){console.error("asistan",e&&e.status,e&&e.message);return json({error:"Asistan şu an cevap veremedi, birazdan tekrar dene."},502);}
+  const t=nowIso(),ekle=(rol,icerik)=>env.DB.prepare("INSERT INTO asistan_mesaj(sohbet,rol,icerik_json,olusturma) VALUES(?,?,?,?)").bind(sohbet,rol,JSON.stringify(icerik),t);
+  await env.DB.batch([
+    ...(s.durum==="red"?[]:[ekle("user",soru.content),...s.yeni.map(m=>ekle(m.role==="assistant"?"assistant":"arac",m.content))]),
+    env.DB.prepare("INSERT INTO asistan_kullanim(gun,soru,girdi_token,cikti_token) VALUES(?,1,?,?) ON CONFLICT(gun) DO UPDATE SET soru=soru+1,girdi_token=girdi_token+excluded.girdi_token,cikti_token=cikti_token+excluded.cikti_token").bind(bugun,s.kullanim.girdi,s.kullanim.cikti)]);
+  const taslaklar=(await hepsi(env,"SELECT * FROM asistan_taslak WHERE sohbet=? AND id>? ORDER BY id",sohbet,oncekiTaslak)).map(taslakGorunum);
+  return json({sohbet,cevap:s.cevap,taslaklar,kalan_soru:kalan-1});
+}
+async function asistanGecmis(env,url,bugun){
+  const sohbet=url.searchParams.get("sohbet")||"";
+  const [satirlar,taslaklar]=sohbet?await Promise.all([hepsi(env,"SELECT rol,icerik_json FROM asistan_mesaj WHERE sohbet=? ORDER BY id",sohbet),hepsi(env,"SELECT * FROM asistan_taslak WHERE sohbet=? ORDER BY id",sohbet)]):[[],[]];
+  const metin=c=>c.filter(x=>x.type==="text").map(x=>x.text).join("\n").trim();
+  const mesajlar=satirlar.filter(r=>r.rol!=="arac").map(r=>{const c=JSON.parse(r.icerik_json);let m=metin(c);if(r.rol==="user")m=m.replace(/^\[bağlam\][^\n]*\n/,"");if(r.rol==="not")m=m.replace(/^\[Not\]\s*/,"");return {rol:r.rol,metin:m};}).filter(x=>x.metin);
+  return json({sohbet:sohbet||null,mesajlar,taslaklar:taslaklar.map(taslakGorunum),kalan_soru:await kalanSoru(env,bugun),soru_sayisi:satirlar.filter(r=>r.rol==="user").length});
+}
+const notEkle=(env,sohbet,metin)=>env.DB.prepare("INSERT INTO asistan_mesaj(sohbet,rol,icerik_json,olusturma) VALUES(?,?,?,?)").bind(sohbet,"not",JSON.stringify([{type:"text",text:`[Not] ${metin}`}]),nowIso()).run();
+async function asistanOnay(env,b,bugun,ctx){
+  const id=Number(b.taslak_id),t=Number.isInteger(id)?await env.DB.prepare("SELECT * FROM asistan_taslak WHERE id=?").bind(id).first():null;
+  if(!t)throw new Hata("Kart bulunamadı.");
+  if(t.durum!=="bekliyor")return json({error:"Bu kart için zaten karar verilmiş."},409);
+  if(Date.now()-Date.parse(t.olusturma)>86400000)return json({error:"Bu kartın süresi doldu (24 saat). Asistana yeniden söyle."},409);
+  const al=await env.DB.prepare("UPDATE asistan_taslak SET durum='isleniyor' WHERE id=? AND durum='bekliyor'").bind(id).run();
+  if(!al.meta.changes)return json({error:"Bu kart için zaten karar verilmiş."},409);
+  const d=JSON.parse(t.detay_json),geri=()=>env.DB.prepare("UPDATE asistan_taslak SET durum='bekliyor' WHERE id=? AND durum='isleniyor'").bind(id).run();
+  try{
+    if(t.tur==="harcama")await harcamaEkle(env,{istek_id:`asistan:${id}`,tutar:d.tutar_kurus/100,aciklama:d.aciklama,tarih:d.tarih,zarf_id:d.zarf_id},bugun,ctx);
+    else if(t.tur==="gelir")await gelirEkle(env,{tutar:d.tutar_kurus/100,aciklama:d.aciklama,tarih:d.tarih},bugun,`asistan:${id}`);
+    else{const r=await oneriKarar(env,{id:d.oneri_id,karar:d.karar},bugun);if(r.status!==200){await geri();return r;}}
+  }catch(e){await geri();throw e;}
+  const ozet=taslakOzeti(t.tur,d);
+  await env.DB.prepare("UPDATE asistan_taslak SET durum='onaylandi',sonuc=? WHERE id=?").bind(nowIso(),id).run();
+  await notEkle(env,t.sohbet,`Diyar onay kartını onayladı ve kaydedildi: ${ozet}.`);
+  return json({ok:true,ozet});
+}
+async function asistanVazgec(env,b){
+  const id=Number(b.taslak_id),t=Number.isInteger(id)?await env.DB.prepare("SELECT * FROM asistan_taslak WHERE id=?").bind(id).first():null;
+  if(!t)throw new Hata("Kart bulunamadı.");
+  const r=await env.DB.prepare("UPDATE asistan_taslak SET durum='vazgecildi',sonuc=? WHERE id=? AND durum='bekliyor'").bind(nowIso(),id).run();
+  if(!r.meta.changes)return json({error:"Bu kart için zaten karar verilmiş."},409);
+  await notEkle(env,t.sohbet,`Diyar vazgeçti, kaydedilmedi: ${taslakOzeti(t.tur,JSON.parse(t.detay_json))}.`);
+  return json({ok:true});
+}
 async function zamanli(env,cron,simdi){
   const gun=istanbulGun(simdi),v=await veriYukle(env);
   if(v.ayarlar.kurulum!=="1")return;
@@ -399,6 +507,8 @@ async function zamanli(env,cron,simdi){
   const yeni=gunlukOneriler(gun,{gelirPlani:v.gelirPlani,gelirler:v.gelirler,abonelikler:v.abonelikler,mevcut,bekleyen:v.bekleyen,aksam:cron==="30 20 * * *",baslangic:v.ayarlar.baslangic,durum:v.durum});
   for(const o of yeni)await oneriEkle(env,o.tur,o.anahtar,o.detay);
   if(cron==="0 5 * * *"){
+    const eski=new Date(Date.now()-90*86400000).toISOString();
+    await env.DB.batch([env.DB.prepare("DELETE FROM asistan_mesaj WHERE olusturma<?").bind(eski),env.DB.prepare("DELETE FROM asistan_taslak WHERE olusturma<?").bind(eski)]);
     const kb=karneBildirimi(gun,new Set((await hepsi(env,"SELECT anahtar FROM uyarilar WHERE anahtar LIKE 'karne:%'")).map(r=>r.anahtar)));
     if(kb&&await bildirimGonder(env,kb,"karne").catch(e=>{console.error("karne bildirimi",e&&e.message);return false;}))await uyariYaz(env,kb.anahtar,gun);
   }
