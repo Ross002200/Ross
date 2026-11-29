@@ -5,6 +5,7 @@ import {panoGorunum,seritOlustur,karne,ozetMetni,piyasaGovdeDogrula,uzunDegisim}
 import {zarfAdiCoz,zarfBul,esleKelimeleri,planBul,bugunCevabi} from "./dazai.js";
 import {karneHesapla,dokum,sikHarcamalar,gecmisTahmin,uyariKontrol,karneBildirimi,harcamaHizi,zarfTahmini} from "./harcama.js";
 import {degerle,politikaKontrol,tufeYillik} from "./varlik.js";
+import {taksitOnerileri,otomatikAylik,taksitEslesme} from "./borc.js";
 import Anthropic from "@anthropic-ai/sdk";
 import {aracGirdisi,harcamaSuz,taslakOzeti,asistanDongusu,sohbetDolu,GUNLUK_SORU,SOHBET_TUR,MESAJ_MAX} from "./asistan.js";
 
@@ -75,6 +76,46 @@ async function zarfKontrol(env,zarfId){
   const z=await env.DB.prepare("SELECT aktif FROM zarflar WHERE id=?").bind(zarfId).first();
   if(!z||!z.aktif)throw new Hata("Zarf bulunamadı.");
 }
+// Otomatik zarfların aylığı bağlı borç ve aboneliklerden hesaplanır (borç takibi spec §2.4).
+const taksitOdenmis=v=>new Map(v.harcamalar.filter(h=>h.istek_id.startsWith("taksit:")).map(h=>[h.istek_id,h.tutar_kurus]));
+// aylik_kurus tek değerdir ve bu ayın tutarıdır: hesap her zaman bugünün ayıyla yapılır (eski ayın kartı onaylansa da).
+async function otomatikYaz(env,v){
+  const ay=istanbulGun(new Date()).slice(0,7),odenmis=taksitOdenmis(v),st=[];
+  for(const z of v.zarflar.filter(z=>z.aktif&&z.otomatik)){
+    const t=otomatikAylik(z.id,ay,{borclar:v.borclar,abonelikler:v.abonelikler,odenmis});
+    if(t!==z.aylik_kurus)st.push(env.DB.prepare("UPDATE zarflar SET aylik_kurus=? WHERE id=?").bind(t,z.id));
+  }
+  if(st.length)await env.DB.batch(st);
+  return st.length>0;
+}
+// Taksit olarak işlenmiş istek (Dazai, asistan, ekran): yeniden deneme ikinci harcama yazmaz.
+const taksitIstegi=async(env,...ids)=>{for(const id of ids.filter(Boolean))if(await env.DB.prepare("SELECT 1 AS x FROM taksit_istek WHERE istek_id=?").bind(id).first())return true;return false;};
+// Harcama bir taksitse iki kez sayılmaz: bekleyen kart onaylanır ya da taksit doğrudan işlenir (borç takibi spec §2.5).
+// zarfId verildiyse ve borcun zarfından farklıysa taksit sayılmaz. İşlenirse Diyar'a söylenecek cümle, değilse null döner.
+async function taksitIsle(env,v,h,istek,zarfId,bugun){
+  const ay=h.tarih.slice(0,7);
+  const bekleyen=(await hepsi(env,"SELECT id,detay_json FROM oneriler WHERE tur='taksit' AND durum='bekliyor' AND anahtar LIKE ?",`taksit:%:${ay}`)).map(r=>({id:r.id,detay:JSON.parse(r.detay_json)}));
+  const e=taksitEslesme(h,{borclar:v.borclar,bekleyen});
+  if(!e||(zarfId!=null&&e.borc.zarf_id!=null&&zarfId!==e.borc.zarf_id))return null;
+  const tk=`taksit:${e.borc.id}:${ay}`,sonra=e.borc.kalan_taksit==null?"":` ${Math.max(0,e.borc.kalan_taksit-1)} taksit kaldı.`;
+  const kaydet=()=>env.DB.prepare("INSERT INTO taksit_istek(istek_id,harcama_istek,tarih) VALUES(?,?,?) ON CONFLICT(istek_id) DO NOTHING").bind(istek,tk,bugun).run();
+  const islenmis=async()=>!!(await env.DB.prepare("SELECT 1 AS x FROM harcamalar WHERE istek_id=?").bind(tk).first());
+  if(e.oneri_id){
+    const r=await oneriUygula(env,e.oneri_id,"onayla",null,bugun);
+    if(r.status===200){await kaydet();return `${e.borc.ad} taksidi ödendi olarak işlendi.${sonra}`;}
+    if(await islenmis()){await kaydet();return `${e.borc.ad} taksidi bu ay zaten işlenmiş.`;}
+    return null;
+  }
+  if(await islenmis()){await kaydet();return `${e.borc.ad} taksidi bu ay zaten işlenmiş.`;}
+  const zid=v.aktifZarf.has(e.borc.zarf_id)?e.borc.zarf_id:null;
+  await env.DB.batch([
+    env.DB.prepare("INSERT INTO harcamalar(istek_id,tutar_kurus,aciklama,zarf_id,tarih,kaynak,etiket) VALUES(?,?,?,?,?,'dazai',?) ON CONFLICT(istek_id) DO NOTHING").bind(tk,h.tutar_kurus,`${e.borc.ad} taksidi`,zid,h.tarih,h.etiket||""),
+    env.DB.prepare("UPDATE borclar SET kalan_kurus=MAX(0,kalan_kurus-?),kalan_taksit=CASE WHEN kalan_taksit IS NULL THEN NULL ELSE MAX(0,kalan_taksit-1) END WHERE id=?").bind(h.tutar_kurus,e.borc.id),
+    env.DB.prepare("INSERT INTO taksit_istek(istek_id,harcama_istek,tarih) VALUES(?,?,?) ON CONFLICT(istek_id) DO NOTHING").bind(istek,tk,bugun)]);
+  await otomatikYaz(env,await veriYukle(env));
+  if(zid!=null)await eksiKontrol(env,ay,zid,"taksit-"+istek);
+  return `${e.borc.ad} taksidi ödendi olarak işlendi.${sonra}`;
+}
 async function eksiKontrol(env,ay,zarfId,ref){
   if(zarfId==null)return;
   const v=await veriYukle(env),z=v.durum(ay).zarflar.find(z=>z.id===zarfId);
@@ -85,6 +126,9 @@ async function eksiKontrol(env,ay,zarfId,ref){
 async function harcamaEkle(env,b,bugun,ctx){
   const h=harcamaDogrula(b,bugun);await zarfKontrol(env,h.zarf_id);
   const istek=h.istek_id||crypto.randomUUID();
+  if(await taksitIstegi(env,istek))return {ok:true,mesaj:"Bu kayıt zaten yapılmış."};
+  const tsk=await taksitIsle(env,await veriYukle(env),h,istek,h.zarf_id,bugun);
+  if(tsk)return {ok:true,mesaj:tsk};
   await env.DB.prepare("INSERT INTO harcamalar(istek_id,tutar_kurus,aciklama,zarf_id,tarih,kaynak,etiket) VALUES(?,?,?,?,?,'el',?) ON CONFLICT(istek_id) DO NOTHING").bind(istek,h.tutar_kurus,h.aciklama,h.zarf_id,h.tarih,h.etiket).run();
   const row=await env.DB.prepare("SELECT id,zarf_id,tarih FROM harcamalar WHERE istek_id=?").bind(istek).first();
   await eksiKontrol(env,row.tarih.slice(0,7),row.zarf_id,row.id);
@@ -121,11 +165,15 @@ async function gelirOnerisiYenile(env,id,g){
 }
 async function oneriKarar(env,b,bugun){
   const id=Number(b.id);if(!Number.isInteger(id))throw new Hata("Öneri bulunamadı.");
+  return oneriUygula(env,id,b.karar,b.duzenleme||null,bugun);
+}
+async function oneriUygula(env,id,karar,duzenleme,bugun){
+  const b={karar,duzenleme};
   const row=await env.DB.prepare("SELECT * FROM oneriler WHERE id=?").bind(id).first();
   if(!row)throw new Hata("Öneri bulunamadı.");
   if(row.durum!=="bekliyor")return json({error:"Bu öneri için zaten karar verilmiş."},409);
   const v=await veriYukle(env),oneri={id,tur:row.tur,detay:JSON.parse(row.detay_json)};
-  const r=uygulaSql(oneri,b.karar,b.duzenleme||null,{durum:v.durum,merdiven:v.merdiven,mctx:v.mctx,aktifZarf:v.aktifZarf,simdi:nowIso(),bugun});
+  const r=uygulaSql(oneri,b.karar,b.duzenleme||null,{durum:v.durum,merdiven:v.merdiven,mctx:v.mctx,aktifZarf:v.aktifZarf,borclar:v.borclar,simdi:nowIso(),bugun});
   const al=await env.DB.prepare("UPDATE oneriler SET durum='isleniyor' WHERE id=? AND durum='bekliyor'").bind(id).run();
   if(!al.meta.changes)return json({error:"Bu öneri için zaten karar verilmiş."},409);
   if(r.eskidi){
@@ -136,6 +184,11 @@ async function oneriKarar(env,b,bugun){
   try{await env.DB.batch(r.ifadeler.map(([sql,...p])=>env.DB.prepare(sql).bind(...p)));}
   catch(e){await env.DB.prepare("UPDATE oneriler SET durum='bekliyor' WHERE id=? AND durum='isleniyor'").bind(id).run();throw e;}
   if(oneri.tur==="abonelik"&&b.karar==="onayla"&&v.aktifZarf.has(oneri.detay.zarf_id))await eksiKontrol(env,oneri.detay.tarih.slice(0,7),oneri.detay.zarf_id,"abonelik"+id);
+  if(oneri.tur==="taksit"&&b.karar==="onayla"){
+    const ay=oneri.detay.tarih.slice(0,7);
+    await otomatikYaz(env,await veriYukle(env));
+    if(v.aktifZarf.has(oneri.detay.zarf_id))await eksiKontrol(env,ay,oneri.detay.zarf_id,"taksit"+id);
+  }
   return json({ok:true});
 }
 // ---- Dazai (Aurelius) uçları: x-dazai-key ile, oturumsuz. Cümleleri Dazai aynen söyler.
@@ -163,6 +216,7 @@ async function dazaiHarcama(env,b,bugun,ctx){
   const {istek,onceki}=istekAl(b),v=await veriYukle(env),aktif=v.zarflar.filter(z=>z.aktif);
   let zarf=null;
   if(b.zarf!=null&&String(b.zarf).trim()){zarf=zarfAdiCoz(b.zarf,aktif);if(!zarf)throw new Hata(`"${String(b.zarf).slice(0,40)}" adında zarf yok. Zarflar: ${aktif.map(z=>z.ad).join(", ")||"henüz yok"}.`);}
+  if(await taksitIstegi(env,istek,onceki))return {ok:true,mesaj:"Bu kayıt zaten yapılmış."};
   let eski=await env.DB.prepare("SELECT id,zarf_id,tarih FROM harcamalar WHERE istek_id IN (?,?)").bind(istek,onceki||istek).first();
   if(!eski&&zarf){
     // Zarf sorusunun cevabı farklı anahtarla (geç ya da başka açıklamayla) gelebilir: en son Dazai harcaması zarfsız,
@@ -178,6 +232,8 @@ async function dazaiHarcama(env,b,bugun,ctx){
     return {ok:true,id:eski.id,mesaj:`${zarf.ad} zarfına taşındı. ${zarfCumlesi(zarf.ad,await zarfKalani(env,eski.tarih.slice(0,7),zarf.id))}`};
   }
   const h=harcamaDogrula({...b,istek_id:istek,zarf_id:null},bugun);
+  const tsk=await taksitIsle(env,v,h,istek,zarf?zarf.id:null,bugun);
+  if(tsk)return {ok:true,mesaj:tsk};
   const eslemeler=await hepsi(env,"SELECT kelime,zarf_id FROM zarf_eslemeleri");
   const hedef=zarf||zarfBul(h,aktif,eslemeler);
   await env.DB.prepare("INSERT INTO harcamalar(istek_id,tutar_kurus,aciklama,zarf_id,tarih,kaynak,etiket) VALUES(?,?,?,?,?,'dazai',?) ON CONFLICT(istek_id) DO NOTHING").bind(istek,h.tutar_kurus,h.aciklama,hedef?hedef.id:null,h.tarih,h.etiket).run();
@@ -314,10 +370,11 @@ async function listeKaydet(env,b,bugun){
   const eski=v[LISTE_VERI[tablo]].filter(r=>tablo!=="zarflar"||r.aktif),mevcut=new Set(eski.map(r=>r.id)),tut=new Set(rows.filter(r=>r.id).map(r=>r.id));
   for(const r of rows)if(r.id&&!mevcut.has(r.id))throw new Hata("Liste bu arada değişti; sayfayı yenile.");
   if(tablo==="abonelikler")for(const r of rows)if(r.zarf_id!=null&&!v.aktifZarf.has(r.zarf_id))throw new Hata("Abonelikteki zarf bulunamadı.");
+  if(tablo==="borclar")for(const r of rows)if(r.zarf_id!=null&&!v.aktifZarf.has(r.zarf_id))throw new Hata("Zarf bulunamadı.");
   const st=[],ay=bugun.slice(0,7),durum=v.durum(ay);
   for(const r of rows){
     if(r.id)st.push(env.DB.prepare(`UPDATE ${tablo} SET ${cols.map(c=>c+"=?").join(",")} WHERE id=?`).bind(...cols.map(c=>r[c]),r.id));
-    else if(tablo==="zarflar")st.push(env.DB.prepare("INSERT INTO zarflar(ad,aylik_kurus,sira,aktif,olusturma) VALUES(?,?,?,1,?)").bind(r.ad,r.aylik_kurus,r.sira,bugun));
+    else if(tablo==="zarflar")st.push(env.DB.prepare("INSERT INTO zarflar(ad,aylik_kurus,sira,aktif,olusturma,otomatik) VALUES(?,?,?,1,?,?)").bind(r.ad,r.aylik_kurus,r.sira,bugun,r.otomatik));
     else st.push(env.DB.prepare(`INSERT INTO ${tablo}(${cols.join(",")}) VALUES(${cols.map(()=>"?").join(",")})`).bind(...cols.map(c=>r[c])));
   }
   for(const id of mevcut)if(!tut.has(id)){
@@ -328,6 +385,7 @@ async function listeKaydet(env,b,bugun){
     }else st.push(env.DB.prepare(`DELETE FROM ${tablo} WHERE id=?`).bind(id));
   }
   if(st.length)await env.DB.batch(st);
+  if(["zarflar","borclar","abonelikler"].includes(tablo))await otomatikYaz(env,await veriYukle(env));
   return {ok:true};
 }
 async function ayarKaydet(env,b,bugun){
@@ -423,7 +481,7 @@ async function aracCalistir(env,ad,girdi,bugun,sohbet){
     case "varliklar":return J(await varlikDurumu(env,v,bugun));
     case "piyasa":{const p=await piyasaGorunumu(env,bugun);return J({son_gun:p.pano.sonGun,bayat:p.pano.bayat,kartlar:p.pano.gruplar.flatMap(gr=>gr.kartlar.map(k=>({grup:gr.ad,ad:k.ad,deger:k.deger,birim:k.birim,gun:k.gun,durum:k.durum,degisim:k.degisim,uzun:k.uzun}))),reel_getiri:p.karne});}
     case "plan_bilgisi":return J({gelir_plani:v.gelirPlani.map(x=>({ad:x.ad,tutar:tl(x.tutar_kurus),gun:x.gun})),abonelikler:v.abonelikler.map(x=>({ad:x.ad,tutar:tl(x.tutar_kurus),gun:x.gun,aktif:!!x.aktif})),
-      borclar:v.borclar.map(x=>({ad:x.ad,kalan:tl(x.kalan_kurus),aylik:tl(x.aylik_kurus),kalan_taksit:x.kalan_taksit})),merdiven:merdivenDurumu(v.merdiven,v.mctx),aylik_zarf_gideri:tl(v.mctx.aylikToplam)});
+      borclar:v.borclar.map(x=>({ad:x.ad,kalan:tl(x.kalan_kurus),aylik:tl(x.aylik_kurus),kalan_taksit:x.kalan_taksit,gun:x.gun??null,zarf:x.zarf_id==null?null:(v.zarflar.find(z=>z.id===x.zarf_id)?.ad??null)})),merdiven:merdivenDurumu(v.merdiven,v.mctx),aylik_zarf_gideri:tl(v.mctx.aylikToplam)});
     case "harcama_taslagi":{
       const h=harcamaDogrula({tutar:g.tutar,aciklama:g.aciklama,tarih:g.tarih},bugun);
       let z=null;
@@ -503,10 +561,12 @@ async function asistanVazgec(env,b){
   return json({ok:true});
 }
 async function zamanli(env,cron,simdi){
-  const gun=istanbulGun(simdi),v=await veriYukle(env);
+  const gun=istanbulGun(simdi);let v=await veriYukle(env);
   if(v.ayarlar.kurulum!=="1")return;
+  if(await otomatikYaz(env,v))v=await veriYukle(env);
   const mevcut=new Set((await hepsi(env,"SELECT anahtar FROM oneriler")).map(r=>r.anahtar));
-  const yeni=gunlukOneriler(gun,{gelirPlani:v.gelirPlani,gelirler:v.gelirler,abonelikler:v.abonelikler,mevcut,bekleyen:v.bekleyen,aksam:cron==="30 20 * * *",baslangic:v.ayarlar.baslangic,durum:v.durum});
+  const yeni=[...gunlukOneriler(gun,{gelirPlani:v.gelirPlani,gelirler:v.gelirler,abonelikler:v.abonelikler,mevcut,bekleyen:v.bekleyen,aksam:cron==="30 20 * * *",baslangic:v.ayarlar.baslangic,durum:v.durum}),
+    ...taksitOnerileri(gun,{borclar:v.borclar,mevcut,odenmis:taksitOdenmis(v),baslangic:v.ayarlar.baslangic})];
   for(const o of yeni)await oneriEkle(env,o.tur,o.anahtar,o.detay);
   if(cron==="0 5 * * *"){
     const eski=new Date(Date.now()-90*86400000).toISOString();

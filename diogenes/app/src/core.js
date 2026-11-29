@@ -194,10 +194,10 @@ function varlikKodu(tur,kod){
 }
 const yuzdeDogrula=(v,ad)=>{const n=ondalikOku(v);if(!(n>=0&&n<=100))throw new Hata(`${ad} 0 ile 100 arasında olmalı.`);return n;};
 export const LISTE_SUTUNLARI={
-  zarflar:["ad","aylik_kurus","sira"],
+  zarflar:["ad","aylik_kurus","sira","otomatik"],
   gelir_plani:["ad","tutar_kurus","gun"],
   abonelikler:["ad","tutar_kurus","gun","zarf_id","aktif"],
-  borclar:["ad","kalan_kurus","aylik_kurus","kalan_taksit"],
+  borclar:["ad","kalan_kurus","aylik_kurus","kalan_taksit","gun","zarf_id"],
   birikimler:["tur","ad","tutar_kurus"],
   merdiven:["ad","sira","kural","hedef_kurus","biriken_kurus"],
   izleme:["tur","kod","sira"],
@@ -213,10 +213,14 @@ export function listeDogrula(tablo,satirlar){
   const out=satirlar.map((r,i)=>{
     r=r||{};const id=kimlik(r.id);
     switch(tablo){
-      case "zarflar":return {id,ad:metinDogrula(r.ad,"Zarf adı",40),aylik_kurus:tutarDogrula(r.aylik,{sifir:true}),sira:i+1};
+      case "zarflar":{
+        // Otomatik zarfın aylığı kayıttan sonra borç ve aboneliklerden hesaplanır (borç takibi).
+        const oto=r.otomatik===true||r.otomatik===1||r.otomatik==="1";
+        return {id,ad:metinDogrula(r.ad,"Zarf adı",40),aylik_kurus:oto?0:tutarDogrula(r.aylik,{sifir:true}),sira:i+1,otomatik:oto?1:0};
+      }
       case "gelir_plani":return {id,ad:metinDogrula(r.ad,"Gelir adı",40),tutar_kurus:tutarDogrula(r.tutar),gun:ayGunu(r.gun)};
       case "abonelikler":return {id,ad:metinDogrula(r.ad,"Abonelik adı",40),tutar_kurus:tutarDogrula(r.tutar),gun:ayGunu(r.gun),zarf_id:kimlik(r.zarf_id),aktif:r.aktif===false||r.aktif===0?0:1};
-      case "borclar":return {id,ad:metinDogrula(r.ad,"Borç adı",40),kalan_kurus:tutarDogrula(r.kalan,{sifir:true}),aylik_kurus:tutarDogrula(bos(r.aylik)?"0":r.aylik,{sifir:true}),kalan_taksit:bos(r.kalan_taksit)?null:sayiDogrula(r.kalan_taksit,"Kalan taksit",0,600)};
+      case "borclar":return {id,ad:metinDogrula(r.ad,"Borç adı",40),kalan_kurus:tutarDogrula(r.kalan,{sifir:true}),aylik_kurus:tutarDogrula(bos(r.aylik)?"0":r.aylik,{sifir:true}),kalan_taksit:bos(r.kalan_taksit)?null:sayiDogrula(r.kalan_taksit,"Kalan taksit",0,600),gun:bos(r.gun)?null:ayGunu(r.gun),zarf_id:kimlik(r.zarf_id)};
       case "birikimler":{
         if(!BIRIKIM_TURLERI.some(([v])=>v===r.tur))throw new Hata("Birikim türü geçersiz.");
         return {id,tur:r.tur,ad:metinDogrula(r.ad,"Birikim adı",40),tutar_kurus:tutarDogrula(r.tutar,{sifir:true})};
@@ -331,6 +335,13 @@ export function uygulaSql(oneri,karar,duzenleme,ctx){
       for(const x of k.kaynaklar)ekle("INSERT INTO aktarimlar(ay,zarf_id,merdiven_id,tutar_kurus,oneri_id,tarih) VALUES(?,?,?,?,?,?)",d.ay,x.zarf_id,parcalar[0].id,x.tutar,id,ctx.bugun);
       for(const p of parcalar)ekle("UPDATE merdiven SET biriken_kurus=biriken_kurus+? WHERE id=?",p.tutar,p.id);
     }else for(const x of k.kaynaklar)if(x.zarf_id!==null)dagit(d.ay,x.zarf_id,-x.tutar);
+  }else if(oneri.tur==="taksit"){
+    if(karar==="onayla"){
+      if(!(ctx.borclar||[]).some(b=>b.id===d.borc_id))return {eskidi:"Borç artık yok."};
+      ekle("INSERT INTO harcamalar(istek_id,tutar_kurus,aciklama,zarf_id,tarih,kaynak) VALUES(?,?,?,?,?,'el') ON CONFLICT(istek_id) DO NOTHING",
+        `taksit:${d.borc_id}:${d.tarih.slice(0,7)}`,d.tutar,`${d.ad} taksidi`,ctx.aktifZarf.has(d.zarf_id)?d.zarf_id:null,d.tarih);
+      ekle("UPDATE borclar SET kalan_kurus=MAX(0,kalan_kurus-?),kalan_taksit=CASE WHEN kalan_taksit IS NULL THEN NULL ELSE MAX(0,kalan_taksit-1) END WHERE id=?",d.tutar,d.borc_id);
+    }
   }else throw new Hata("Bilinmeyen öneri türü.");
   ekle("UPDATE oneriler SET durum=?,karar=? WHERE id=?",karar==="onayla"?"onaylandi":"reddedildi",ctx.simdi,id);
   return {ifadeler};
@@ -363,6 +374,10 @@ export function oneriGorunum(o,{durum,zarfAd,merdiven,mctx}){
     return {...temel,baslik:`${ayAdi(d.ay)} kapanışı: ${tl(k.toplam)} hedefe aktarılsın mı?`,
       aciklama:`${hedef?`Hedef: ${hedef.ad}.`:"Tüm basamaklar tamam; son basamağa eklenir."} Reddedersen kalanlar Atanmamış'a döner.${eksi}`,
       satirlar:k.kaynaklar.map(satir),toplam:k.toplam};
+  }
+  if(o.tur==="taksit"){
+    const son=d.kalan_taksit_sonra===0?"bu son taksit.":d.kalan_taksit_sonra==null?"kalan tutar düşer.":`${d.kalan_taksit_sonra} taksit kalır.`;
+    return {...temel,baslik:`${d.ad} taksidi ${tl(d.tutar)} ödendi mi?`,aciklama:`Onaylarsan ${ad(d.zarf_id)} zarfından düşerim; ${son}`,satirlar:[satir({zarf_id:d.zarf_id,tutar:d.tutar})],toplam:d.tutar};
   }
   return {...temel,baslik:"Bilinmeyen öneri",satirlar:[],toplam:0};
 }

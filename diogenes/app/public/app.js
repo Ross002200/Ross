@@ -149,12 +149,12 @@ const LISTELER={
   gelir_plani:{baslik:"Gelir planı",yeni:{ad:"",tutar:"",gun:""},alanlar:[["ad","Ad"],["tutar","Tutar (₺)","para"],["gun","Gün","sayi"]],
     kaynak:()=>D.gelirPlani,donustur:r=>({id:r.id,ad:r.ad,tutar:tlYaz(r.tutar_kurus),gun:String(r.gun)}),
     ilk:()=>[{ad:"Ayın 1'i",tutar:"15000",gun:"1"},{ad:"Ayın 7'si",tutar:"4000",gun:"7"},{ad:"Ayın 16'sı",tutar:"16000",gun:"16"}]},
-  zarflar:{baslik:"Zarflar",yeni:{ad:"",aylik:""},alanlar:[["ad","Zarf adı"],["aylik","Aylık (₺)","para"]],sirali:true,
-    kaynak:()=>D.zarflar.filter(z=>z.aktif).sort((a,b)=>a.sira-b.sira||a.id-b.id),donustur:r=>({id:r.id,ad:r.ad,aylik:tlYaz(r.aylik_kurus)})},
+  zarflar:{baslik:"Zarflar",yeni:{ad:"",aylik:"",otomatik:false},alanlar:[["ad","Zarf adı"],["aylik","Aylık (₺)","para"],["otomatik","Otomatik","onay"]],sirali:true,
+    kaynak:()=>D.zarflar.filter(z=>z.aktif).sort((a,b)=>a.sira-b.sira||a.id-b.id),donustur:r=>({id:r.id,ad:r.ad,aylik:tlYaz(r.aylik_kurus),otomatik:!!r.otomatik})},
   abonelikler:{baslik:"Abonelikler",yeni:{ad:"",tutar:"",gun:"",zarf_id:null},alanlar:[["ad","Ad"],["tutar","Tutar (₺)","para"],["gun","Gün","sayi"],["zarf_id","Zarf","zarf"]],
     kaynak:()=>D.abonelikler,donustur:r=>({id:r.id,ad:r.ad,tutar:tlYaz(r.tutar_kurus),gun:String(r.gun),zarf_id:r.zarf_id,aktif:r.aktif})},
-  borclar:{baslik:"Borçlar",yeni:{ad:"",kalan:"",aylik:"",kalan_taksit:""},alanlar:[["ad","Ad"],["kalan","Kalan (₺)","para"],["aylik","Aylık ödeme (₺)","para"],["kalan_taksit","Kalan taksit","sayi"]],
-    kaynak:()=>D.borclar,donustur:r=>({id:r.id,ad:r.ad,kalan:tlYaz(r.kalan_kurus),aylik:tlYaz(r.aylik_kurus),kalan_taksit:r.kalan_taksit==null?"":String(r.kalan_taksit)})},
+  borclar:{baslik:"Borçlar",yeni:{ad:"",kalan:"",aylik:"",kalan_taksit:"",gun:"",zarf_id:null},alanlar:[["ad","Ad"],["kalan","Kalan (₺)","para"],["aylik","Aylık ödeme (₺)","para"],["kalan_taksit","Kalan taksit","sayi"],["gun","Ödeme günü","sayi"],["zarf_id","Zarf","zarf"]],
+    kaynak:()=>D.borclar,donustur:r=>({id:r.id,ad:r.ad,kalan:tlYaz(r.kalan_kurus),aylik:tlYaz(r.aylik_kurus),kalan_taksit:r.kalan_taksit==null?"":String(r.kalan_taksit),gun:r.gun==null?"":String(r.gun),zarf_id:r.zarf_id??null})},
   varliklar:{baslik:"Varlıklar",yeni:{tur:"tl",ad:"",kod:"",miktar:""},alanlar:[["tur","Tür","varlik"],["ad","Ad"],["kod","Kod (fon/hisse/USD)"],["miktar","Miktar (ör. 5,25)","para"]],
     kaynak:()=>D.varliklar||[],donustur:varlikSatiri},
   politika:{baslik:"Politika kuralları",yeni:{tur:"sinif",hedef:"altin",alt:"",ust:""},alanlar:[["tur","Kural","politika"],["hedef","Sınıf","sinif"],["alt","En az (% / ay)","para"],["ust","En çok (%)","para"]],
@@ -173,25 +173,32 @@ function listeEditoru(anahtar,ekBilgi){
   const bildirEk=()=>{if(ekBilgi)ekBilgi(satirlar);};
   function girdi(r,[k,etiket,tur]){
     const degis=e=>{r[k]=e.target.value===""&&tur==="zarf"?null:e.target.value;bildirEk();};
+    if(tur==="onay"){
+      // Otomatik zarf: aylığı bağlı borç ve aboneliklerden hesaplanır (borç takibi).
+      const bagsiz=r[k]&&r.id&&!(D.borclar||[]).some(b=>b.zarf_id===r.id)&&!(D.abonelikler||[]).some(a=>a.aktif&&a.zarf_id===r.id);
+      return h("label",{class:"onay",title:"Aylığı bağlı borç ve aboneliklerden hesapla"},h("input",{type:"checkbox","aria-label":"Aylığı borç ve aboneliklerden hesapla",checked:!!r[k],onchange:e=>{r[k]=e.target.checked;yeniden();}}),etiket,bagsiz&&h("small",{class:"uyari"}," Bu zarfa bağlı borç ya da abonelik yok."));
+    }
     if(tur==="zarf")return h("select",{"aria-label":etiket,onchange:degis},h("option",{value:""},"Atanmamış"),D.zarflar.filter(z=>z.aktif).map(z=>h("option",{value:z.id,selected:String(z.id)===String(r[k])},z.ad)));
     if(tur==="varlik")return h("select",{"aria-label":etiket,onchange:degis},VARLIK_TURLERI.map(([v,a])=>h("option",{value:v,selected:v===r[k]},a)));
     if(tur==="politika")return h("select",{"aria-label":etiket,onchange:degis},[["sinif","Sınıf bandı"],["tek","Tek varlık sınırı"],["acil","Acil fon (ay)"]].map(([v,a])=>h("option",{value:v,selected:v===r[k]},a)));
     if(tur==="sinif")return h("select",{"aria-label":etiket,onchange:degis},SINIFLAR.map(([v,a])=>h("option",{value:v,selected:v===r[k]},a)));
     if(tur==="izleme")return h("select",{"aria-label":etiket,onchange:degis},[["bist","BIST"],["abd","ABD"],["fon","Fon"]].map(([v,a])=>h("option",{value:v,selected:v===r[k]},a)));
-    const kurallı=k==="hedef"&&r.kural;
+    const kurallı=(k==="hedef"&&r.kural)||(k==="aylik"&&r.otomatik);
     return h("input",{"aria-label":etiket,placeholder:kurallı?"Otomatik":etiket,disabled:!!kurallı,value:r[k]??"",inputmode:tur==="para"?"decimal":tur==="sayi"?"numeric":"text",oninput:degis});
   }
   function yeniden(){
-    kutu.replaceChildren(...satirlar.map((r,i)=>h("div",{class:"satir",style:`grid-template-columns:repeat(${L.alanlar.length},1fr) auto`},
-      L.alanlar.map(a=>girdi(r,a)),
-      h("div",{class:"satir-dugme"},
+    // Beşten fazla alanlı listeler (borçlar) telefonda sığsın: üç sütun, her alanın üstünde küçük başlık.
+    const genis=L.alanlar.length>4;
+    kutu.replaceChildren(...satirlar.map((r,i)=>h("div",{class:"satir"+(genis?" genis":""),style:genis?"grid-template-columns:repeat(3,minmax(0,1fr))":`grid-template-columns:repeat(${L.alanlar.length},1fr) auto`},
+      L.alanlar.map(a=>genis?h("label",{class:"alan"},h("small",{},a[1]),girdi(r,a)):girdi(r,a)),
+      h("div",{class:"satir-dugme"+(genis?" satir-alt":"")},
         L.sirali&&h("button",{type:"button",class:"ikon","aria-label":"Yukarı taşı",disabled:i===0,onclick:()=>{[satirlar[i-1],satirlar[i]]=[satirlar[i],satirlar[i-1]];yeniden();}},"↑"),
         h("button",{type:"button",class:"ikon","aria-label":"Satırı sil",onclick:()=>{satirlar.splice(i,1);yeniden();}},"✕")))),
       h("button",{type:"button",onclick:()=>{satirlar.push({...L.yeni});yeniden();}},"+ Ekle"));
     bildirEk();
   }
   yeniden();
-  const SECIM=new Set(["zarf","izleme","varlik","politika","sinif"]);
+  const SECIM=new Set(["zarf","izleme","varlik","politika","sinif","onay"]);
   const temiz=()=>satirlar.filter(r=>L.alanlar.some(([k,,t])=>!SECIM.has(t)&&String(r[k]??"").trim()));
   return {el:kutu,kaydet:()=>api("/api/liste",{method:"PUT",govde:{tablo:anahtar,satirlar:temiz()}})};
 }

@@ -44,6 +44,11 @@ label{display:block;margin:10px 0}label>span{display:block;font-size:13px;color:
 .bildiri{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(150px + env(safe-area-inset-bottom));background:var(--kart2);border:1px solid var(--cizgi);padding:10px 16px;border-radius:10px;z-index:20;max-width:90vw}
 .bildiri.hata{border-color:var(--eksi);color:var(--eksi)}
 .liste .satir{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;align-items:center;margin:6px 0}
+.liste label.onay{display:flex;gap:6px;align-items:center;font-size:13px;line-height:1.3}
+.liste label.onay small.uyari{color:var(--uyari)}
+.liste .satir.genis{border-bottom:1px solid var(--cizgi);padding-bottom:8px}
+.liste label.alan{display:flex;flex-direction:column;gap:2px;min-width:0}.liste label.alan small{font-size:11px;color:var(--soluk)}
+.satir-dugme.satir-alt{grid-column:1/-1;justify-content:flex-end}
 .satir-dugme{display:flex}
 .sayac{font-size:14px;color:var(--soluk)}.sayac.eksi{color:var(--eksi)}
 .buyuk{font-size:36px;font-weight:700}

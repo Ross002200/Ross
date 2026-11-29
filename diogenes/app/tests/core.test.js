@@ -123,10 +123,10 @@ test("ozgurlukSuresi", () => {
 
 test("listeDogrula: zarflar sıra alır, TL kuruşa döner", () => {
   assert.deepEqual(c.listeDogrula("zarflar",[{ad:"Kira",aylik:"10.000"},{id:"4",ad:" Yemek ",aylik:"0"}]),
-    [{id:null,ad:"Kira",aylik_kurus:1000000,sira:1},{id:4,ad:"Yemek",aylik_kurus:0,sira:2}]);
+    [{id:null,ad:"Kira",aylik_kurus:1000000,sira:1,otomatik:0},{id:4,ad:"Yemek",aylik_kurus:0,sira:2,otomatik:0}]);
   assert.deepEqual(c.listeDogrula("gelir_plani",[{ad:"Burs",tutar:"4000",gun:"7"}]),[{id:null,ad:"Burs",tutar_kurus:400000,gun:7}]);
   assert.deepEqual(c.listeDogrula("merdiven",[{ad:"Acil",kural:"acil3",hedef:"",biriken:""}]),[{id:null,ad:"Acil",sira:1,kural:"acil3",hedef_kurus:null,biriken_kurus:0}]);
-  assert.deepEqual(c.listeDogrula("borclar",[{ad:"KYK",kalan:"20000",aylik:"500",kalan_taksit:""}]),[{id:null,ad:"KYK",kalan_kurus:2000000,aylik_kurus:50000,kalan_taksit:null}]);
+  assert.deepEqual(c.listeDogrula("borclar",[{ad:"KYK",kalan:"20000",aylik:"500",kalan_taksit:""}]),[{id:null,ad:"KYK",kalan_kurus:2000000,aylik_kurus:50000,kalan_taksit:null,gun:null,zarf_id:null}]);
   assert.deepEqual(c.listeDogrula("birikimler",[{tur:"altin",ad:"Gram",tutar:"3000"}]),[{id:null,tur:"altin",ad:"Gram",tutar_kurus:300000}]);
   assert.deepEqual(c.listeDogrula("abonelikler",[{ad:"Spotify",tutar:"60",gun:"12",zarf_id:"2"}]),[{id:null,ad:"Spotify",tutar_kurus:6000,gun:12,zarf_id:2,aktif:1}]);
 });
