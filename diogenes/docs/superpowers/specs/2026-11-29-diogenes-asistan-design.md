@@ -159,3 +159,22 @@ Bugünün tarihi ve ayı her kullanıcı mesajının başına küçük bir bağl
 2. Diyar `ANTHROPIC_API_KEY` değerini girer: `npx wrangler secret put ANTHROPIC_API_KEY`, `diogenes/app` klasöründe çalıştırılır.
 3. Diogenes yayınlanır.
 4. Birkaç soruyla canlı deneme yapılır.
+
+## 12. Uygulama notları (2026-11-29)
+
+**Yayın durumu.** `0006` migrasyonu uzaktaki veritabanına uygulandı ve Diogenes yayına alındı. `/api/asistan` oturumsuz isteğe 401 dönüyor. Asistanın çalışması için Diyar'ın `ANTHROPIC_API_KEY` anahtarını girmesi gerekiyor; canlı denemeyi de Diyar yapacak.
+
+**Kararlar:**
+- Araçlarda `strict` kullanılmadı, çünkü isteğe bağlı alanlar var. Girdiler sunucuda `aracGirdisi` ile doğrulanıyor.
+- Araç çağrısı ortasında kesilen bir cevapta (ör. `max_tokens`), her `tool_use` için bir `is_error` sonucu ekleniyor. Böylece sohbet geçmişi geçerli kalıyor (inceleme bulgusu).
+- `pause_turn` da tur sayılıyor. Tek bir soru için en çok `maxTur+3` istek gönderiliyor.
+- İsteklerde son mesajın son bloğuna `cache_control` ekleniyor. Bu işaret yalnızca istek kopyasına konuyor, saklanan geçmişe yazılmıyor.
+- Sohbet boyutu 300.000 karakteri aşınca 409 "Yeni sohbet" dönüyor. API'den "too long" içerikli 400 gelirse de aynı 409 dönüyor (inceleme bulgusu).
+- Günlük sınır kontrolü, anahtar kontrolünden önce yapılıyor; böylece sınır yerelde anahtarsız test edilebiliyor. Reddedilen tur geçmişe kaydedilmiyor.
+
+**Ertelenen küçük bulgular:**
+- Red ya da API hatası alınan turda açılan taslak kartlar `bekliyor` durumunda kalıyor.
+- Gelir onayında `oneriEkle` hata verirse kart bir daha onaylanamıyor.
+- Günlük sayaçta yarış durumu var; aynı sohbette paralel gönderimler olabiliyor.
+- Bir isteğin toplam süresi için genel bir sınır yok.
+- İstek sürerken onay düğmeleri tıklanabilir kalıyor.
