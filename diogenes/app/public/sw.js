@@ -1,5 +1,5 @@
 // Ağ önce; ağ yoksa son kopya. API hiç önbelleğe alınmaz. Push: içeriksiz gelir, son bildirim kendi sunucumuzdan okunur.
-const C="diogenes-v4";
+const C="diogenes-v5";
 self.addEventListener("install",()=>self.skipWaiting());
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",e=>{

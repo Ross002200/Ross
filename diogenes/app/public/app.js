@@ -39,7 +39,9 @@ function ciz(){
 }
 const SEKMELER=[["zarflar","Zarflar"],["hedefler","Varlıklar"],["gecmis","Geçmiş"],["karne","Karne"],["piyasa","Piyasa"]];
 const ust=()=>h("header",{class:"ust"},h("h1",{},sekme==="ayarlar"?"Ayarlar":"Diogenes"),
-  h("button",{class:"ikon","aria-label":sekme==="ayarlar"?"Ayarları kapat":"Ayarlar",onclick:()=>{sekme=sekme==="ayarlar"?"zarflar":"ayarlar";ciz();}},sekme==="ayarlar"?"✕":"⚙︎"));
+  h("div",{class:"ust-dugmeler"},
+    sekme!=="ayarlar"&&h("button",{class:"ikon","aria-label":"Asistana sor",onclick:()=>sohbetAc()},"💬"),
+    h("button",{class:"ikon","aria-label":sekme==="ayarlar"?"Ayarları kapat":"Ayarlar",onclick:()=>{sekme=sekme==="ayarlar"?"zarflar":"ayarlar";ciz();}},sekme==="ayarlar"?"✕":"⚙︎")));
 const alt=()=>h("nav",{class:"alt"},SEKMELER.map(([k,ad])=>h("button",{class:sekme===k?"secili":"",onclick:()=>{sekme=k;ciz();}},ad)));
 function ayDegis(n){const [y,m]=ay.split("-").map(Number);ay=new Date(Date.UTC(y,m-1+n,1)).toISOString().slice(0,7);yukle();}
 const aySecici=()=>h("div",{class:"ay"},h("button",{class:"ikon","aria-label":"Önceki ay",onclick:()=>ayDegis(-1)},"‹"),h("strong",{},ayAdi(ay)),h("button",{class:"ikon","aria-label":"Sonraki ay",onclick:()=>ayDegis(1)},"›"));
@@ -386,6 +388,47 @@ function karneEkrani(){
       h("section",{class:"kart"},h("h2",{},"Nereye gitti?"),secim,dokumYer));
   }).catch(e=>{yer.textContent=e.message;});
   return ana;
+}
+const ORNEK_SORULAR=["Bu ay en çok nereye harcadım?","Altınım ve dövizim ne durumda?","Migros'a 450 lira yaz"];
+function sohbetAc(){
+  let sohbet=sakla.oku("sohbet")||"",bekliyor=false;
+  const liste=h("div",{class:"mesajlar","aria-live":"polite"}),kalan=h("small",{class:"kalan"});
+  const girdi=h("textarea",{rows:2,maxlength:1000,placeholder:"Sor ya da yaz: “Migros'a 450 lira yaz”","aria-label":"Mesaj"});
+  const gonder=h("button",{class:"ana",type:"submit"},"Gönder");
+  const kart=t=>h("div",{class:"tkart "+t.durum},h("span",{},t.ozet),
+    t.durum==="bekliyor"?h("div",{class:"dugmeler"},
+      h("button",{class:"ana",onclick:()=>karar(t.id,"onayla")},"Onayla"),h("button",{onclick:()=>karar(t.id,"vazgec")},"Vazgeç"))
+      :h("small",{},{onaylandi:"✓ Kaydedildi",vazgecildi:"Vazgeçildi",isleniyor:"İşleniyor…"}[t.durum]||t.durum));
+  const ciz2=g=>{
+    const ogeler=g.mesajlar.map(m=>h("div",{class:"mesaj "+m.rol},m.metin));
+    if(!ogeler.length)ogeler.push(h("div",{class:"ornekler"},h("p",{},"Bütçen, harcamaların, varlıkların ve piyasa hakkında sor. İşlemler için onay kartı çıkar; sen onaylamadan hiçbir şey kaydedilmez."),
+      ORNEK_SORULAR.map(q=>h("button",{type:"button",onclick:()=>{girdi.value=q;gonderIs();}},q))));
+    liste.replaceChildren(...ogeler,...g.taslaklar.map(kart));
+    kalan.textContent=`Bugün ${g.kalan_soru} soru hakkın kaldı.`;
+    liste.scrollTop=liste.scrollHeight;
+  };
+  const yenile=async()=>{try{ciz2(await api(`/api/asistan?sohbet=${encodeURIComponent(sohbet)}`));}catch(e){bildir(e.message,true);}};
+  async function karar(id,k){
+    try{const r=await api(`/api/asistan/${k}`,{method:"POST",govde:{taslak_id:id}});if(r.ozet)bildir("Kaydedildi.");}
+    catch(e){bildir(e.message,true);}
+    await yenile();
+  }
+  async function gonderIs(){
+    const m=girdi.value.trim();if(!m||bekliyor)return;
+    bekliyor=true;gonder.disabled=girdi.disabled=true;gonder.textContent="Düşünüyor…";
+    liste.append(h("div",{class:"mesaj user"},m));liste.scrollTop=liste.scrollHeight;
+    try{const r=await api("/api/asistan",{method:"POST",govde:{sohbet:sohbet||undefined,mesaj:m}});sohbet=r.sohbet;sakla.yaz("sohbet",sohbet);girdi.value="";}
+    catch(e){bildir(e.message,true);}
+    finally{bekliyor=false;gonder.disabled=girdi.disabled=false;gonder.textContent="Gönder";}
+    await yenile();
+  }
+  girdi.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();gonderIs();}});
+  const arka=h("div",{class:"sohbet",role:"dialog","aria-label":"Asistan"},
+    h("header",{class:"ust"},h("h1",{},"Diogenes'e sor"),h("div",{class:"ust-dugmeler"},
+      h("button",{class:"ikon","aria-label":"Yeni sohbet",onclick:()=>{sohbet="";sakla.yaz("sohbet","");yenile();}},"＋"),
+      h("button",{class:"ikon","aria-label":"Kapat",onclick:()=>{arka.remove();yukle();}},"✕"))),
+    liste,h("form",{class:"yaz",onsubmit:e=>{e.preventDefault();gonderIs();}},girdi,gonder),kalan);
+  document.body.append(arka);girdi.focus();yenile();
 }
 function piyasaEkrani(){
   const yer=h("p",{},"Yükleniyor…"),ana=h("main",{},yer);
