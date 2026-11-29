@@ -180,3 +180,19 @@ Kurulum sihirbazındaki "Şu anki birikimin" adımı varlık editörünü kullan
 2. Diogenes yayınlanır.
 3. Diyar varlıklarını kendi birimlerine çevirir.
 4. Bir sonraki sabah işinde fon ve hisse fiyatlarının geldiği kontrol edilir.
+
+## 12. Uygulama notları (2026-11-29)
+
+Yayında: `0005` uzakta uygulandı. Canlıda `birikimler` içinde tutarı sıfırdan büyük satır yoktu (kurulum tamamlanmamıştı), bu yüzden taşıma 0 → 0 oldu. Diogenes yayınlandı; `/api/durum` ve `/api/izleme-listesi` anahtarsız 401 döndü.
+
+Kararlar:
+- TL dışındaki birimlerde "2.500" gibi nokta + 3 haneli değerler reddedilir ve "Ondalık için virgül kullan" hatası verilir. Baştaki 0 binlik ayırıcı sayılmaz ("0.125" → 0,125). TL ve mevduatta nokta binlik ayırıcıdır (inceleme bulgusu).
+- En çok 20 farklı fon ya da hisse kodu eklenebilir; sabah fiyat gövdesinin 2000 satır sınırı aşılmasın diye (inceleme bulgusu).
+- Hesap makineleri eksi ve yüzde işaretli girdiyi okur (`isaretliOku`). Okunamayan girdi %0 sayılmaz, uyarı gösterilir (inceleme bulgusu).
+- Taşımada kısaltılan adın sonundaki boşluk kırpılır (`rtrim`).
+- Doğrulama `core.js` içindedir. Projeksiyonda her ay önce getiri işler, sonra katkı eklenir.
+
+Ertelenen küçük bulgular:
+- Alış ayı en eski TÜFE ayından önceyse reel kâr boş kalır; bunu sınayan test yok.
+- Formda tür değişince gizli alanlar yine gönderilir; sunucu bunları yok sayar.
+- Rakamı boş politika kuralı uyarı verilmeden düşer.
