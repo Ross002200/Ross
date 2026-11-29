@@ -164,4 +164,26 @@ assert.equal((await pz("/api/piyasa",{gun:bug,satirlar:Array.from({length:900},(
 assert.equal((await pz("/api/piyasa",{gun:bug,satirlar:[],not:"x".repeat(600*1024)})).status,400,"512 KB sınırı");
 assert.ok(pv.pano.gruplar.flatMap(g=>g.kartlar).every(k=>!k.kod.startsWith("BIST:")||k.kod==="BIST:THYAO"),"yalnız izleme listesindeki hisseler");
 assert.ok(kk.GRAM.uzun&&"r12" in kk.GRAM.uzun,"kart uzun değişim taşır");
+// ---- Harcama analizi (Yemek daha önce silindi: bu bölüm kendi "Karne" zarfını ekler, mevcut zarfları korur)
+let ds=await tamam("/api/durum");
+await tamam("/api/liste",{method:"PUT",govde:{tablo:"zarflar",satirlar:[...ds.zarflar.filter(z=>z.aktif).map(z=>({id:z.id,ad:z.ad,aylik:String(z.aylik_kurus/100).replace(".",",")})),{ad:"Karne",aylik:"1000"}]}});
+ds=await tamam("/api/durum");const buAy=ds.ay,karneZ=zarf(ds,"Karne").id;
+await tamam("/api/harcama",{method:"POST",govde:{istek_id:"duman-karne-1",tutar:"90",aciklama:"Kahve",zarf_id:karneZ}});
+await tamam("/api/harcama",{method:"POST",govde:{istek_id:"duman-karne-2",tutar:"85",aciklama:"kahve 2",zarf_id:karneZ}});
+ds=await tamam("/api/durum");
+assert.ok(Array.isArray(ds.sik)&&ds.sik.some(x=>x.aciklama==="kahve 2"&&x.zarf_id===karneZ&&x.tutar===8500),"durum sık harcamaları taşır");
+assert.ok(ds.tahmin&&Array.isArray(ds.tahmin.esleme)&&ds.tahmin.gecmis.some(([k,z])=>k==="kahve"&&z===karneZ),"durum zarf tahminini taşır");
+const krn=await tamam(`/api/karne?ay=${buAy}`);
+assert.ok(krn.zarflar.some(z=>z.ad==="Karne"&&z.harcanan===17500&&z.plan===100000),"karnede Karne zarfı");
+assert.ok("tasarrufOrani" in krn.toplam&&Array.isArray(krn.aylar)&&Array.isArray(krn.dokum.kucukler));
+assert.ok(krn.dokum.gruplar.some(g=>g.ad==="Kahve"||g.ad==="kahve 2"),"döküm kahveleri gruplar");
+assert.equal(krn.kapandi,false);
+assert.equal((await istek("/api/karne?ay=2099-01")).status,400,"gelecek ay 400");
+assert.equal((await istek("/api/karne?ay=bozuk")).status,400,"bozuk ay 400");
+const kz=await tamam(`/api/karne?ay=${buAy}&zarf=${karneZ}`);
+assert.ok(kz.dokum.gruplar.length===1&&kz.dokum.gruplar.every(g=>g.zarf_id===karneZ&&g.adet===2),"döküm zarfa göre süzülür");
+// Bildirim anahtarı yerelde yok: harcama yine kaydedilir; Dazai tutarı, zarfı ve kalanı söyler.
+const dk=await fetch(TABAN+"/api/dazai/harcama",{method:"POST",headers:{"Content-Type":"application/json","x-dazai-key":vars.DAZAI_KEY},
+  body:JSON.stringify({istek_id:"duman-teyit-1",tutar:"51",aciklama:"Simit",zarf:"Karne"})}).then(r=>r.json());
+assert.match(dk.mesaj,/^51 ₺ Simit Karne zarfına yazıldı\. Karne kalan /,"Dazai tutarı, zarfı ve kalanı söyler");
 console.log("Duman testi GEÇTİ");

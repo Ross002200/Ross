@@ -3,6 +3,7 @@
 import {Hata,istanbulGun,durumOlusturucu,bekleyenDus,merdivenDurumu,dagitimOner,gunlukOneriler,uygulaSql,oneriGorunum,listeDogrula,LISTE_SUTUNLARI,harcamaDogrula,gelirDogrula,gecerliGun,tl,metinDogrula,gunEkle} from "./core.js";
 import {panoGorunum,seritOlustur,karne,ozetMetni,piyasaGovdeDogrula,uzunDegisim} from "./piyasa.js";
 import {zarfAdiCoz,zarfBul,esleKelimeleri,planBul,bugunCevabi} from "./dazai.js";
+import {karneHesapla,dokum,sikHarcamalar,gecmisTahmin,uyariKontrol,karneBildirimi} from "./harcama.js";
 
 const COOKIE="diogenes_oturum",SESSION_SECONDS=180*24*3600,MAX_GOVDE=64*1024;
 const enc=new TextEncoder();
@@ -52,9 +53,10 @@ const oneriEkle=(env,tur,anahtar,detay)=>env.DB.prepare("INSERT INTO oneriler(tu
 async function durumYaniti(env,ay,bugun){
   const v=await veriYukle(env),zarfAd=new Map(v.zarflar.map(z=>[z.id,z.ad]));
   const bekleyen=await hepsi(env,"SELECT * FROM oneriler WHERE durum='bekliyor' ORDER BY id");
+  const esleme=(await hepsi(env,"SELECT kelime,zarf_id FROM zarf_eslemeleri")).map(r=>[r.kelime,r.zarf_id]);
   return {bugun,ay,kurulum:v.ayarlar.kurulum==="1",getiri:Number(v.ayarlar.getiri||"0"),durum:v.durum(ay),
     oneriler:bekleyen.map(r=>oneriGorunum({id:r.id,tur:r.tur,detay:JSON.parse(r.detay_json)},{durum:v.durum,zarfAd,merdiven:v.merdiven,mctx:v.mctx})),
-    merdiven:merdivenDurumu(v.merdiven,v.mctx),zarflar:v.zarflar,gelirPlani:v.gelirPlani,abonelikler:v.abonelikler,borclar:v.borclar,birikimler:v.birikimler,aylikToplam:v.mctx.aylikToplam,izleme:v.izleme,serit:seritOlustur(await hepsi(env,"SELECT * FROM piyasa WHERE kod IN ('USDTRY','GRAM','XU100') AND gun>=?",gunEkle(bugun,-10)),bugun)};
+    merdiven:merdivenDurumu(v.merdiven,v.mctx),zarflar:v.zarflar,gelirPlani:v.gelirPlani,abonelikler:v.abonelikler,borclar:v.borclar,birikimler:v.birikimler,aylikToplam:v.mctx.aylikToplam,izleme:v.izleme,serit:seritOlustur(await hepsi(env,"SELECT * FROM piyasa WHERE kod IN ('USDTRY','GRAM','XU100') AND gun>=?",gunEkle(bugun,-10)),bugun),sik:sikHarcamalar(v.harcamalar,bugun),tahmin:{esleme,gecmis:gecmisTahmin(v.harcamalar,bugun)}};
 }
 async function zarfKontrol(env,zarfId){
   if(zarfId==null)return;
@@ -68,15 +70,16 @@ async function eksiKontrol(env,ay,zarfId,ref){
   const var_=await env.DB.prepare("SELECT 1 AS x FROM oneriler WHERE durum='bekliyor' AND anahtar LIKE ?").bind(`kaydirma:${ay}:${zarfId}:%`).first();
   if(!var_)await oneriEkle(env,"kaydirma",`kaydirma:${ay}:${zarfId}:${ref}`,{ay,zarf_id:zarfId});
 }
-async function harcamaEkle(env,b,bugun){
+async function harcamaEkle(env,b,bugun,ctx){
   const h=harcamaDogrula(b,bugun);await zarfKontrol(env,h.zarf_id);
   const istek=h.istek_id||crypto.randomUUID();
   await env.DB.prepare("INSERT INTO harcamalar(istek_id,tutar_kurus,aciklama,zarf_id,tarih,kaynak,etiket) VALUES(?,?,?,?,?,'el',?) ON CONFLICT(istek_id) DO NOTHING").bind(istek,h.tutar_kurus,h.aciklama,h.zarf_id,h.tarih,h.etiket).run();
   const row=await env.DB.prepare("SELECT id,zarf_id,tarih FROM harcamalar WHERE istek_id=?").bind(istek).first();
   await eksiKontrol(env,row.tarih.slice(0,7),row.zarf_id,row.id);
+  arkada(ctx,uyariGonder(env,row.zarf_id,row.tarih,bugun));
   return {ok:true,id:row.id};
 }
-async function harcamaDuzenle(env,b,bugun){
+async function harcamaDuzenle(env,b,bugun,ctx){
   const id=Number(b.id),h=harcamaDogrula({...b,istek_id:null},bugun);
   const eski=await env.DB.prepare("SELECT zarf_id FROM harcamalar WHERE id=?").bind(id).first();
   if(!eski)throw new Hata("Harcama bulunamadı.");
@@ -84,6 +87,7 @@ async function harcamaDuzenle(env,b,bugun){
   const r=await env.DB.prepare("UPDATE harcamalar SET tutar_kurus=?,aciklama=?,zarf_id=?,tarih=? WHERE id=?").bind(h.tutar_kurus,h.aciklama,h.zarf_id,h.tarih,id).run();
   if(!r.meta.changes)throw new Hata("Harcama bulunamadı.");
   await eksiKontrol(env,h.tarih.slice(0,7),h.zarf_id,id);
+  arkada(ctx,uyariGonder(env,h.zarf_id,h.tarih,bugun));
   return {ok:true};
 }
 async function gelirEkle(env,b,bugun,istek=null,planId=null){
@@ -143,7 +147,7 @@ async function dazaiBugun(env,url,bugun){
     oneriler:oneriler.map(o=>oneriGorunum(o,{durum:v.durum,zarfAd,merdiven:v.merdiven,mctx:v.mctx})),
     kaydirmaZarflari:new Set(oneriler.filter(o=>o.tur==="kaydirma").map(o=>o.detay.zarf_id))});
 }
-async function dazaiHarcama(env,b,bugun){
+async function dazaiHarcama(env,b,bugun,ctx){
   const {istek,onceki}=istekAl(b),v=await veriYukle(env),aktif=v.zarflar.filter(z=>z.aktif);
   let zarf=null;
   if(b.zarf!=null&&String(b.zarf).trim()){zarf=zarfAdiCoz(b.zarf,aktif);if(!zarf)throw new Hata(`"${String(b.zarf).slice(0,40)}" adında zarf yok. Zarflar: ${aktif.map(z=>z.ad).join(", ")||"henüz yok"}.`);}
@@ -158,7 +162,7 @@ async function dazaiHarcama(env,b,bugun){
   if(eski){
     if(!zarf||eski.zarf_id!=null)return {ok:true,id:eski.id,mesaj:"Bu kayıt zaten yapılmış."};
     await env.DB.prepare("UPDATE harcamalar SET zarf_id=? WHERE id=? AND zarf_id IS NULL").bind(zarf.id,eski.id).run();
-    await esle(env,b,zarf.id,bugun);await eksiKontrol(env,eski.tarih.slice(0,7),zarf.id,eski.id);
+    await esle(env,b,zarf.id,bugun);await eksiKontrol(env,eski.tarih.slice(0,7),zarf.id,eski.id);arkada(ctx,uyariGonder(env,zarf.id,eski.tarih,bugun));
     return {ok:true,id:eski.id,mesaj:`${zarf.ad} zarfına taşındı. ${zarfCumlesi(zarf.ad,await zarfKalani(env,eski.tarih.slice(0,7),zarf.id))}`};
   }
   const h=harcamaDogrula({...b,istek_id:istek,zarf_id:null},bugun);
@@ -169,6 +173,7 @@ async function dazaiHarcama(env,b,bugun){
   if(zarf)await esle(env,b,zarf.id,bugun);
   if(!hedef)return {ok:true,id:row.id,zarf_sor:true,zarflar:aktif.map(z=>z.ad),mesaj:`${tl(h.tutar_kurus)} ${h.aciklama} şimdilik Atanmamış'a yazıldı. Hangi zarfa yazayım? Zarflar: ${aktif.map(z=>z.ad).join(", ")||"henüz yok"}.`};
   await eksiKontrol(env,h.tarih.slice(0,7),hedef.id,row.id);
+  arkada(ctx,uyariGonder(env,hedef.id,h.tarih,bugun));
   return {ok:true,id:row.id,mesaj:`${tl(h.tutar_kurus)} ${h.aciklama} ${hedef.ad} zarfına yazıldı. ${zarfCumlesi(hedef.ad,await zarfKalani(env,h.tarih.slice(0,7),hedef.id))}`};
 }
 async function dazaiGelir(env,b,bugun){
@@ -214,7 +219,7 @@ async function dazaiOnayla(env,b,bugun){
   if(r.status!==200)return r;
   return json({ok:true,mesaj:`${karar==="onayla"?"Onaylandı":"Reddedildi"}: ${baslik}`});
 }
-async function dazaiApi(req,env,url,bugun){
+async function dazaiApi(req,env,url,bugun,ctx){
   const key=req.headers.get("x-dazai-key")||"";
   if(!env.DAZAI_KEY||!key||!(await safeEqual(key,env.DAZAI_KEY)))return json({error:"Yetkisiz."},401);
   const p=url.pathname,m=req.method;
@@ -222,7 +227,7 @@ async function dazaiApi(req,env,url,bugun){
     if(p==="/api/dazai/bugun"&&m==="GET")return json(await dazaiBugun(env,url,bugun));
     if(m==="POST"){
       const b=await dazaiGovde(req);
-      if(p==="/api/dazai/harcama")return json(await dazaiHarcama(env,b,bugun));
+      if(p==="/api/dazai/harcama")return json(await dazaiHarcama(env,b,bugun,ctx));
       if(p==="/api/dazai/gelir")return json(await dazaiGelir(env,b,bugun));
       if(p==="/api/dazai/onayla")return await dazaiOnayla(env,b,bugun);
     }
@@ -268,6 +273,23 @@ async function piyasaApi(req,env,url,bugun){
 }
 // Bildirim servisine vekâlet (yayında BILDIRIM service binding; yerelde normal adres).
 const bildirimFetch=(env,yol,init={})=>{const u=`https://diogenes-bildirim.diyarross.com${yol}`;return env.BILDIRIM?env.BILDIRIM.fetch(new Request(u,init)):fetch(u,init);};
+// Diogenes'in kendi bildirimi: bildirim servisine /gonder (BILDIRIM_TOKEN = servisteki GONDER_TOKEN). Anahtar yoksa (yerel) denenmez.
+async function bildirimGonder(env,u,etiket){
+  if(!env.BILDIRIM_TOKEN)return false;
+  const r=await bildirimFetch(env,"/gonder",{method:"POST",headers:{"Content-Type":"application/json",Authorization:`Bearer ${env.BILDIRIM_TOKEN}`},
+    body:JSON.stringify({title:u.baslik,message:u.metin,tags:[etiket],priority:4})});
+  return r.ok;
+}
+const uyariYaz=(env,anahtar,bugun)=>env.DB.prepare("INSERT INTO uyarilar(anahtar,tarih) VALUES(?,?) ON CONFLICT(anahtar) DO NOTHING").bind(anahtar,bugun).run();
+// Harcamadan sonra, kaydı bekletmeden: zarf bu ay hızlı gidiyor ya da bittiyse ayda bir bildirim. Geçmiş ayın harcaması uyarı doğurmaz.
+async function uyariGonder(env,zarfId,tarih,bugun){
+  const ay=bugun.slice(0,7);
+  if(zarfId==null||tarih.slice(0,7)!==ay||!env.BILDIRIM_TOKEN)return;
+  const v=await veriYukle(env),z=v.durum(ay).zarflar.find(x=>x.id===zarfId);if(!z)return;
+  const gonderilmis=new Set((await hepsi(env,"SELECT anahtar FROM uyarilar WHERE anahtar IN (?,?)",`hiz:${ay}:${zarfId}`,`bitti:${ay}:${zarfId}`)).map(r=>r.anahtar));
+  for(const u of uyariKontrol(z,bugun,gonderilmis))if(await bildirimGonder(env,u,"uyari"))await uyariYaz(env,u.anahtar,bugun);
+}
+const arkada=(ctx,is)=>{const p=is.catch(e=>console.error("uyarı",e&&e.message));if(ctx&&ctx.waitUntil)ctx.waitUntil(p);};
 const LISTE_VERI={zarflar:"zarflar",gelir_plani:"gelirPlani",abonelikler:"abonelikler",borclar:"borclar",birikimler:"birikimler",merdiven:"merdiven",izleme:"izleme"};
 async function listeKaydet(env,b,bugun){
   const tablo=b.tablo,rows=listeDogrula(tablo,b.satirlar),cols=LISTE_SUTUNLARI[tablo],v=await veriYukle(env);
@@ -307,10 +329,10 @@ async function ayarKaydet(env,b,bugun){
 }
 const ayParam=(url,bugun)=>{const a=url.searchParams.get("ay")||"";return /^\d{4}-(0[1-9]|1[0-2])$/.test(a)?a:bugun.slice(0,7)};
 
-async function api(req,env,url){
+async function api(req,env,url,ctx){
   const p=url.pathname,m=req.method,bugun=istanbulGun(new Date());
   if(p==="/api/login"&&m==="POST")return login(req,env);
-  if(p.startsWith("/api/dazai/"))return dazaiApi(req,env,url,bugun);
+  if(p.startsWith("/api/dazai/"))return dazaiApi(req,env,url,bugun,ctx);
   if((p==="/api/piyasa"&&m==="POST")||p==="/api/izleme-listesi")return piyasaApi(req,env,url,bugun);
   if(!(await verifySession(env.SESSION_SECRET,cookieOf(req,COOKIE))))return json({error:"Giriş yapman gerekiyor."},401);
   if(m!=="GET"&&!sameOrigin(req))return json({error:"İstek reddedildi."},403);
@@ -323,6 +345,13 @@ async function api(req,env,url){
     }
     if(p==="/api/bildirim/vapid"&&m==="GET")return json({anahtar:env.VAPID_PUBLIC||""});
     if(p==="/api/bildirim/son"&&m==="GET"){const r=await bildirimFetch(env,"/son?n=1");return json(await r.json().catch(()=>({bildirimler:[]})));}
+    if(p==="/api/karne"&&m==="GET"){
+      const a=url.searchParams.get("ay")||bugun.slice(0,7);
+      if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(a)||a>bugun.slice(0,7))throw new Hata("Ay geçersiz.");
+      const zq=url.searchParams.get("zarf"),zarfId=zq==null||zq===""?undefined:zq==="yok"?null:Number(zq);
+      const v=await veriYukle(env);
+      return json({...karneHesapla(v,a,bugun),dokum:dokum(v.harcamalar,a,bugun,zarfId)});
+    }
     if(p==="/api/gecmis"&&m==="GET"){
       const ay=ayParam(url,bugun);
       const [harcamalar,gelirler,aktarimlar,zarflar]=await Promise.all([
@@ -338,8 +367,8 @@ async function api(req,env,url){
       if(!r.ok)throw new Hata("Bildirim servisi aboneliği kabul etmedi.");
       return json({ok:true});
     }
-    if(p==="/api/harcama"&&m==="POST")return json(await harcamaEkle(env,b,bugun));
-    if(p==="/api/harcama/duzenle"&&m==="POST")return json(await harcamaDuzenle(env,b,bugun));
+    if(p==="/api/harcama"&&m==="POST")return json(await harcamaEkle(env,b,bugun,ctx));
+    if(p==="/api/harcama/duzenle"&&m==="POST")return json(await harcamaDuzenle(env,b,bugun,ctx));
     if(p==="/api/harcama/sil"&&m==="POST"){await env.DB.prepare("DELETE FROM harcamalar WHERE id=?").bind(Number(b.id)).run();return json({ok:true});}
     if(p==="/api/gelir"&&m==="POST")return json(await gelirEkle(env,b,bugun));
     if(p==="/api/gelir/duzenle"&&m==="POST"){const g=gelirDogrula(b,bugun);const r=await env.DB.prepare("UPDATE gelirler SET tutar_kurus=?,aciklama=?,tarih=? WHERE id=?").bind(g.tutar_kurus,g.aciklama,g.tarih,Number(b.id)).run();if(!r.meta.changes)throw new Hata("Gelir bulunamadı.");await gelirOnerisiYenile(env,Number(b.id),g);return json({ok:true});}
@@ -357,18 +386,22 @@ async function zamanli(env,cron,simdi){
   const mevcut=new Set((await hepsi(env,"SELECT anahtar FROM oneriler")).map(r=>r.anahtar));
   const yeni=gunlukOneriler(gun,{gelirPlani:v.gelirPlani,gelirler:v.gelirler,abonelikler:v.abonelikler,mevcut,bekleyen:v.bekleyen,aksam:cron==="30 20 * * *",baslangic:v.ayarlar.baslangic,durum:v.durum});
   for(const o of yeni)await oneriEkle(env,o.tur,o.anahtar,o.detay);
+  if(cron==="0 5 * * *"){
+    const kb=karneBildirimi(gun,new Set((await hepsi(env,"SELECT anahtar FROM uyarilar WHERE anahtar LIKE 'karne:%'")).map(r=>r.anahtar)));
+    if(kb&&await bildirimGonder(env,kb,"karne").catch(e=>{console.error("karne bildirimi",e&&e.message);return false;}))await uyariYaz(env,kb.anahtar,gun);
+  }
   console.log(gun,cron,"öneri",yeni.length);
 }
 
 const PUBLIC=new Set(["/giris.html","/manifest.webmanifest","/sw.js","/icon.svg","/icon-180.png","/icon-192.png","/icon-512.png"]);
 export default {
-  async fetch(req,env){
+  async fetch(req,env,ctx){
     const url=new URL(req.url);
     // Oturum çerezi Secure: http ya da sonu noktalı adres çerezi tutamaz, tek doğru adrese yönlendir.
     // Karar Cloudflare'in x-forwarded-proto başlığıyla verilir (wrangler dev yerelde de alan adıyla http iletir, başlık koymaz).
     if(req.headers.get("x-forwarded-proto")==="http"||url.hostname.endsWith(".")){url.protocol="https:";url.hostname=url.hostname.replace(/\.+$/,"");return Response.redirect(url.toString(),308);}
     try{
-      if(url.pathname.startsWith("/api/"))return await api(req,env,url);
+      if(url.pathname.startsWith("/api/"))return await api(req,env,url,ctx);
       if(PUBLIC.has(url.pathname))return env.ASSETS.fetch(req);
       if(!(await verifySession(env.SESSION_SECRET,cookieOf(req,COOKIE))))return env.ASSETS.fetch(new Request(new URL("/giris.html",url),req));
       if(url.pathname==="/")return env.ASSETS.fetch(new Request(new URL("/index.html",url),req));
