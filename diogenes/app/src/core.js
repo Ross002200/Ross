@@ -166,6 +166,29 @@ export function ozgurlukSuresi(birikim,aylikEk,yillikYuzde,hedef){
 }
 
 export const BIRIKIM_TURLERI=[["nakit","Nakit"],["banka","Banka"],["altin","Altın"],["doviz","Döviz"],["fon","Fon"],["diger","Diğer"]];
+export const VARLIK_TURLERI=[["tl","TL (nakit/hesap)"],["mevduat","Mevduat"],["altin_gram","Gram altın"],["altin_ceyrek","Çeyrek altın"],["doviz","Döviz"],["fon","Fon (TEFAS)"],["hisse","Hisse (BIST)"]];
+export const SINIFLAR=[["tl","TL"],["altin","Altın"],["doviz","Döviz"],["fon_hisse","Fon ve hisse"]];
+const ONDALIK={tl:2,mevduat:2,altin_gram:3,altin_ceyrek:3,doviz:3,fon:6,hisse:6};
+// "5,25" → 5.25 · "1.250" → 1250 · "1.250,5" → 1250.5 · "5.25" → 5.25 (nokta binlik ancak 3'lü gruplardaysa).
+const ondalikMetin=v=>{let s=String(v??"").trim();if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s))s=s.replace(/\./g,"");s=s.replace(",",".");return /^\d+(\.\d+)?$/.test(s)?s:null;};
+export const ondalikOku=v=>{const s=ondalikMetin(v);return s==null?NaN:Number(s);};
+function miktarDogrula(v,ondalik){
+  const s=ondalikMetin(v);if(s==null)throw new Hata("Miktar okunamadı. Örnek: 5,25");
+  const n=Number(s);if(!(n>0)||n>=1e9)throw new Hata("Miktar 0'dan büyük olmalı.");
+  if((s.split(".")[1]||"").length>ondalik)throw new Hata(`Miktar en çok ${ondalik} ondalık olabilir.`);
+  return n;
+}
+function varlikKodu(tur,kod){
+  const k=String(kod??"").trim().toUpperCase().replace(/^(FON|BIST):/,"");
+  switch(tur){
+    case "altin_gram":return "GRAM";
+    case "altin_ceyrek":return "CEYREK";
+    case "doviz":if(k==="USD"||k==="USDTRY")return "USDTRY";if(k==="EUR"||k==="EURTRY")return "EURTRY";throw new Hata("Döviz USD ya da EUR olmalı.");
+    case "fon":case "hisse":if(!/^[A-Z0-9]{2,12}$/.test(k))throw new Hata("Fon/hisse kodu 2–12 harf/rakam olmalı.");return (tur==="fon"?"FON:":"BIST:")+k;
+    default:return "";
+  }
+}
+const yuzdeDogrula=(v,ad)=>{const n=ondalikOku(v);if(!(n>=0&&n<=100))throw new Hata(`${ad} 0 ile 100 arasında olmalı.`);return n;};
 export const LISTE_SUTUNLARI={
   zarflar:["ad","aylik_kurus","sira"],
   gelir_plani:["ad","tutar_kurus","gun"],
@@ -174,6 +197,8 @@ export const LISTE_SUTUNLARI={
   birikimler:["tur","ad","tutar_kurus"],
   merdiven:["ad","sira","kural","hedef_kurus","biriken_kurus"],
   izleme:["tur","kod","sira"],
+  varliklar:["tur","ad","kod","miktar","alis_tarihi","maliyet_kurus","faiz_yillik","vade_bitis","sira"],
+  politika:["tur","hedef","alt","ust"],
 };
 const bos=v=>v==null||v==="";
 const kimlik=v=>{if(bos(v))return null;const n=Number(v);if(!Number.isInteger(n)||n<=0)throw new Hata("Geçersiz kimlik.");return n;};
@@ -196,6 +221,23 @@ export function listeDogrula(tablo,satirlar){
         const kural=bos(r.kural)?null:r.kural;
         if(kural!==null&&kural!=="acil3"&&kural!=="borc")throw new Hata("Geçersiz kural.");
         return {id,ad:metinDogrula(r.ad,"Basamak adı",40),sira:i+1,kural,hedef_kurus:bos(r.hedef)?null:tutarDogrula(r.hedef),biriken_kurus:bos(r.biriken)?0:tutarDogrula(r.biriken,{sifir:true})};
+      }
+      case "varliklar":{
+        if(!VARLIK_TURLERI.some(([v])=>v===r.tur))throw new Hata("Varlık türü geçersiz.");
+        const mev=r.tur==="mevduat",tarih=(v,ad)=>{if(bos(v))return null;if(!gecerliGun(v))throw new Hata(`${ad} YYYY-AA-GG biçiminde olmalı.`);return v;};
+        const faiz=mev&&!bos(r.faiz)?ondalikOku(r.faiz):null;
+        if(faiz!==null&&!(faiz>=0&&faiz<=200))throw new Hata("Faiz 0 ile 200 arasında olmalı.");
+        return {id,tur:r.tur,ad:metinDogrula(r.ad,"Varlık adı",40),kod:varlikKodu(r.tur,r.kod),miktar:miktarDogrula(r.miktar,ONDALIK[r.tur]),
+          alis_tarihi:tarih(r.alis_tarihi,"Alış tarihi"),maliyet_kurus:bos(r.maliyet)?null:tutarDogrula(r.maliyet),faiz_yillik:faiz,vade_bitis:mev?tarih(r.vade_bitis,"Vade"):null,sira:i+1};
+      }
+      case "politika":{
+        if(!["sinif","tek","acil"].includes(r.tur))throw new Hata("Kural türü geçersiz.");
+        if(r.tur==="acil"){const ay=ondalikOku(r.alt);if(!(ay>=0&&ay<=24))throw new Hata("Acil fon 0 ile 24 ay arasında olmalı.");return {id,tur:"acil",hedef:"",alt:ay,ust:null};}
+        if(r.tur==="tek"){if(bos(r.ust))throw new Hata("Tek varlık kuralına üst sınır yaz.");return {id,tur:"tek",hedef:"",alt:null,ust:yuzdeDogrula(r.ust,"Üst sınır")};}
+        if(!SINIFLAR.some(([v])=>v===r.hedef))throw new Hata("Sınıf geçersiz.");
+        const alt=bos(r.alt)?0:yuzdeDogrula(r.alt,"Alt sınır"),ust=bos(r.ust)?100:yuzdeDogrula(r.ust,"Üst sınır");
+        if(alt>ust)throw new Hata("Kuralda alt sınır üst sınırdan büyük olamaz.");
+        return {id,tur:"sinif",hedef:r.hedef,alt,ust};
       }
       case "izleme":{
         if(!["bist","abd","fon"].includes(r.tur))throw new Hata("İzleme türü BIST, ABD ya da fon olmalı.");
