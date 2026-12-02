@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-01T03:19:21+00:00",
+ "updated": "2026-12-02T10:26:05+00:00",
  "mode": "learn",
  "min_n": 15,
  "edge": 0.1,
- "samples": 144,
+ "samples": 80,
  "real_closed": 80,
  "real": {
   "n": 80,
@@ -11,35 +11,35 @@
   "avg": -0.185,
   "total": -14.82
  },
- "shadow_closed": 64,
+ "shadow_closed": 0,
  "shadow_active": 0,
  "clean": {
-  "n": 63,
-  "win": 22.2,
-  "avg": -0.562,
-  "total": -35.43
+  "n": 29,
+  "win": 27.6,
+  "avg": -0.367,
+  "total": -10.64
  },
  "everything": {
-  "n": 144,
-  "win": 31.2,
-  "avg": -0.396,
-  "total": -56.98
+  "n": 80,
+  "win": 40.0,
+  "avg": -0.185,
+  "total": -14.82
  },
  "rules": [
   {
    "key": "shield",
    "label": "Piyasa kalkanı aktif",
    "broken": {
-    "n": 61,
-    "win": 41.0,
-    "avg": -0.221,
-    "total": -13.46
+    "n": 46,
+    "win": 47.8,
+    "avg": -0.062,
+    "total": -2.87
    },
    "kept": {
-    "n": 83,
-    "win": 24.1,
-    "avg": -0.524,
-    "total": -43.52
+    "n": 34,
+    "win": 29.4,
+    "avg": -0.351,
+    "total": -11.95
    },
    "verdict": "fırsat kaçırtıyor"
   },
@@ -47,33 +47,16 @@
    "key": "week_avoid",
    "label": "Hafta planı: kaçınılacak sektör",
    "broken": {
-    "n": 12,
-    "win": 25.0,
-    "avg": -0.659,
-    "total": -7.91
+    "n": 7,
+    "win": 28.6,
+    "avg": -0.573,
+    "total": -4.01
    },
    "kept": {
-    "n": 132,
-    "win": 31.8,
-    "avg": -0.372,
-    "total": -49.07
-   },
-   "verdict": "veri az"
-  },
-  {
-   "key": "week_favor",
-   "label": "Hafta planı: öne çıkan sektör",
-   "broken": {
-    "n": 11,
-    "win": 18.2,
-    "avg": -0.613,
-    "total": -6.74
-   },
-   "kept": {
-    "n": 133,
-    "win": 32.3,
-    "avg": -0.378,
-    "total": -50.24
+    "n": 73,
+    "win": 41.1,
+    "avg": -0.148,
+    "total": -10.81
    },
    "verdict": "veri az"
   },
@@ -81,50 +64,16 @@
    "key": "ev",
    "label": "Beklenen değer ≤ 0",
    "broken": {
-    "n": 6,
-    "win": 66.7,
-    "avg": 0.48,
-    "total": 2.88
+    "n": 2,
+    "win": 50.0,
+    "avg": 0.25,
+    "total": 0.5
    },
    "kept": {
-    "n": 138,
-    "win": 29.7,
-    "avg": -0.434,
-    "total": -59.86
-   },
-   "verdict": "veri az"
-  },
-  {
-   "key": "grade_b",
-   "label": "Derece B",
-   "broken": {
-    "n": 6,
-    "win": 66.7,
-    "avg": 0.48,
-    "total": 2.88
-   },
-   "kept": {
-    "n": 138,
-    "win": 29.7,
-    "avg": -0.434,
-    "total": -59.86
-   },
-   "verdict": "veri az"
-  },
-  {
-   "key": "poi",
-   "label": "Giriş ucuz yarıda değil",
-   "broken": {
-    "n": 3,
-    "win": 66.7,
-    "avg": 0.28,
-    "total": 0.84
-   },
-   "kept": {
-    "n": 141,
-    "win": 30.5,
-    "avg": -0.41,
-    "total": -57.82
+    "n": 78,
+    "win": 39.7,
+    "avg": -0.196,
+    "total": -15.32
    },
    "verdict": "veri az"
   },
@@ -138,10 +87,27 @@
     "total": -0.75
    },
    "kept": {
-    "n": 142,
-    "win": 31.0,
-    "avg": -0.396,
-    "total": -56.23
+    "n": 78,
+    "win": 39.7,
+    "avg": -0.18,
+    "total": -14.07
+   },
+   "verdict": "veri az"
+  },
+  {
+   "key": "grade_b",
+   "label": "Derece B",
+   "broken": {
+    "n": 2,
+    "win": 50.0,
+    "avg": 0.25,
+    "total": 0.5
+   },
+   "kept": {
+    "n": 78,
+    "win": 39.7,
+    "avg": -0.196,
+    "total": -15.32
    },
    "verdict": "veri az"
   },
@@ -155,27 +121,10 @@
     "total": -0.75
    },
    "kept": {
-    "n": 142,
-    "win": 31.0,
-    "avg": -0.396,
-    "total": -56.23
-   },
-   "verdict": "veri az"
-  },
-  {
-   "key": "atr_stop",
-   "label": "Stop günlük ATR'den geniş",
-   "broken": {
-    "n": 1,
-    "win": 0.0,
-    "avg": -0.26,
-    "total": -0.26
-   },
-   "kept": {
-    "n": 143,
-    "win": 31.5,
-    "avg": -0.397,
-    "total": -56.72
+    "n": 78,
+    "win": 39.7,
+    "avg": -0.18,
+    "total": -14.07
    },
    "verdict": "veri az"
   },
@@ -189,27 +138,10 @@
     "total": -1.04
    },
    "kept": {
-    "n": 143,
-    "win": 31.5,
-    "avg": -0.391,
-    "total": -55.94
-   },
-   "verdict": "veri az"
-  },
-  {
-   "key": "rr",
-   "label": "Ödül/risk düşük",
-   "broken": {
-    "n": 1,
-    "win": 0.0,
-    "avg": -0.26,
-    "total": -0.26
-   },
-   "kept": {
-    "n": 143,
-    "win": 31.5,
-    "avg": -0.397,
-    "total": -56.72
+    "n": 79,
+    "win": 40.5,
+    "avg": -0.174,
+    "total": -13.78
    },
    "verdict": "veri az"
   },
@@ -223,10 +155,10 @@
     "total": -1.04
    },
    "kept": {
-    "n": 143,
-    "win": 31.5,
-    "avg": -0.391,
-    "total": -55.94
+    "n": 79,
+    "win": 40.5,
+    "avg": -0.174,
+    "total": -13.78
    },
    "verdict": "veri az"
   }
@@ -285,10 +217,10 @@
   },
   "of": {
    "stat": {
-    "n": 8,
-    "win": 62.5,
-    "avg": 0.266,
-    "total": 2.13
+    "n": 4,
+    "win": 50.0,
+    "avg": -0.063,
+    "total": -0.25
    },
    "real": {
     "n": 4,
@@ -301,50 +233,16 @@
      "key": "ev",
      "label": "Beklenen değer ≤ 0",
      "broken": {
-      "n": 6,
-      "win": 66.7,
-      "avg": 0.48,
-      "total": 2.88
+      "n": 2,
+      "win": 50.0,
+      "avg": 0.25,
+      "total": 0.5
      },
      "kept": {
       "n": 2,
       "win": 50.0,
       "avg": -0.375,
       "total": -0.75
-     },
-     "verdict": "veri az"
-    },
-    {
-     "key": "grade_b",
-     "label": "Derece B",
-     "broken": {
-      "n": 6,
-      "win": 66.7,
-      "avg": 0.48,
-      "total": 2.88
-     },
-     "kept": {
-      "n": 2,
-      "win": 50.0,
-      "avg": -0.375,
-      "total": -0.75
-     },
-     "verdict": "veri az"
-    },
-    {
-     "key": "poi",
-     "label": "Giriş ucuz yarıda değil",
-     "broken": {
-      "n": 3,
-      "win": 66.7,
-      "avg": 0.28,
-      "total": 0.84
-     },
-     "kept": {
-      "n": 5,
-      "win": 60.0,
-      "avg": 0.258,
-      "total": 1.29
      },
      "verdict": "veri az"
     },
@@ -358,10 +256,27 @@
       "total": -0.75
      },
      "kept": {
-      "n": 6,
-      "win": 66.7,
-      "avg": 0.48,
-      "total": 2.88
+      "n": 2,
+      "win": 50.0,
+      "avg": 0.25,
+      "total": 0.5
+     },
+     "verdict": "veri az"
+    },
+    {
+     "key": "grade_b",
+     "label": "Derece B",
+     "broken": {
+      "n": 2,
+      "win": 50.0,
+      "avg": 0.25,
+      "total": 0.5
+     },
+     "kept": {
+      "n": 2,
+      "win": 50.0,
+      "avg": -0.375,
+      "total": -0.75
      },
      "verdict": "veri az"
     },
@@ -375,27 +290,10 @@
       "total": -0.75
      },
      "kept": {
-      "n": 6,
-      "win": 66.7,
-      "avg": 0.48,
-      "total": 2.88
-     },
-     "verdict": "veri az"
-    },
-    {
-     "key": "atr_stop",
-     "label": "Stop günlük ATR'den geniş",
-     "broken": {
-      "n": 1,
-      "win": 0.0,
-      "avg": -0.26,
-      "total": -0.26
-     },
-     "kept": {
-      "n": 7,
-      "win": 71.4,
-      "avg": 0.341,
-      "total": 2.39
+      "n": 2,
+      "win": 50.0,
+      "avg": 0.25,
+      "total": 0.5
      },
      "verdict": "veri az"
     },
@@ -409,27 +307,10 @@
       "total": -1.04
      },
      "kept": {
-      "n": 7,
-      "win": 71.4,
-      "avg": 0.453,
-      "total": 3.17
-     },
-     "verdict": "veri az"
-    },
-    {
-     "key": "rr",
-     "label": "Ödül/risk düşük",
-     "broken": {
-      "n": 1,
-      "win": 0.0,
-      "avg": -0.26,
-      "total": -0.26
-     },
-     "kept": {
-      "n": 7,
-      "win": 71.4,
-      "avg": 0.341,
-      "total": 2.39
+      "n": 3,
+      "win": 66.7,
+      "avg": 0.263,
+      "total": 0.79
      },
      "verdict": "veri az"
     },
@@ -443,27 +324,10 @@
       "total": -1.04
      },
      "kept": {
-      "n": 7,
-      "win": 71.4,
-      "avg": 0.453,
-      "total": 3.17
-     },
-     "verdict": "veri az"
-    },
-    {
-     "key": "week_favor",
-     "label": "Hafta planı: öne çıkan sektör",
-     "broken": {
-      "n": 1,
-      "win": 100.0,
-      "avg": 1.54,
-      "total": 1.54
-     },
-     "kept": {
-      "n": 7,
-      "win": 57.1,
-      "avg": 0.084,
-      "total": 0.59
+      "n": 3,
+      "win": 66.7,
+      "avg": 0.263,
+      "total": 0.79
      },
      "verdict": "veri az"
     }
@@ -472,10 +336,10 @@
   },
   "orb": {
    "stat": {
-    "n": 5,
-    "win": 20.0,
-    "avg": -0.322,
-    "total": -1.61
+    "n": 3,
+    "win": 33.3,
+    "avg": 0.083,
+    "total": 0.25
    },
    "real": {
     "n": 3,
@@ -485,74 +349,6 @@
    },
    "rules": [],
    "net_600": -7.58
-  },
-  "rev": {
-   "stat": {
-    "n": 24,
-    "win": 20.8,
-    "avg": -0.687,
-    "total": -16.49
-   },
-   "real": {
-    "n": 0,
-    "win": null,
-    "avg": null,
-    "total": 0
-   },
-   "rules": [
-    {
-     "key": "shield",
-     "label": "Piyasa kalkanı aktif",
-     "broken": {
-      "n": 13,
-      "win": 23.1,
-      "avg": -0.642,
-      "total": -8.35
-     },
-     "kept": {
-      "n": 11,
-      "win": 18.2,
-      "avg": -0.74,
-      "total": -8.14
-     },
-     "verdict": "veri az"
-    },
-    {
-     "key": "week_avoid",
-     "label": "Hafta planı: kaçınılacak sektör",
-     "broken": {
-      "n": 3,
-      "win": 33.3,
-      "avg": -0.603,
-      "total": -1.81
-     },
-     "kept": {
-      "n": 21,
-      "win": 19.0,
-      "avg": -0.699,
-      "total": -14.68
-     },
-     "verdict": "veri az"
-    },
-    {
-     "key": "week_favor",
-     "label": "Hafta planı: öne çıkan sektör",
-     "broken": {
-      "n": 3,
-      "win": 0.0,
-      "avg": -1.167,
-      "total": -3.5
-     },
-     "kept": {
-      "n": 21,
-      "win": 23.8,
-      "avg": -0.619,
-      "total": -12.99
-     },
-     "verdict": "veri az"
-    }
-   ],
-   "net_600": 0
   },
   "rsi2c": {
    "stat": {
@@ -607,10 +403,10 @@
   },
   "vwap": {
    "stat": {
-    "n": 44,
-    "win": 15.9,
-    "avg": -0.722,
-    "total": -31.78
+    "n": 10,
+    "win": 20.0,
+    "avg": -0.559,
+    "total": -5.59
    },
    "real": {
     "n": 10,
@@ -620,53 +416,19 @@
    },
    "rules": [
     {
-     "key": "week_favor",
-     "label": "Hafta planı: öne çıkan sektör",
-     "broken": {
-      "n": 7,
-      "win": 14.3,
-      "avg": -0.683,
-      "total": -4.78
-     },
-     "kept": {
-      "n": 37,
-      "win": 16.2,
-      "avg": -0.73,
-      "total": -27.0
-     },
-     "verdict": "veri az"
-    },
-    {
      "key": "week_avoid",
      "label": "Hafta planı: kaçınılacak sektör",
      "broken": {
-      "n": 3,
+      "n": 1,
       "win": 0.0,
-      "avg": -1.05,
-      "total": -3.15
+      "avg": -1.06,
+      "total": -1.06
      },
      "kept": {
-      "n": 41,
-      "win": 17.1,
-      "avg": -0.698,
-      "total": -28.63
-     },
-     "verdict": "veri az"
-    },
-    {
-     "key": "shield",
-     "label": "Piyasa kalkanı aktif",
-     "broken": {
-      "n": 2,
-      "win": 0.0,
-      "avg": -1.12,
-      "total": -2.24
-     },
-     "kept": {
-      "n": 42,
-      "win": 16.7,
-      "avg": -0.703,
-      "total": -29.54
+      "n": 9,
+      "win": 22.2,
+      "avg": -0.503,
+      "total": -4.53
      },
      "verdict": "veri az"
     }
