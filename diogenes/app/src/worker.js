@@ -1,11 +1,12 @@
 // Diogenes sunucusu (Cloudflare Worker + D1). Tek kullanıcı: şifreli giriş, imzalı çerez.
 // Bütün hesaplar src/core.js'te (saf, testli); burası yalnız HTTP, D1 ve zamanlayıcı.
-import {Hata,ayAdi,istanbulGun,durumOlusturucu,bekleyenDus,merdivenDurumu,dagitimOner,gunlukOneriler,uygulaSql,oneriGorunum,listeDogrula,LISTE_SUTUNLARI,harcamaDogrula,gelirDogrula,gecerliGun,tl,metinDogrula,gunEkle} from "./core.js";
+import {Hata,ayAdi,istanbulGun,durumOlusturucu,bekleyenDus,merdivenDurumu,dagitimOner,gunlukOneriler,uygulaSql,oneriGorunum,listeDogrula,LISTE_SUTUNLARI,harcamaDogrula,gelirDogrula,alimDogrula,gecerliGun,tl,metinDogrula,gunEkle} from "./core.js";
 import {panoGorunum,seritOlustur,karne,ozetMetni,piyasaGovdeDogrula,uzunDegisim} from "./piyasa.js";
 import {zarfAdiCoz,zarfBul,esleKelimeleri,planBul,bugunCevabi} from "./dazai.js";
 import {karneHesapla,dokum,sikHarcamalar,gecmisTahmin,uyariKontrol,karneBildirimi,harcamaHizi,zarfTahmini} from "./harcama.js";
 import {degerle,politikaKontrol,tufeYillik} from "./varlik.js";
 import {taksitOnerileri,otomatikAylik,taksitEslesme} from "./borc.js";
+import {planDurumu,yatirimOnerisi,payKontrol,alimSql,hatirlatma} from "./yatirim.js";
 import Anthropic from "@anthropic-ai/sdk";
 import {aracGirdisi,harcamaSuz,taslakOzeti,asistanDongusu,sohbetDolu,GUNLUK_SORU,SOHBET_TUR,MESAJ_MAX} from "./asistan.js";
 
@@ -40,20 +41,23 @@ async function login(req,env){
 const hepsi=async(env,sql,...p)=>(await env.DB.prepare(sql).bind(...p).all()).results;
 async function veriYukle(env){
   const q=s=>hepsi(env,s);
-  const [zarflar,gelirler,dagitimlar,harcamalar,aktarimlar,gelirPlani,abonelikler,borclar,birikimler,merdiven,ayarSatir,izleme,varliklar,politika]=await Promise.all([
+  const [zarflar,gelirler,dagitimlar,harcamalar,aktarimlar,gelirPlani,abonelikler,borclar,birikimler,merdiven,ayarSatir,izleme,varliklar,politika,yatirimPay]=await Promise.all([
     q("SELECT * FROM zarflar"),q("SELECT * FROM gelirler"),q("SELECT * FROM dagitimlar"),q("SELECT * FROM harcamalar"),q("SELECT * FROM aktarimlar"),
     q("SELECT * FROM gelir_plani ORDER BY gun,id"),q("SELECT * FROM abonelikler ORDER BY gun,id"),q("SELECT * FROM borclar ORDER BY id"),
-    q("SELECT * FROM birikimler ORDER BY id"),q("SELECT * FROM merdiven ORDER BY sira,id"),q("SELECT * FROM ayarlar"),q("SELECT * FROM izleme ORDER BY sira,id"),q("SELECT * FROM varliklar ORDER BY sira,id"),q("SELECT * FROM politika ORDER BY id")]);
-  const v={zarflar,gelirler,dagitimlar,harcamalar,aktarimlar,gelirPlani,abonelikler,borclar,birikimler,merdiven,izleme,varliklar,politika,ayarlar:Object.fromEntries(ayarSatir.map(r=>[r.anahtar,r.deger]))};
+    q("SELECT * FROM birikimler ORDER BY id"),q("SELECT * FROM merdiven ORDER BY sira,id"),q("SELECT * FROM ayarlar"),q("SELECT * FROM izleme ORDER BY sira,id"),q("SELECT * FROM varliklar ORDER BY sira,id"),q("SELECT * FROM politika ORDER BY id"),q("SELECT * FROM yatirim_pay ORDER BY sira,id")]);
+  const v={zarflar,gelirler,dagitimlar,harcamalar,aktarimlar,gelirPlani,abonelikler,borclar,birikimler,merdiven,izleme,varliklar,politika,yatirimPay,ayarlar:Object.fromEntries(ayarSatir.map(r=>[r.anahtar,r.deger]))};
   v.durum=durumOlusturucu(v,istanbulGun(new Date()).slice(0,7));
   v.bekleyen=(await hepsi(env,"SELECT detay_json FROM oneriler WHERE tur='dagitim' AND durum='bekliyor'")).map(r=>JSON.parse(r.detay_json));
   v.dagitimDurumu=ay=>bekleyenDus(v.durum(ay),v.bekleyen);
   v.mctx={aylikToplam:zarflar.filter(z=>z.aktif).reduce((t,z)=>t+z.aylik_kurus,0),borcToplam:borclar.reduce((t,b)=>t+b.kalan_kurus,0)};
+  v.yatirim={paylar:yatirimPay,basamakId:Number(v.ayarlar.yatirim_basamak)||null};
   v.aktifZarf=new Set(zarflar.filter(z=>z.aktif).map(z=>z.id));
   return v;
 }
 const oneriEkle=(env,tur,anahtar,detay)=>env.DB.prepare("INSERT INTO oneriler(tur,anahtar,detay_json,olusturma) VALUES(?,?,?,?) ON CONFLICT(anahtar) DO NOTHING").bind(tur,anahtar,JSON.stringify(detay),nowIso()).run();
 
+const planYaniti=v=>({...planDurumu(merdivenDurumu(v.merdiven,v.mctx),v.yatirimPay,v.yatirim.basamakId),paylar:v.yatirimPay});
+const planMetni=v=>{const y=planYaniti(v);return {basamak:y.basamak_ad,basamakta:tl(y.havuz),bekleyen:tl(y.bekleyen),paylasilmamis:tl(y.paylasilmamis),onceki_basamak:y.onceki&&{ad:y.onceki.ad,kalan:y.onceki.kalan==null?null:tl(y.onceki.kalan)},paylar:y.paylar.map(p=>({ad:p.ad,tur:p.tur,kod:p.kod,oran_yuzde:p.oran,bekleyen:tl(p.bekleyen_kurus)}))};};
 async function varlikDurumu(env,v,bugun){
   const kodlar=[...new Set(v.varliklar.map(x=>x.kod).filter(Boolean))];
   const fiyatSatir=kodlar.length?await hepsi(env,`SELECT p.kod,p.deger,p.gun FROM piyasa p JOIN (SELECT kod,MAX(gun) AS g FROM piyasa WHERE durum='ok' AND kod IN (${kodlar.map(()=>"?").join(",")}) GROUP BY kod) s ON p.kod=s.kod AND p.gun=s.g`,...kodlar):[];
@@ -68,8 +72,8 @@ async function durumYaniti(env,ay,bugun){
   const esleme=(await hepsi(env,"SELECT kelime,zarf_id FROM zarf_eslemeleri")).map(r=>[r.kelime,r.zarf_id]);
   const vd=await varlikDurumu(env,v,bugun);
   return {bugun,ay,kurulum:v.ayarlar.kurulum==="1",getiri:Number(v.ayarlar.getiri||"0"),durum:v.durum(ay),
-    oneriler:bekleyen.map(r=>oneriGorunum({id:r.id,tur:r.tur,detay:JSON.parse(r.detay_json)},{durum:v.durum,zarfAd,merdiven:v.merdiven,mctx:v.mctx})),
-    merdiven:merdivenDurumu(v.merdiven,v.mctx),zarflar:v.zarflar,gelirPlani:v.gelirPlani,abonelikler:v.abonelikler,borclar:v.borclar,birikimler:v.birikimler,aylikToplam:v.mctx.aylikToplam,izleme:v.izleme,serit:seritOlustur(await hepsi(env,"SELECT * FROM piyasa WHERE kod IN ('USDTRY','GRAM','XU100') AND gun>=?",gunEkle(bugun,-10)),bugun),sik:sikHarcamalar(v.harcamalar,bugun),tahmin:{esleme,gecmis:gecmisTahmin(v.harcamalar,bugun)},varlik:vd.varlik,varliklar:v.varliklar,politika:v.politika,piyasaVarsayim:vd.piyasaVarsayim};
+    oneriler:bekleyen.map(r=>oneriGorunum({id:r.id,tur:r.tur,detay:JSON.parse(r.detay_json)},{durum:v.durum,zarfAd,merdiven:v.merdiven,mctx:v.mctx,yatirim:v.yatirim})),
+    merdiven:merdivenDurumu(v.merdiven,v.mctx),zarflar:v.zarflar,gelirPlani:v.gelirPlani,abonelikler:v.abonelikler,borclar:v.borclar,birikimler:v.birikimler,aylikToplam:v.mctx.aylikToplam,izleme:v.izleme,serit:seritOlustur(await hepsi(env,"SELECT * FROM piyasa WHERE kod IN ('USDTRY','GRAM','XU100') AND gun>=?",gunEkle(bugun,-10)),bugun),sik:sikHarcamalar(v.harcamalar,bugun),tahmin:{esleme,gecmis:gecmisTahmin(v.harcamalar,bugun)},varlik:vd.varlik,varliklar:v.varliklar,politika:v.politika,yatirim:planYaniti(v),piyasaVarsayim:vd.piyasaVarsayim};
 }
 async function zarfKontrol(env,zarfId){
   if(zarfId==null)return;
@@ -173,7 +177,7 @@ async function oneriUygula(env,id,karar,duzenleme,bugun){
   if(!row)throw new Hata("Öneri bulunamadı.");
   if(row.durum!=="bekliyor")return json({error:"Bu öneri için zaten karar verilmiş."},409);
   const v=await veriYukle(env),oneri={id,tur:row.tur,detay:JSON.parse(row.detay_json)};
-  const r=uygulaSql(oneri,b.karar,b.duzenleme||null,{durum:v.durum,merdiven:v.merdiven,mctx:v.mctx,aktifZarf:v.aktifZarf,borclar:v.borclar,simdi:nowIso(),bugun});
+  const r=uygulaSql(oneri,b.karar,b.duzenleme||null,{durum:v.durum,merdiven:v.merdiven,mctx:v.mctx,yatirim:v.yatirim,aktifZarf:v.aktifZarf,borclar:v.borclar,simdi:nowIso(),bugun});
   const al=await env.DB.prepare("UPDATE oneriler SET durum='isleniyor' WHERE id=? AND durum='bekliyor'").bind(id).run();
   if(!al.meta.changes)return json({error:"Bu öneri için zaten karar verilmiş."},409);
   if(r.eskidi){
@@ -209,7 +213,7 @@ async function dazaiBugun(env,url,bugun){
   const v=await veriYukle(env),zarfAd=new Map(v.zarflar.map(z=>[z.id,z.ad]));
   const oneriler=(await hepsi(env,"SELECT * FROM oneriler WHERE durum='bekliyor' ORDER BY id")).map(r=>({id:r.id,tur:r.tur,detay:JSON.parse(r.detay_json)}));
   return bugunCevabi({day,durum:v.durum(day.slice(0,7)),zarfAd,abonelikler:v.abonelikler,
-    oneriler:oneriler.map(o=>oneriGorunum(o,{durum:v.durum,zarfAd,merdiven:v.merdiven,mctx:v.mctx})),
+    oneriler:oneriler.map(o=>oneriGorunum(o,{durum:v.durum,zarfAd,merdiven:v.merdiven,mctx:v.mctx,yatirim:v.yatirim})),
     kaydirmaZarflari:new Set(oneriler.filter(o=>o.tur==="kaydirma").map(o=>o.detay.zarf_id))});
 }
 async function dazaiHarcama(env,b,bugun,ctx){
@@ -268,7 +272,7 @@ async function dazaiOnayla(env,b,bugun){
     if(!rows.length)throw new Hata("Bu türde bekleyen öneri yok.");
     if(rows.length>1){
       const v=await veriYukle(env),zarfAd=new Map(v.zarflar.map(z=>[z.id,z.ad]));
-      const liste=await Promise.all(rows.map(async r=>{const o=await env.DB.prepare("SELECT tur,detay_json FROM oneriler WHERE id=?").bind(r.id).first();return `oneri:${r.id} ${oneriGorunum({id:r.id,tur:o.tur,detay:JSON.parse(o.detay_json)},{durum:v.durum,zarfAd,merdiven:v.merdiven,mctx:v.mctx}).baslik}`;}));
+      const liste=await Promise.all(rows.map(async r=>{const o=await env.DB.prepare("SELECT tur,detay_json FROM oneriler WHERE id=?").bind(r.id).first();return `oneri:${r.id} ${oneriGorunum({id:r.id,tur:o.tur,detay:JSON.parse(o.detay_json)},{durum:v.durum,zarfAd,merdiven:v.merdiven,mctx:v.mctx,yatirim:v.yatirim}).baslik}`;}));
       throw new Hata(`Bu türde ${rows.length} bekleyen öneri var; hangisi? ${liste.join("; ")}.`);
     }
     id=rows[0].id;
@@ -276,7 +280,7 @@ async function dazaiOnayla(env,b,bugun){
   const row=await env.DB.prepare("SELECT * FROM oneriler WHERE id=?").bind(id).first();
   if(!row)throw new Hata("Öneri bulunamadı.");
   const v=await veriYukle(env),detay=JSON.parse(row.detay_json),zarfAd=new Map(v.zarflar.map(z=>[z.id,z.ad]));
-  const baslik=oneriGorunum({id,tur:row.tur,detay},{durum:v.durum,zarfAd,merdiven:v.merdiven,mctx:v.mctx}).baslik;
+  const baslik=oneriGorunum({id,tur:row.tur,detay},{durum:v.durum,zarfAd,merdiven:v.merdiven,mctx:v.mctx,yatirim:v.yatirim}).baslik;
   let duzenleme=null;
   if(karar==="onayla"&&row.tur==="dagitim"&&b.tutar!=null&&String(b.tutar).trim()!==""){
     const diger=(await hepsi(env,"SELECT detay_json FROM oneriler WHERE durum='bekliyor' AND tur='dagitim' AND id<>?",id)).map(r=>JSON.parse(r.detay_json));
@@ -331,7 +335,7 @@ async function piyasaApi(req,env,url,bugun){
   try{
     if(url.pathname==="/api/izleme-listesi"&&req.method==="GET"){
       // Sahip olunan fon ve hisselerin fiyatı da toplansın (pano yalnız izleme listesini gösterir).
-      const [iz,vr]=await Promise.all([hepsi(env,"SELECT tur,kod FROM izleme ORDER BY sira,id"),hepsi(env,"SELECT kod FROM varliklar WHERE kod LIKE 'FON:%' OR kod LIKE 'BIST:%' ORDER BY sira,id")]);
+      const [iz,vr]=await Promise.all([hepsi(env,"SELECT tur,kod FROM izleme ORDER BY sira,id"),hepsi(env,"SELECT kod FROM varliklar WHERE kod LIKE 'FON:%' OR kod LIKE 'BIST:%' UNION SELECT kod FROM yatirim_pay WHERE kod LIKE 'FON:%' OR kod LIKE 'BIST:%' ORDER BY kod")]);
       const gor=new Set(iz.map(x=>`${x.tur}:${x.kod}`)),ek=[];
       for(const {kod} of vr){const [on,k]=kod.split(":"),tur=on==="FON"?"fon":"bist";if(!gor.has(`${tur}:${k}`)){gor.add(`${tur}:${k}`);ek.push({tur,kod:k});}}
       return json({izleme:[...iz,...ek]});
@@ -364,13 +368,22 @@ async function uyariGonder(env,zarfId,tarih,bugun){
   for(const u of uyariKontrol(z,bugun,gonderilmis))if(await bildirimGonder(env,u,"uyari"))await uyariYaz(env,u.anahtar,bugun);
 }
 const arkada=(ctx,is)=>{const p=is.catch(e=>console.error("uyarı",e&&e.message));if(ctx&&ctx.waitUntil)ctx.waitUntil(p);};
-const LISTE_VERI={zarflar:"zarflar",gelir_plani:"gelirPlani",abonelikler:"abonelikler",borclar:"borclar",birikimler:"birikimler",merdiven:"merdiven",izleme:"izleme",varliklar:"varliklar",politika:"politika"};
+const LISTE_VERI={zarflar:"zarflar",gelir_plani:"gelirPlani",abonelikler:"abonelikler",borclar:"borclar",birikimler:"birikimler",merdiven:"merdiven",izleme:"izleme",varliklar:"varliklar",politika:"politika",yatirim_pay:"yatirimPay"};
 async function listeKaydet(env,b,bugun){
   const tablo=b.tablo,rows=listeDogrula(tablo,b.satirlar),cols=LISTE_SUTUNLARI[tablo],v=await veriYukle(env);
   const eski=v[LISTE_VERI[tablo]].filter(r=>tablo!=="zarflar"||r.aktif),mevcut=new Set(eski.map(r=>r.id)),tut=new Set(rows.filter(r=>r.id).map(r=>r.id));
   for(const r of rows)if(r.id&&!mevcut.has(r.id))throw new Hata("Liste bu arada değişti; sayfayı yenile.");
+  // Eski sekme koruması: ekran açıkken eklenen satır silinmez, değişen biriken/miktar eski değerle ezilmez (alım, ay kapanışı).
+  const eskiMi=(Array.isArray(b.bilinen)&&[...mevcut].some(id=>!b.bilinen.includes(id)))
+    ||rows.some((r,i)=>{const e=r.id&&eski.find(x=>x.id===r.id),s=b.satirlar[i];return e&&((tablo==="merdiven"&&s.eski_biriken!=null&&s.eski_biriken!==e.biriken_kurus)||(tablo==="varliklar"&&s.eski_miktar!=null&&s.eski_miktar!==e.miktar));});
+  if(eskiMi)throw new Hata("Liste bu arada değişti; sayfayı yenile.");
   if(tablo==="abonelikler")for(const r of rows)if(r.zarf_id!=null&&!v.aktifZarf.has(r.zarf_id))throw new Hata("Abonelikteki zarf bulunamadı.");
   if(tablo==="borclar")for(const r of rows)if(r.zarf_id!=null&&!v.aktifZarf.has(r.zarf_id))throw new Hata("Zarf bulunamadı.");
+  if(tablo==="yatirim_pay"){const s=payKontrol(eski,rows);if(s)throw new Hata(s);}
+  if(tablo==="yatirim_pay"||tablo==="varliklar"){
+    const diger=tablo==="varliklar"?v.yatirimPay:v.varliklar;
+    if(new Set([...rows,...diger].map(r=>r.kod).filter(k=>k.includes(":"))).size>20)throw new Hata("Varlıklar ve yatırım planında en çok 20 farklı fon/hisse kodu olabilir.");
+  }
   const st=[],ay=bugun.slice(0,7),durum=v.durum(ay);
   for(const r of rows){
     if(r.id)st.push(env.DB.prepare(`UPDATE ${tablo} SET ${cols.map(c=>c+"=?").join(",")} WHERE id=?`).bind(...cols.map(c=>r[c]),r.id));
@@ -383,6 +396,8 @@ async function listeKaydet(env,b,bugun){
       const z=durum.zarflar.find(z=>z.id===id);
       if(z&&z.kalan!==0)st.push(env.DB.prepare("INSERT INTO dagitimlar(ay,zarf_id,tutar_kurus,tarih) VALUES(?,?,?,?)").bind(ay,id,-z.kalan,bugun));
     }else st.push(env.DB.prepare(`DELETE FROM ${tablo} WHERE id=?`).bind(id));
+    // Kimlik yeniden kullanılabilir: silinen yatırım basamağının seçimi yeni basamağa geçmesin.
+    if(tablo==="merdiven"&&id===v.yatirim.basamakId)st.push(env.DB.prepare("DELETE FROM ayarlar WHERE anahtar='yatirim_basamak'"));
   }
   if(st.length)await env.DB.batch(st);
   if(["zarflar","borclar","abonelikler"].includes(tablo))await otomatikYaz(env,await veriYukle(env));
@@ -401,7 +416,36 @@ async function ayarKaydet(env,b,bugun){
     await env.DB.prepare("INSERT INTO ayarlar(anahtar,deger) VALUES('getiri',?) ON CONFLICT(anahtar) DO UPDATE SET deger=excluded.deger").bind(String(n)).run();
     return {ok:true};
   }
+  if(b.anahtar==="yatirim_basamak"){
+    const id=Number(b.deger),v=await veriYukle(env);
+    if(!v.merdiven.some(x=>x.id===id))throw new Hata("Basamak bulunamadı.");
+    if(id!==v.yatirim.basamakId&&v.yatirimPay.some(p=>p.bekleyen_kurus>0))throw new Hata("Önce bekleyen tutarları iptal et.");
+    await env.DB.prepare("INSERT INTO ayarlar(anahtar,deger) VALUES('yatirim_basamak',?) ON CONFLICT(anahtar) DO UPDATE SET deger=excluded.deger").bind(String(id)).run();
+    return {ok:true};
+  }
   throw new Hata("Bilinmeyen ayar.");
+}
+// ---- Yatırım planı
+async function yatirimAlim(env,b,bugun){
+  if(b.istek_id&&await env.DB.prepare("SELECT 1 AS x FROM yatirim_alim WHERE istek_id=?").bind(String(b.istek_id)).first())return {ok:true,zaten:true,mesaj:"Bu kayıt zaten yapılmış."};
+  const v=await veriYukle(env),pay=v.yatirimPay.find(p=>p.id===Number(b.pay_id));
+  if(!pay)throw new Hata("Pay bulunamadı.");
+  const a=alimDogrula(b,pay,bugun),zaten={ok:true,zaten:true,mesaj:"Bu kayıt zaten yapılmış."};
+  const kayitli=()=>env.DB.prepare("SELECT 1 AS x FROM yatirim_alim WHERE istek_id=?").bind(a.istek).first();
+  const plan=planYaniti(v);
+  if(plan.basamak_id==null)throw new Hata("Yatırım basamağını seç.");
+  if(!(pay.bekleyen_kurus>0))throw new Hata("Bu payda bekleyen para yok.");
+  if(Math.min(a.tutar,pay.bekleyen_kurus)>plan.havuz)throw new Hata("Bekleyenler basamaktaki paradan fazla. Bekleyeni iptal et ya da basamağın birikenini düzelt.");
+  if(a.varlikId!=null){const x=v.varliklar.find(x=>x.id===a.varlikId);if(!x||x.tur!==pay.tur||x.kod!==pay.kod)throw new Hata("Varlık bu payla aynı türde değil.");}
+  else if(v.varliklar.length>=50)throw new Hata("En çok 50 varlık eklenebilir.");
+  try{await env.DB.batch(alimSql({...a,pay,basamakId:plan.basamak_id}).map(([s,...p])=>env.DB.prepare(s).bind(...p)));}
+  catch(e){if(await kayitli())return zaten;if(/NOT NULL/.test(String(e&&e.message)))throw new Hata("Plan bu arada değişti; sayfayı yenile.");throw e;}
+  return {ok:true};
+}
+async function yatirimIptal(env,b){
+  const r=await env.DB.prepare("UPDATE yatirim_pay SET bekleyen_kurus=0 WHERE id=?").bind(Number(b.pay_id)||0).run();
+  if(!r.meta.changes)throw new Hata("Pay bulunamadı.");
+  return {ok:true};
 }
 const ayParam=(url,bugun)=>{const a=url.searchParams.get("ay")||"";return /^\d{4}-(0[1-9]|1[0-2])$/.test(a)?a:bugun.slice(0,7)};
 
@@ -455,6 +499,8 @@ async function api(req,env,url,ctx){
     if(p==="/api/gelir/sil"&&m==="POST"){await env.DB.prepare("DELETE FROM gelirler WHERE id=?").bind(Number(b.id)).run();await gelirOnerisiYenile(env,Number(b.id),null);return json({ok:true});}
     if(p==="/api/oneri"&&m==="POST")return await oneriKarar(env,b,bugun);
     if(p==="/api/liste"&&m==="PUT")return json(await listeKaydet(env,b,bugun));
+    if(p==="/api/yatirim/alim"&&m==="POST")return json(await yatirimAlim(env,b,bugun));
+    if(p==="/api/yatirim/iptal"&&m==="POST")return json(await yatirimIptal(env,b));
     if(p==="/api/ayar"&&m==="POST")return json(await ayarKaydet(env,b,bugun));
   }catch(e){if(e instanceof Hata)return json({error:e.message},400);throw e;}
   return json({error:"Bulunamadı."},404);
@@ -470,7 +516,7 @@ async function aracCalistir(env,ad,girdi,bugun,sohbet){
   switch(ad){
     case "zarf_durumu":{
       const d=v.dagitimDurumu(g.ay),buAy=g.ay===bugun.slice(0,7);
-      const bek=(await hepsi(env,"SELECT * FROM oneriler WHERE durum='bekliyor' ORDER BY id")).map(r=>{const o=oneriGorunum({id:r.id,tur:r.tur,detay:JSON.parse(r.detay_json)},{durum:v.durum,zarfAd,merdiven:v.merdiven,mctx:v.mctx});return {id:r.id,baslik:o.baslik,satirlar:o.satirlar.map(s=>`${s.ad} ${tl(s.tutar)}`)};});
+      const bek=(await hepsi(env,"SELECT * FROM oneriler WHERE durum='bekliyor' ORDER BY id")).map(r=>{const o=oneriGorunum({id:r.id,tur:r.tur,detay:JSON.parse(r.detay_json)},{durum:v.durum,zarfAd,merdiven:v.merdiven,mctx:v.mctx,yatirim:v.yatirim});return {id:r.id,baslik:o.baslik,satirlar:o.satirlar.map(s=>`${s.ad} ${tl(s.tutar)}`)};});
       return J({ay:g.ay,atanmamis:tl(d.atanmamis),zarflar:d.zarflar.map(z=>({ad:z.ad,aylik:tl(z.aylik),konan:tl(z.konan),harcanan:tl(z.harcanan),kalan:tl(z.kalan),bu_hizla_biter:buAy?harcamaHizi(z,bugun)?.biter??null:null})),bekleyen_oneriler:bek});
     }
     case "harcamalari_bul":{
@@ -478,7 +524,7 @@ async function aracCalistir(env,ad,girdi,bugun,sohbet){
       return J(harcamaSuz(v.harcamalar,{ay:g.ay,zarfId,arama:g.arama,en_cok:g.en_cok},zarfAd));
     }
     case "karne":return J({...karneHesapla(v,g.ay,bugun),dokum:dokum(v.harcamalar,g.ay,bugun)});
-    case "varliklar":return J(await varlikDurumu(env,v,bugun));
+    case "varliklar":return J({...await varlikDurumu(env,v,bugun),yatirim_plani:planMetni(v)});
     case "piyasa":{const p=await piyasaGorunumu(env,bugun);return J({son_gun:p.pano.sonGun,bayat:p.pano.bayat,kartlar:p.pano.gruplar.flatMap(gr=>gr.kartlar.map(k=>({grup:gr.ad,ad:k.ad,deger:k.deger,birim:k.birim,gun:k.gun,durum:k.durum,degisim:k.degisim,uzun:k.uzun}))),reel_getiri:p.karne});}
     case "plan_bilgisi":return J({gelir_plani:v.gelirPlani.map(x=>({ad:x.ad,tutar:tl(x.tutar_kurus),gun:x.gun})),abonelikler:v.abonelikler.map(x=>({ad:x.ad,tutar:tl(x.tutar_kurus),gun:x.gun,aktif:!!x.aktif})),
       borclar:v.borclar.map(x=>({ad:x.ad,kalan:tl(x.kalan_kurus),aylik:tl(x.aylik_kurus),kalan_taksit:x.kalan_taksit,gun:x.gun??null,zarf:x.zarf_id==null?null:(v.zarflar.find(z=>z.id===x.zarf_id)?.ad??null)})),merdiven:merdivenDurumu(v.merdiven,v.mctx),aylik_zarf_gideri:tl(v.mctx.aylikToplam)});
@@ -496,7 +542,7 @@ async function aracCalistir(env,ad,girdi,bugun,sohbet){
     case "gelir_taslagi":{const x=gelirDogrula({tutar:g.tutar,aciklama:g.aciklama,tarih:g.tarih},bugun);return J(await taslakYaz(env,sohbet,"gelir",{tutar_kurus:x.tutar_kurus,aciklama:x.aciklama,tarih:x.tarih}));}
     case "oneri_karari_taslagi":{
       const r=await env.DB.prepare("SELECT * FROM oneriler WHERE id=? AND durum='bekliyor'").bind(g.oneri_id).first();if(!r)throw new Hata("Bekleyen böyle bir öneri yok.");
-      const o=oneriGorunum({id:r.id,tur:r.tur,detay:JSON.parse(r.detay_json)},{durum:v.durum,zarfAd,merdiven:v.merdiven,mctx:v.mctx});
+      const o=oneriGorunum({id:r.id,tur:r.tur,detay:JSON.parse(r.detay_json)},{durum:v.durum,zarfAd,merdiven:v.merdiven,mctx:v.mctx,yatirim:v.yatirim});
       return J(await taslakYaz(env,sohbet,"oneri",{oneri_id:g.oneri_id,karar:g.karar,baslik:o.baslik}));
     }
   }
@@ -567,12 +613,19 @@ async function zamanli(env,cron,simdi){
   const mevcut=new Set((await hepsi(env,"SELECT anahtar FROM oneriler")).map(r=>r.anahtar));
   const yeni=[...gunlukOneriler(gun,{gelirPlani:v.gelirPlani,gelirler:v.gelirler,abonelikler:v.abonelikler,mevcut,bekleyen:v.bekleyen,aksam:cron==="30 20 * * *",baslangic:v.ayarlar.baslangic,durum:v.durum}),
     ...taksitOnerileri(gun,{borclar:v.borclar,mevcut,odenmis:taksitOdenmis(v),baslangic:v.ayarlar.baslangic})];
+  if(cron==="0 5 * * *"){
+    const bekliyor=!!(await env.DB.prepare("SELECT 1 AS x FROM oneriler WHERE tur='yatirim' AND durum IN ('bekliyor','isleniyor')").first());
+    const yo=yatirimOnerisi(gun.slice(0,7),{plan:planYaniti(v),paylar:v.yatirimPay,mevcut,bekliyor});
+    if(yo)yeni.push(yo);
+  }
   for(const o of yeni)await oneriEkle(env,o.tur,o.anahtar,o.detay);
   if(cron==="0 5 * * *"){
     const eski=new Date(Date.now()-90*86400000).toISOString();
     await env.DB.batch([env.DB.prepare("DELETE FROM asistan_mesaj WHERE olusturma<?").bind(eski),env.DB.prepare("DELETE FROM asistan_taslak WHERE olusturma<?").bind(eski)]);
     const kb=karneBildirimi(gun,new Set((await hepsi(env,"SELECT anahtar FROM uyarilar WHERE anahtar LIKE 'karne:%'")).map(r=>r.anahtar)));
     if(kb&&await bildirimGonder(env,kb,"karne").catch(e=>{console.error("karne bildirimi",e&&e.message);return false;}))await uyariYaz(env,kb.anahtar,gun);
+    const ya=`yatirim:${gun.slice(0,7)}`,hb=hatirlatma(gun,planYaniti(v).bekleyen,new Set((await hepsi(env,"SELECT anahtar FROM uyarilar WHERE anahtar=?",ya)).map(r=>r.anahtar)),tl);
+    if(hb&&await bildirimGonder(env,hb,"yatirim").catch(e=>{console.error("yatırım bildirimi",e&&e.message);return false;}))await uyariYaz(env,hb.anahtar,gun);
   }
   console.log(gun,cron,"öneri",yeni.length);
 }

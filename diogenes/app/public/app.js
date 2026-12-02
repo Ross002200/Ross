@@ -143,7 +143,7 @@ function gelirFormu(k=null){
 // Görev 8 ve 9 bu satırın üstüne ekler.
 // Sunucudaki varlık satırı → düzenlenebilir satır (kod öneksiz, sayılar virgüllü). Gizli alanlar da taşınır ki liste kaydı onları silmesin.
 const sayiYaz=x=>x==null?"":String(x).replace(".",",");
-const varlikSatiri=r=>({id:r.id,tur:r.tur,ad:r.ad,kod:r.tur==="doviz"?r.kod.replace(/TRY$/,""):r.kod.replace(/^(FON|BIST):/,""),miktar:sayiYaz(r.miktar),
+const varlikSatiri=r=>({id:r.id,eski_miktar:r.miktar,tur:r.tur,ad:r.ad,kod:r.tur==="doviz"?r.kod.replace(/TRY$/,""):r.kod.replace(/^(FON|BIST):/,""),miktar:sayiYaz(r.miktar),
   alis_tarihi:r.alis_tarihi||"",maliyet:r.maliyet_kurus==null?"":tlYaz(r.maliyet_kurus),faiz:sayiYaz(r.faiz_yillik),vade_bitis:r.vade_bitis||""});
 const LISTELER={
   gelir_plani:{baslik:"Gelir planı",yeni:{ad:"",tutar:"",gun:""},alanlar:[["ad","Ad"],["tutar","Tutar (₺)","para"],["gun","Gün","sayi"]],
@@ -159,8 +159,10 @@ const LISTELER={
     kaynak:()=>D.varliklar||[],donustur:varlikSatiri},
   politika:{baslik:"Politika kuralları",yeni:{tur:"sinif",hedef:"altin",alt:"",ust:""},alanlar:[["tur","Kural","politika"],["hedef","Sınıf","sinif"],["alt","En az (% / ay)","para"],["ust","En çok (%)","para"]],
     kaynak:()=>D.politika||[],donustur:r=>({id:r.id,tur:r.tur,hedef:r.hedef||"altin",alt:r.alt==null?"":String(r.alt).replace(".",","),ust:r.ust==null?"":String(r.ust).replace(".",",")})},
+  yatirim_pay:{baslik:"Yatırım payları",genis:true,yeni:{tur:"tl",ad:"",kod:"",oran:""},alanlar:[["tur","Tür","varlik"],["ad","Ad"],["kod","Kod (fon/hisse/USD)"],["oran","Pay (%)","para"]],
+    kaynak:()=>D.yatirim.paylar,donustur:r=>({id:r.id,tur:r.tur,ad:r.ad,kod:r.tur==="doviz"?r.kod.replace(/TRY$/,""):r.kod.replace(/^(FON|BIST):/,""),oran:String(r.oran).replace(".",",")})},
   merdiven:{baslik:"Hedef merdiveni",yeni:{ad:"",hedef:"",biriken:"",kural:null},alanlar:[["ad","Basamak"],["hedef","Hedef (₺)","para"],["biriken","Biriken (₺)","para"]],sirali:true,
-    kaynak:()=>D.merdiven,donustur:r=>({id:r.id,ad:r.ad,kural:r.kural,hedef:r.kural?"":tlYaz(r.hedef_kurus),biriken:tlYaz(r.biriken_kurus)}),
+    kaynak:()=>D.merdiven,donustur:r=>({id:r.id,ad:r.ad,kural:r.kural,hedef:r.kural?"":tlYaz(r.hedef_kurus),biriken:tlYaz(r.biriken_kurus),eski_biriken:r.biriken_kurus}),
     ilk:()=>VARSAYILAN_MERDIVEN.map(b=>({ad:b.ad,kural:b.kural,hedef:"",biriken:""}))},
   izleme:{baslik:"İzleme listesi (piyasa)",yeni:{tur:"bist",kod:""},alanlar:[["tur","Tür","izleme"],["kod","Kod (ör. THYAO, AAPL, TTE)"]],
     kaynak:()=>D.izleme||[],donustur:r=>({id:r.id,tur:r.tur,kod:r.kod})},
@@ -168,6 +170,7 @@ const LISTELER={
 function listeEditoru(anahtar,ekBilgi){
   const L=LISTELER[anahtar];
   let satirlar=L.kaynak().map(L.donustur);
+  const bilinen=satirlar.map(r=>r.id).filter(Boolean);
   if(!satirlar.length)satirlar=L.ilk?L.ilk():[{...L.yeni}];
   const kutu=h("div",{class:"liste"});
   const bildirEk=()=>{if(ekBilgi)ekBilgi(satirlar);};
@@ -188,8 +191,8 @@ function listeEditoru(anahtar,ekBilgi){
   }
   function yeniden(){
     // Beşten fazla alanlı listeler (borçlar) telefonda sığsın: üç sütun, her alanın üstünde küçük başlık.
-    const genis=L.alanlar.length>4;
-    kutu.replaceChildren(...satirlar.map((r,i)=>h("div",{class:"satir"+(genis?" genis":""),style:genis?"grid-template-columns:repeat(3,minmax(0,1fr))":`grid-template-columns:repeat(${L.alanlar.length},1fr) auto`},
+    const genis=L.genis||L.alanlar.length>4,sutun=L.genis?2:3;
+    kutu.replaceChildren(...satirlar.map((r,i)=>h("div",{class:"satir"+(genis?" genis":""),style:genis?`grid-template-columns:repeat(${sutun},minmax(0,1fr))`:`grid-template-columns:repeat(${L.alanlar.length},1fr) auto`},
       L.alanlar.map(a=>genis?h("label",{class:"alan"},h("small",{},a[1]),girdi(r,a)):girdi(r,a)),
       h("div",{class:"satir-dugme"+(genis?" satir-alt":"")},
         L.sirali&&h("button",{type:"button",class:"ikon","aria-label":"Yukarı taşı",disabled:i===0,onclick:()=>{[satirlar[i-1],satirlar[i]]=[satirlar[i],satirlar[i-1]];yeniden();}},"↑"),
@@ -200,7 +203,7 @@ function listeEditoru(anahtar,ekBilgi){
   yeniden();
   const SECIM=new Set(["zarf","izleme","varlik","politika","sinif","onay"]);
   const temiz=()=>satirlar.filter(r=>L.alanlar.some(([k,,t])=>!SECIM.has(t)&&String(r[k]??"").trim()));
-  return {el:kutu,kaydet:()=>api("/api/liste",{method:"PUT",govde:{tablo:anahtar,satirlar:temiz()}})};
+  return {el:kutu,kaydet:()=>api("/api/liste",{method:"PUT",govde:{tablo:anahtar,bilinen,satirlar:temiz()}})};
 }
 
 const ADIMLAR=[
@@ -249,11 +252,11 @@ function varlikFormu(id=null){
     h("label",{},miktarEt,h("input",{name:"miktar",inputmode:"decimal",required:true,placeholder:"ör. 5,25",value:r.miktar})),faizA,vadeA,
     alan("Alış tarihi (isteğe bağlı)",h("input",{name:"alis_tarihi",type:"date",value:r.alis_tarihi})),
     alan("Toplam maliyet ₺ (isteğe bağlı)",h("input",{name:"maliyet",inputmode:"decimal",value:r.maliyet})),
-    id!=null&&h("button",{type:"button",class:"tehlike",onclick:()=>{if(confirm("Bu varlık silinsin mi?")){arka.remove();is(()=>api("/api/liste",{method:"PUT",govde:{tablo:"varliklar",satirlar:tum.filter(x=>x.id!==id)}}),"Silindi.");}}},"Sil"),
+    id!=null&&h("button",{type:"button",class:"tehlike",onclick:()=>{if(confirm("Bu varlık silinsin mi?")){arka.remove();is(()=>api("/api/liste",{method:"PUT",govde:{tablo:"varliklar",bilinen:tum.map(x=>x.id),satirlar:tum.filter(x=>x.id!==id)}}),"Silindi.");}}},"Sil"),
   ],async f=>{
-    const t=f.get("tur"),yeni={id:id??undefined,tur:t,ad:f.get("ad"),kod:t==="doviz"?f.get("doviz"):f.get("kod"),miktar:f.get("miktar"),
+    const t=f.get("tur"),yeni={id:id??undefined,eski_miktar:r.eski_miktar,tur:t,ad:f.get("ad"),kod:t==="doviz"?f.get("doviz"):f.get("kod"),miktar:f.get("miktar"),
       alis_tarihi:f.get("alis_tarihi"),maliyet:f.get("maliyet"),faiz:f.get("faiz"),vade_bitis:f.get("vade_bitis")};
-    await api("/api/liste",{method:"PUT",govde:{tablo:"varliklar",satirlar:id==null?[...tum,yeni]:tum.map(x=>x.id===id?yeni:x)}});
+    await api("/api/liste",{method:"PUT",govde:{tablo:"varliklar",bilinen:tum.map(x=>x.id),satirlar:id==null?[...tum,yeni]:tum.map(x=>x.id===id?yeni:x)}});
     bildir("Kaydedildi.");
   });
   goster();
@@ -289,6 +292,34 @@ function hesapMakineleri(V){
     h("details",{},h("summary",{},"Mevduat hesabı"),alan("Anapara (₺)",mAna),alan("Yıllık faiz (%)",mFaiz),alan("Vade (gün)",mGun),alan("Stopaj (%)",mSto),mSon),
     h("details",{},h("summary",{},"Hedefe aylık ne gerekir?"),alan("Hedef (₺)",hHed),alan("Süre (ay)",hSure),alan("Beklenen yıllık getiri (%)",hGet),hSon),not);
 }
+function yatirimKarti(){
+  const Y=D.yatirim,ed=listeEditoru("yatirim_pay");
+  const sec=h("select",{"aria-label":"Yatırım basamağı",onchange:e=>e.target.value&&is(()=>api("/api/ayar",{method:"POST",govde:{anahtar:"yatirim_basamak",deger:e.target.value}}),"Kaydedildi.").then(()=>{e.target.value=String(D.yatirim.basamak_id??"");})},
+    h("option",{value:""},"Basamak seç"),D.merdiven.map(b=>h("option",{value:b.id,selected:b.id===Y.basamak_id},b.ad)));
+  return h("section",{class:"kart"},h("h2",{},"Yatırım planım"),
+    !Y.paylar.length&&h("p",{},"Henüz pay girmedin. Payları sen belirlersin; Diogenes yalnız hesaplar."),
+    Y.basamak_id!=null&&!Y.havuz&&Y.onceki&&h("p",{},`Plan henüz başlamadı. Önündeki basamak: ${Y.onceki.ad}${Y.onceki.kalan==null?".":`, kalan ${tl(Y.onceki.kalan)}.`}`),
+    Y.fazla&&h("p",{class:"uyari"},"Bekleyenler basamaktaki paradan fazla. Bekleyeni iptal et ya da basamağın birikenini düzelt."),
+    Y.paylar.length>0&&h("ul",{class:"gecmis"},Y.paylar.map(p=>h("li",{},h("span",{},`${p.ad} · %${String(p.oran).replace(".",",")}`,h("small",{},`Bekleyen ${tl(p.bekleyen_kurus)}`)),
+      p.bekleyen_kurus>0&&h("span",{class:"islemler"},h("button",{onclick:()=>alimFormu(p)},"Aldım"),
+        h("button",{onclick:()=>{if(confirm(`${p.ad} için bekleyen tutar iptal edilsin mi? Para basamakta kalır.`))is(()=>api("/api/yatirim/iptal",{method:"POST",govde:{pay_id:p.id}}),"İptal edildi.");}},"İptal"))))),
+    Y.paylasilmamis>0&&h("p",{},`Paylaşılmamış: ${tl(Y.paylasilmamis)}`),
+    alan("Yatırım basamağı",sec),
+    h("details",{},h("summary",{},"Payları düzenle"),ed.el,h("div",{class:"dugmeler"},h("button",{class:"ana",onclick:()=>is(ed.kaydet,"Kaydedildi.")},"Kaydet"))),
+    h("small",{},"Payları sen koyarsın; hesap, tavsiye değil."));
+}
+function alimFormu(p){
+  const para=p.tur==="tl"||p.tur==="mevduat",ayni=p.tur==="mevduat"?[]:(D.varliklar||[]).filter(v=>v.tur===p.tur&&v.kod===p.kod),istek_id=crypto.randomUUID();
+  sayfa(`${p.ad}: alım kaydı`,[
+    alan("Ödenen (₺)",h("input",{name:"tutar",inputmode:"decimal",required:true,value:tlYaz(p.bekleyen_kurus)})),
+    !para&&alan(MIKTAR_ETIKET[p.tur],h("input",{name:"miktar",inputmode:"decimal",required:true,placeholder:"ör. 5,25"})),
+    alan("Tarih",h("input",{name:"tarih",type:"date",required:true,value:D.bugun,max:D.bugun})),
+    ayni.length>0&&alan("Eklenecek varlık",h("select",{name:"varlik_id"},ayni.map(v=>h("option",{value:v.id},v.ad)),h("option",{value:""},"Yeni varlık"))),
+  ],async f=>{
+    const r=await api("/api/yatirim/alim",{method:"POST",govde:{istek_id,pay_id:p.id,tutar:f.get("tutar"),miktar:f.get("miktar"),tarih:f.get("tarih"),varlik_id:f.get("varlik_id")||null}});
+    bildir(r.mesaj||"Kaydedildi.");
+  });
+}
 function hedeflerEkrani(){
   const V=D.varlik,S=V.siniflar;
   const birikim=V.toplam+D.merdiven.reduce((t,b)=>t+b.biriken_kurus,0);
@@ -315,12 +346,14 @@ function hedeflerEkrani(){
         :h("p",{},"Henüz kural koymadın. Örnek kural türleri: sınıf bandı, tek varlık sınırı, acil durum fonu."),
       h("details",{},h("summary",{},"Kuralları düzenle"),polEd.el,h("div",{class:"dugmeler"},h("button",{class:"ana",onclick:()=>is(polEd.kaydet,"Kaydedildi.")},"Kaydet"))),
       h("small",{},"Kuralları sen koyarsın; Diogenes yalnız uyup uymadığını gösterir.")),
+    yatirimKarti(),
     h("section",{class:"kart"},h("h2",{},"Finansal özgürlük"),h("div",{class:"buyuk"},`%${oran}`),h("div",{class:"cubuk"},h("i",{style:`width:${oran}%`})),
       h("small",{},`Birikim ${tl(birikim)} · Hedef ${tl(hedef)} (yıllık zarf giderinin 25 katı, %4 kuralı)`),alan("Aylık ek birikim (₺)",ekG),sonuc),
     h("section",{class:"kart"},h("h2",{},"Hedef merdiveni"),h("ol",{class:"merdiven"},D.merdiven.map(b=>{
-      const o=b.hedef?Math.min(100,Math.round(b.biriken_kurus/b.hedef*100)):0;
+      const birikti=b.biriken_kurus+(b.alinan_kurus||0);
+      const o=b.hedef?Math.min(100,Math.round(birikti/b.hedef*100)):0;
       return h("li",{class:b.tamam?"tamam":""},
-        h("div",{class:"zarf-ust"},h("span",{},(b.tamam?"✓ ":"")+b.ad),h("b",{},b.hedef===null?tl(b.biriken_kurus):`${tl(b.biriken_kurus)} / ${tl(b.hedef)}`)),
+        h("div",{class:"zarf-ust"},h("span",{},(b.tamam?"✓ ":"")+b.ad),h("b",{},b.hedef===null?tl(b.biriken_kurus):`${tl(birikti)} / ${tl(b.hedef)}`)),
         b.hedef!==null&&b.hedef>0&&h("div",{class:"cubuk"},h("i",{style:`width:${o}%`})));
     }))),
     hesapMakineleri(V));

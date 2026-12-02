@@ -1,4 +1,5 @@
 // Diogenes çekirdeği (saf; sunucuda ve tarayıcıda çalışır). Tutarlar kuruş (tam sayı), tarihler YYYY-AA-GG (İstanbul).
+import {bol,planDurumu} from "./yatirim.js";
 export class Hata extends Error{constructor(m){super(m);this.name="Hata";}}
 export const MAX_KURUS=1_000_000_000;
 
@@ -126,7 +127,7 @@ export function etkinHedef(b,{aylikToplam,borcToplam}){
 export function merdivenDurumu(merdiven,mctx){
   return [...merdiven].sort((a,b)=>a.sira-b.sira||a.id-b.id).map(b=>{
     const hedef=etkinHedef(b,mctx);
-    return {...b,hedef,tamam:hedef!==null&&b.biriken_kurus>=hedef};
+    return {...b,hedef,tamam:hedef!==null&&b.biriken_kurus+(b.alinan_kurus||0)>=hedef};
   });
 }
 // Tutarı ilk tamamlanmamış basamaktan başlayarak dağıtır; hedefsiz basamak hepsini alır; artan son basamağa.
@@ -134,7 +135,7 @@ export function merdivenDagit(merdiven,tutar,mctx){
   const liste=merdivenDurumu(merdiven,mctx),parcalar=[];let kalan=tutar;
   for(const b of liste){
     if(kalan<=0)break;if(b.tamam)continue;
-    const yer=b.hedef===null?kalan:b.hedef-b.biriken_kurus,t=Math.min(yer,kalan);
+    const yer=b.hedef===null?kalan:b.hedef-b.biriken_kurus-(b.alinan_kurus||0),t=Math.min(yer,kalan);
     if(t>0){parcalar.push({id:b.id,tutar:t});kalan-=t;}
   }
   if(kalan>0&&liste.length){
@@ -203,6 +204,7 @@ export const LISTE_SUTUNLARI={
   izleme:["tur","kod","sira"],
   varliklar:["tur","ad","kod","miktar","alis_tarihi","maliyet_kurus","faiz_yillik","vade_bitis","sira"],
   politika:["tur","hedef","alt","ust"],
+  yatirim_pay:["ad","tur","kod","oran","sira"],
 };
 const bos=v=>v==null||v==="";
 const kimlik=v=>{if(bos(v))return null;const n=Number(v);if(!Number.isInteger(n)||n<=0)throw new Hata("Geçersiz kimlik.");return n;};
@@ -210,6 +212,7 @@ const ayGunu=v=>{const n=/^\d+$/.test(String(v).trim())?Number(v):NaN;if(!Number
 export function listeDogrula(tablo,satirlar){
   if(!(tablo in LISTE_SUTUNLARI))throw new Hata("Bilinmeyen liste.");
   if(!Array.isArray(satirlar)||satirlar.length>50)throw new Hata("Liste en çok 50 satır olabilir.");
+  if(tablo==="yatirim_pay"&&satirlar.length>20)throw new Hata("En çok 20 pay eklenebilir.");
   const out=satirlar.map((r,i)=>{
     r=r||{};const id=kimlik(r.id);
     switch(tablo){
@@ -247,6 +250,13 @@ export function listeDogrula(tablo,satirlar){
         if(alt>ust)throw new Hata("Kuralda alt sınır üst sınırdan büyük olamaz.");
         return {id,tur:"sinif",hedef:r.hedef,alt,ust};
       }
+      case "yatirim_pay":{
+        if(!VARLIK_TURLERI.some(([v])=>v===r.tur))throw new Hata("Varlık türü geçersiz.");
+        const oran=yuzdeDogrula(r.oran,"Pay");
+        if(!(oran>0))throw new Hata("Pay 0'dan büyük olmalı.");
+        if(Math.abs(oran*100-Math.round(oran*100))>1e-6)throw new Hata("Pay en çok 2 ondalık olabilir.");
+        return {id,ad:metinDogrula(r.ad,"Pay adı",40),tur:r.tur,kod:varlikKodu(r.tur,r.kod),oran,sira:i+1};
+      }
       case "izleme":{
         if(!["bist","abd","fon"].includes(r.tur))throw new Hata("İzleme türü BIST, ABD ya da fon olmalı.");
         const kod=String(r.kod??"").trim().toUpperCase();
@@ -255,6 +265,7 @@ export function listeDogrula(tablo,satirlar){
       }
     }
   });
+  if(tablo==="yatirim_pay"&&out.length&&out.reduce((t,r)=>t+Math.round(r.oran*100),0)!==10000)throw new Hata("Payların toplamı %100 olmalı.");
   // Her fon/hisse kodu sabah fiyat gövdesine ~30 satır ekler (sınır 2000): farklı kod sayısı sınırlı.
   if(tablo==="varliklar"&&new Set(out.filter(r=>r.kod.includes(":")).map(r=>r.kod)).size>20)throw new Hata("En çok 20 farklı fon/hisse kodu eklenebilir.");
   if(tablo==="izleme")for(const [tur,ad,max] of [["bist","BIST hissesi",10],["abd","ABD hissesi",10],["fon","fon",5]])
@@ -269,6 +280,13 @@ export function harcamaDogrula(b,bugun){
 export function gelirDogrula(b,bugun){
   b=b||{};
   return {tutar_kurus:tutarDogrula(b.tutar),aciklama:metinDogrula(b.aciklama,"Açıklama",80),tarih:gunDogrula(b.tarih,bugun)};
+}
+export function alimDogrula(b,pay,bugun){
+  b=b||{};
+  const istek=metinDogrula(b.istek_id,"İstek kimliği",80),tutar=tutarDogrula(b.tutar),tarih=gunDogrula(b.tarih,bugun);
+  if(tarih>bugun)throw new Hata("Tarih gelecekte olamaz.");
+  const para=pay.tur==="tl"||pay.tur==="mevduat";
+  return {istek,tutar,miktar:para?tutar/100:miktarDogrula(b.miktar,ONDALIK[pay.tur],false),ondalik:ONDALIK[pay.tur],tarih,varlikId:pay.tur==="mevduat"?null:kimlik(b.varlik_id)};
 }
 
 // Zamanlayıcının önerileri. Kurulumdan (baslangic) önceki günler için öneri üretilmez; aynı anahtar ikinci kez üretilmez.
@@ -342,13 +360,25 @@ export function uygulaSql(oneri,karar,duzenleme,ctx){
         `taksit:${d.borc_id}:${d.tarih.slice(0,7)}`,d.tutar,`${d.ad} taksidi`,ctx.aktifZarf.has(d.zarf_id)?d.zarf_id:null,d.tarih);
       ekle("UPDATE borclar SET kalan_kurus=MAX(0,kalan_kurus-?),kalan_taksit=CASE WHEN kalan_taksit IS NULL THEN NULL ELSE MAX(0,kalan_taksit-1) END WHERE id=?",d.tutar,d.borc_id);
     }
+  }else if(oneri.tur==="yatirim"){
+    const y=ctx.yatirim,kalan=planDurumu(ctx.merdiven,y.paylar,y.basamakId).paylasilmamis;
+    if(karar==="onayla"){
+      if(!y.paylar.length||!(kalan>0))return {eskidi:"Paylaştırılacak para ya da pay yok."};
+      for(const x of bol(kalan,y.paylar))if(x.tutar>0)ekle("UPDATE yatirim_pay SET bekleyen_kurus=bekleyen_kurus+? WHERE id=?",x.tutar,x.pay_id);
+      ekle("UPDATE oneriler SET anahtar=anahtar||':tamam:'||id WHERE id=?",id); // aynı tutar yeniden sorulabilsin
+    }else{
+      // Yalnız reddedilen güncel tutar o ay susturulur.
+      const k=`yatirim:${ctx.bugun.slice(0,7)}:${kalan}`;
+      ekle("UPDATE oneriler SET anahtar=anahtar||':eski:'||id WHERE anahtar=? AND id<>?",k,id);
+      ekle("UPDATE oneriler SET anahtar=? WHERE id=?",k,id);
+    }
   }else throw new Hata("Bilinmeyen öneri türü.");
   ekle("UPDATE oneriler SET durum=?,karar=? WHERE id=?",karar==="onayla"?"onaylandi":"reddedildi",ctx.simdi,id);
   return {ifadeler};
 }
 
 // Kartta gösterilecek metin ve satırlar. Kaydırma ve kapanış tutarları güncel veriden hesaplanır.
-export function oneriGorunum(o,{durum,zarfAd,merdiven,mctx}){
+export function oneriGorunum(o,{durum,zarfAd,merdiven,mctx,yatirim}){
   const d=o.detay,ad=id=>id==null?"Atanmamış":zarfAd.get(id)||"Silinmiş zarf";
   const temel={id:o.id,tur:o.tur,duzenlenebilir:false,aciklama:""};
   const satir=x=>({zarf_id:x.zarf_id,ad:ad(x.zarf_id),tutar:x.tutar});
@@ -378,6 +408,12 @@ export function oneriGorunum(o,{durum,zarfAd,merdiven,mctx}){
   if(o.tur==="taksit"){
     const son=d.kalan_taksit_sonra===0?"bu son taksit.":d.kalan_taksit_sonra==null?"kalan tutar düşer.":`${d.kalan_taksit_sonra} taksit kalır.`;
     return {...temel,baslik:`${d.ad} taksidi ${tl(d.tutar)} ödendi mi?`,aciklama:`Onaylarsan ${ad(d.zarf_id)} zarfından düşerim; ${son}`,satirlar:[satir({zarf_id:d.zarf_id,tutar:d.tutar})],toplam:d.tutar};
+  }
+  if(o.tur==="yatirim"){
+    const y=yatirim||{paylar:[],basamakId:null},kalan=planDurumu(merdiven,y.paylar,y.basamakId).paylasilmamis;
+    if(!y.paylar.length||!(kalan>0))return {...temel,baslik:"Paylaştırılacak yatırım parası yok",aciklama:"Reddedip kapatabilirsin.",satirlar:[],toplam:0};
+    return {...temel,baslik:`${tl(kalan)} planına göre bölünsün mü?`,aciklama:"Paylar senin yatırım planından. Reddedersen para basamakta kalır.",
+      satirlar:bol(kalan,y.paylar).map(x=>({zarf_id:null,ad:x.ad,tutar:x.tutar})),toplam:kalan};
   }
   return {...temel,baslik:"Bilinmeyen öneri",satirlar:[],toplam:0};
 }
