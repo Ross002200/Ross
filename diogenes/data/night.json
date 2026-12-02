@@ -1,33 +1,226 @@
 {
- "date": "2026-11-11",
- "generated": "2026-11-11T16:39:04Z",
+ "date": "2026-12-02",
+ "generated": "2026-12-02T11:15:37Z",
  "risk_flag": "dikkat",
- "market_view": "Gün ortası kontrolü (~11:40 ET): Piyasa yükselişte. Saat 11:00 ET itibarıyla S&P 500 yaklaşık +%1,1, Nasdaq +%1,8, Dow -%0,2. Artışı CoreWeave'in güçlü 3. çeyrek sonuçları ve yükseltilen beklentisi sürüklüyor; yapay zekâ altyapısı ve çip hisseleri de toparlanıyor, Nvidia 2 günlük düşüşten sonra yaklaşık +%4. Risk: dünkü yüksek gelen TÜFE (CPI) verisinden sonra CME FedWatch'a göre Aralık'ta faiz artırımı ihtimali ~%90; Goldman ve UBS Aralık ve Mart için artırım bekliyor. Gazi Günü nedeniyle tahvil piyasası kapalı, hisse piyasası normal saatlerde açık. Yükseliş dar tabanlı (Dow negatif). SPY hâlâ 50 günlük ortalamanın altında, piyasa kalkanı sürüyor. Bugün açık pozisyon ya da sıradaki hisse yok. Takvimde Perşembe 08:30 ET işsizlik başvuruları, Cuma ÜFE (PPI) var.",
+ "market_view": "Vadeliler ekside: Nasdaq ~-%1, S&P ~-%0,3, Dow yatay. Marvell ve Credo bilançoları çip/yapay zekâ donanımını baskılıyor. 10 yıllık faiz %5,07, piyasa 9 Aralık'ta faiz artırımını neredeyse tam fiyatlıyor; dolar güçlü. Brent ~95,5 $ (Hormuz gerginliği). VIX ~19-20. 08:15 ADP, 10:30 EIA. Seçici olun: iyi haberli ya da yüksek hacimli hisseler.",
  "sectors": {
   "olumlu": [
-   "Information Technology"
+   "Energy",
+   "Industrials",
+   "Materials"
   ],
-  "olumsuz": [],
-  "note": "Gün ortasında öncülük yapay zekâ altyapısı ve yarı iletkenlerde (CRWV, NBIS, NVDA, SNDK, LITE, COHR, CRDO). Dow'un eksiye dönmesi geniş katılım olmadığını gösteriyor. Faiz artırımı beklentisi faize duyarlı sektörler (Real Estate, Utilities) için baskı unsuru, ancak bugün sektör bazında net bir düşüş verisi doğrulanamadı."
+  "olumsuz": [
+   "Information Technology",
+   "Real Estate"
+  ],
+  "note": "Petrol 95 $ üstü enerjiye, güçlü ISM ve bakır sanayi/malzemeye destek. Çip satışı teknolojiyi, %5 üstü faiz ve artırım beklentisi gayrimenkulü baskılıyor."
  },
  "events_today": [
-  "Gazi Günü: tahvil piyasası kapalı, hisse piyasası açık",
-  "Fed Aralık artırım ihtimali ~%90 (CME FedWatch)"
+  {
+   "time_ny": "08:00",
+   "name": "Macy's bilanço görüşmesi (açılış öncesi sonuçlar)"
+  },
+  {
+   "time_ny": "08:15",
+   "name": "ADP özel sektör istihdamı (Kasım), beklenti ~80 bin"
+  },
+  {
+   "time_ny": "10:30",
+   "name": "EIA haftalık ham petrol stokları"
+  },
+  {
+   "time_ny": "16:00",
+   "name": "Salesforce, Snowflake, C3.ai bilançoları (kapanış sonrası)"
+  }
  ],
  "stocks": [
   {
-   "symbol": "CRWV",
-   "name": "CoreWeave",
+   "symbol": "TRGP",
+   "name": "Targa Resources",
+   "sector": "Energy",
+   "verdict": "nötr",
+   "catalyst": "Petrol ~95 $ (Brent) ve enerji sektörüne destek; tarayıcıda A notlu aday.",
+   "risks": "Petrolde Hormuz haberine bağlı ani geri dönüş; şirkete özel taze haber yok.",
+   "earnings_date": null,
+   "note": "Sektör rüzgârı olumlu ama hisseye özel taze haber bulunamadı; tarayıcı kurulumuna uyarsa ilk sıralarda.",
+   "analysis": "Targa, Permiyen havzasında doğal gaz toplama-işleme ve NGL (sıvılaştırılmış gaz) taşıma yapan bir boru hattı şirketi. Kasım başındaki 3. çeyrek sonuçlarından sonra bugün için yeni bir şirket haberi yok; ilgi daha çok sektörden geliyor: Orta Doğu'daki tanker saldırıları Brent'i 95 $ üstüne taşıdı ve dün enerji sektörü +%1,4 kapadı. Tarayıcıda 15 dk grafikte A notlu aday, günlük trend yukarı. Risk: Hormuz'dan gelecek bir yatışma haberi tüm enerji grubunu hızla aşağı çekebilir; saat 10:30'daki EIA stok verisi de oynaklık yaratabilir."
+  },
+  {
+   "symbol": "COP",
+   "name": "ConocoPhillips",
+   "sector": "Energy",
+   "verdict": "nötr",
+   "catalyst": "Petrol fiyatındaki yükseliş (Brent ~95,5 $, WTI dün +%4,8).",
+   "risks": "Petrol haberine çok duyarlı; 10:30 EIA stok verisi.",
+   "earnings_date": null,
+   "note": "Ham petrol üreticisi; petrol yükseldikçe ilgi görür. 5 günde +%5,9, sınıra yakın; kovalamamak gerekir.",
+   "analysis": "ConocoPhillips ABD ağırlıklı büyük bir ham petrol ve gaz üreticisi; kârı doğrudan petrol fiyatına bağlı. Dün WTI %4,8 yükseldi, Brent bu sabah 95,5 $ civarında; neden İran Devrim Muhafızları'nın ablukaya karşılık verme açıklaması ve tanker saldırısı haberleri (bir kısmı doğrulanmamış). Hisse 5 günde %5,9 yükseldi ve günlük trend yukarı; piyasa öncesi yaklaşık +%0,6. Şirkete özel taze haber yok. Risk: bu haberlerin bir kısmı doğrulanmadı; yatışma ya da 'boğaz açık' haberi gelirse petrol hisseleri geçmişte gün içinde %5-7 düşebildi. EIA stok verisi 10:30'da."
+  },
+  {
+   "symbol": "CSX",
+   "name": "CSX Corp.",
+   "sector": "Industrials",
+   "verdict": "nötr",
+   "catalyst": "Dünkü güçlü ISM imalat (55,4) ve sanayi hisselerine ilgi.",
+   "risks": "Yüksek faiz ve yakıt maliyeti; şirkete özel taze haber yok.",
+   "earnings_date": null,
+   "note": "Demiryolu; güçlü imalat verisi sanayiye destek. Taze şirket haberi yok, nötr.",
+   "analysis": "CSX, ABD'nin doğusunda yük taşıyan büyük bir demiryolu şirketi; sanayi üretimi ve sevkiyat hacmi arttıkça işi büyür. Dün açıklanan ISM imalat endeksi 55,4 ile beklentinin üstünde geldi, sanayi sektörü +%1,8 kapadı ve vadelilerde Dow, Nasdaq'tan daha dayanıklı. Hisse 5 günde %4,4 yükseldi, günlük trend yukarı, piyasa öncesi hafif artıda. Son 72 saatte şirkete özel bir haber bulunamadı. Risk: yükselen petrol yakıt maliyetini artırır; 10 yıllık faizin %5'in üstünde kalması döngüsel hisselerde satışa yol açabilir."
+  },
+  {
+   "symbol": "GM",
+   "name": "General Motors",
+   "sector": "Consumer Discretionary",
+   "verdict": "nötr",
+   "catalyst": "Daha önce açıklanan 20 milyar $'lık geri alım; tarayıcıda A notlu aday.",
+   "risks": "Avrupa'da otomotiv hisseleri zayıf; yüksek faiz araç kredilerini pahalılaştırır.",
+   "earnings_date": null,
+   "note": "Bugüne özel taze haber yok; geri alım programı arka planda destek.",
+   "analysis": "General Motors, ABD'nin en büyük otomobil üreticilerinden; kamyonet ve SUV satışları kârın ana kaynağı. Ekim'deki güçlü 3. çeyrek sonuçlarıyla birlikte 20 milyar $'a kadar hisse geri alımı onaylamıştı; bu, düşüşlerde alıcı desteği sağlayan bir unsur. Tarayıcıda 15 dk grafikte A notlu aday ve sıcak listede. Bugüne özel yeni bir haber bulunamadı. Risk: dün Avrupa'da otomotiv hisseleri geriledi; 10 yıllık faizin %5,07'ye çıkması ve Aralık'ta faiz artırımının fiyatlanması araç talebi için olumsuz. Sektör şu an olumsuz sayılmasa da temkinli olunmalı."
+  },
+  {
+   "symbol": "CCL",
+   "name": "Carnival Corp.",
+   "sector": "Consumer Discretionary",
+   "verdict": "nötr",
+   "catalyst": "Sonbaharda kâr beklentisini yükseltmişti; rekor rezervasyonlar.",
+   "risks": "Petrol 95 $: yakıt maliyeti; piyasa öncesi -%0,6; bilanço 18 Aralık.",
+   "earnings_date": "2026-12-18",
+   "note": "Trend güçlü ama petroldeki artış yakıt maliyeti üzerinden baskı yaratabilir.",
+   "analysis": "Carnival dünyanın en büyük kruvaziyer şirketi. Eylül sonundaki 3. çeyrek sonuçlarında 2026 kâr beklentisini yükseltmiş ve yıl içinde ~1,2 milyar $ hisse geri aldığını açıklamıştı. Hisse 5 günde %7 yükseldi, göreli gücü 97 ve dün günün tepesine yakın kapattı. Bugün piyasa öncesi yaklaşık -%0,6. Taze şirket haberi yok. Risk: Brent'in 95 $'a çıkması yakıt maliyetini artırıyor; petrol hisseleri yükselirken kruvaziyer ve havayolları genelde ters yönde hareket eder. Bilanço 18 Aralık'ta, bugün için risk değil."
+  },
+  {
+   "symbol": "SN",
+   "name": "SharkNinja",
+   "sector": "Consumer Discretionary",
+   "verdict": "nötr",
+   "catalyst": "Dün hacim normalin ~12 katı; S&P 500 Value endeksine ekleme haberi.",
+   "risks": "Büyük ortaklık kaynaklı hisse satışı (Form 144) bildirimi; hacim artışının nedeni net değil.",
+   "earnings_date": "2027-02-10",
+   "note": "Hacim patlamasının nedeni doğrulanamadı; büyük ortak satışları baskı yaratabilir.",
+   "analysis": "SharkNinja, süpürge, mutfak aleti ve saç kurutma makinesi gibi küçük ev aletleri üreten bir şirket. Dün hacim normalin yaklaşık 12 katıydı ve göreli gücü 98 ile çok güçlü. Haber akışında S&P 500 Value endeksine eklendiğine dair bir başlık var; endeks dengelemesi hacmi açıklayabilir ama doğrulayamadım. Aynı ortaklığın 4,5 milyon $'lık satışından sonra yeni bir satış bildirimi de görünüyor; bu, arz baskısı demek. Piyasa öncesi +%0,6. Risk: ani hacim, endeks alımı kaynaklıysa ertesi gün sönebilir; içeriden satışlar yükselişi sınırlayabilir."
+  },
+  {
+   "symbol": "TSCO",
+   "name": "Tractor Supply",
+   "sector": "Consumer Discretionary",
+   "verdict": "nötr",
+   "catalyst": "Yükseliş trendi; sektör son 1 ayın güçlü sektörlerinden.",
+   "risks": "Piyasa öncesi -%1,6 ve nedeni bulunamadı.",
+   "earnings_date": "2027-01-28",
+   "note": "Piyasa öncesi düşüşün nedeni bulunamadı; açılışta zayıflık sürerse beklenmeli.",
+   "analysis": "Tractor Supply, ABD'nin kırsal bölgelerinde çiftlik, bahçe ve evcil hayvan ürünleri satan büyük bir perakendeci. Hisse günlük grafikte yükseliş trendinde ve göreli gücü 82. Son 72 saatte şirkete özel önemli bir haber bulamadım; piyasa öncesi yaklaşık -%1,6 gerilemesinin nedeni de net değil. Bilanço Ocak sonunda. Teknik olarak 20 ve 50 günlük ortalamanın üstünde ama piyasa öncesi zayıflık, açılışta alıcıların henüz istekli olmadığını gösterebilir. Risk: yüksek faiz ve tüketici harcamasında yavaşlama perakendeyi etkiler."
+  },
+  {
+   "symbol": "ARES",
+   "name": "Ares Management",
+   "sector": "Financials",
+   "verdict": "nötr",
+   "catalyst": "Özel kredi/varlık yönetimi; 5 günde +%5,5.",
+   "risks": "Yüksek faiz ortamında özel kredi kalitesi sorgulanıyor; şirkete özel taze haber yok.",
+   "earnings_date": null,
+   "note": "Trend yukarı, taze haber yok; tarayıcı kurulumu zayıf (B notu).",
+   "analysis": "Ares Management özel kredi, gayrimenkul ve özel sermaye fonları yöneten bir varlık yönetim şirketi. Hisse 5 günde %5,5 toparlandı ve günlük trend yukarı. Bugüne özel bir haber bulunamadı. Yüksek faiz, yönettiği kredi fonlarının getirisini artırsa da borçluların ödeme gücü konusunda endişe yaratabiliyor; kredi spreadleri dün daralsa da piyasa yorumlarında 'kredi piyasası yükselişe tam inanmıyor' notu var. Tarayıcıda B notlu, ödül/risk oranı düşük (1,2). Risk: faizde yeni bir sıçrama finans hisselerinde satış getirebilir."
+  },
+  {
+   "symbol": "FOXA",
+   "name": "Fox Corporation (A)",
+   "sector": "Communication Services",
+   "verdict": "nötr",
+   "catalyst": "Kasım'daki güçlü çeyrek sonrası yükseliş trendi; tarayıcıda sıcak listede.",
+   "risks": "Şirkete özel taze haber yok; analist görüşleri karışık.",
+   "earnings_date": null,
+   "note": "Trend yukarı, bugün için somut haber yok.",
+   "analysis": "Fox Corporation, Fox News, Fox Sports ve FOX yayın ağının sahibi bir medya şirketi. Kasım başında beklentinin üzerinde bir mali 1. çeyrek açıkladı, hisse Temmuz'dan bu yana yaklaşık %20 yükseldi. Bu hafta şirkete özel yeni bir haber bulunamadı. Tarayıcıda 15 dk grafikte B notlu aday ve sıcak listede; FOX (B hissesi) de aynı hareketi yapıyor, ikisinden yalnız biri değerlendirilmeli. Risk: analistlerin çoğu 'tut' görüşünde; BofA'nın 'endeksin altında performans' notu var. Hareket genelde sakin."
+  },
+  {
+   "symbol": "OKTA",
+   "name": "Okta",
    "sector": "Information Technology",
-   "decision": "olumlu",
-   "catalyst": "3. çeyrek geliri şirketin kendi tahminini aştı, 2026 gelir beklentisi yükseltildi (10 Kasım kapanış sonrası).",
-   "analysis": "Seans içinde güçlü alım var: 11:01 ET'de yaklaşık +%23. Hisse gün içinde gelişimini sürdürdü ancak açılıştaki büyük boşluk ve yüksek oynaklık nedeniyle kovalama kuralları büyük ihtimalle girişe izin vermez. Yalnız tarayıcı kuralları uyarsa değerlendirilmeli.",
-   "note": "Gün ortası ekleme (16:40 UTC). Yatırım tavsiyesi değildir."
+   "verdict": "kaçın",
+   "catalyst": "Bilanço dün kapanış sonrası açıklandı.",
+   "risks": "Gelecek çeyrek kâr beklentisi tahminlerin altında; piyasa öncesi ~-%9.",
+   "earnings_date": "2026-12-01",
+   "note": "Bilanço tepkisi: piyasa öncesi ~-%9. Aşırı gap ve yüksek belirsizlik; ayrıca sektör olumsuz.",
+   "analysis": "Okta, şirketlerin çalışan ve müşteri kimliklerini yöneten bir siber güvenlik yazılım şirketi. Dün kapanış sonrası açıkladığı çeyrekte gelir %12 artışla 834 milyon $ oldu, ama bir sonraki çeyrek için hisse başı kâr beklentisi (0,97-0,99 $) piyasanın 1,03 $ tahmininin altında kaldı. Hisse piyasa öncesi yaklaşık %9 düşüşte. Bu büyüklükte bir aşağı boşluk, gün içinde yön belirsizliği yaratır; 'dipten dönüş' denemesi riskli. Ayrıca bugün teknoloji sektörü baskı altında. Bugün işlem için uygun değil."
+  },
+  {
+   "symbol": "VRSN",
+   "name": "VeriSign",
+   "sector": "Information Technology",
+   "verdict": "nötr",
+   "catalyst": "Alan adı büyümesi; analist hedef artırımları (Wedbush, Baird).",
+   "risks": "Bugün teknoloji sektörü baskı altında; hedef artırımının tarihi doğrulanamadı.",
+   "earnings_date": "2027-02-04",
+   "note": "Savunmacı bir teknoloji hissesi ama sektör bugün olumsuz sayıldığı için sistem almaz.",
+   "analysis": "VeriSign, .com ve .net alan adlarının kayıt altyapısını işleten, tekel benzeri gelir yapısına sahip bir şirket. Alan adı sayısında yıllık ~%5 büyüme ve .web lansmanı beklentisi var; Wedbush ve Baird hedef fiyatlarını artırdı (tarihleri tam doğrulanamadı). Hisse dün günün tepesine yakın kapattı, günlük oynaklığı düşük (%2,3). Çip hisselerindeki satıştan doğrudan etkilenmez ama bugün Information Technology sektörü olumsuz sayıldığı için sistem bu hisseyi almaz. Risk: oynaklık düşük olduğu için hedefe bir günde ulaşmak zor olabilir."
+  },
+  {
+   "symbol": "GTLB",
+   "name": "GitLab",
+   "sector": "Information Technology",
+   "verdict": "kaçın",
+   "catalyst": "Gelir beklentiyi aştı, yıllık beklenti yükseltildi (dün kapanış sonrası).",
+   "risks": "Piyasa öncesi ~+%25: aşırı gap, açılışta kâr satışı riski yüksek.",
+   "earnings_date": null,
+   "note": "İyi haber güçlü ama piyasa öncesi +%25; kural gereği (+%1 üstü) alınmaz.",
+   "analysis": "GitLab, yazılım geliştirme ekiplerinin kod yazma, test ve yayınlama süreçlerini yöneten bir platform. Dün kapanış sonrası çeyrek geliri %20 artışla 293,6 milyon $ oldu ve beklentiyi aştı; yapay zekâ kodlama ajanlarına talep büyümeyi destekliyor, yıllık beklenti yükseltildi. Ancak hisse piyasa öncesi yaklaşık %25 yukarıda. Bu kadar büyük bir boşluktan sonra açılışta kâr satışı gelme ihtimali yüksek ve stop mesafesi kontrol edilemez. Sistemin kuralı (piyasa öncesi en fazla +%1) gereği bugün alınmaz; ileriki günlerde geri çekilmede izlenebilir."
+  },
+  {
+   "symbol": "CRM",
+   "name": "Salesforce",
+   "sector": "Information Technology",
+   "verdict": "kaçın",
+   "catalyst": "Bilanço bugün kapanış sonrası.",
+   "risks": "Bilanço günü: gün içinde pozisyon riskli, sonuç sonrası sert hareket.",
+   "earnings_date": "2026-12-02",
+   "note": "Bilanço bugün kapanış sonrası; kural gereği kaçın.",
+   "analysis": "Salesforce, şirketlerin satış ve müşteri ilişkilerini yönettiği bulut yazılımlarının en büyük sağlayıcısı. Bugün kapanıştan sonra 3. çeyrek sonuçlarını açıklayacak; yapay zekâ ajanı ürünü Agentforce'un gelire katkısı ve yazılım sektöründe yapay zekâ kaynaklı rekabet endişeleri yakından izleniyor. Bilanço günü olduğu için gün içinde hisse beklentiyle dalgalanabilir. Sistem kuralı gereği bugün ya da yarın bilançosu olan hisselerden kaçınılır; ayrıca teknoloji sektörü bugün baskı altında. Snowflake (SNOW) ve C3.ai (AI) için de aynı durum geçerli."
+  },
+  {
+   "symbol": "M",
+   "name": "Macy's",
+   "sector": "Consumer Discretionary",
+   "verdict": "kaçın",
+   "catalyst": "3. çeyrek sonuçları bugün açılış öncesi.",
+   "risks": "Bilanço günü: tepki belirsiz, aşırı gap ihtimali.",
+   "earnings_date": "2026-12-02",
+   "note": "Bilanço bugün açılış öncesi (görüşme 08:00); kural gereği kaçın.",
+   "analysis": "Macy's, ABD'nin en büyük mağazalı perakendecilerinden; Macy's, Bloomingdale's ve Bluemercury markalarını işletiyor. Bugün açılıştan önce 3. çeyrek sonuçlarını ve tatil sezonu beklentisini açıklıyor, yönetim görüşmesi saat 08:00'de. Geçen yıl aynı dönemde beklentiyi aşmasına rağmen hisse piyasa öncesi %7 düşmüştü; bilanço günlerinde tepki çok değişken. Sistem kuralı gereği bilanço günü işlem yapılmaz. Cracker Barrel (CBRL) da bugün açılış öncesi açıklıyor, o da kaçın listesinde sayılmalı."
   }
  ],
  "sources": [
-  "https://www.stocktitan.net/articles/stock-market-today-live-november-11-2026",
-  "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-november-11-dow-sp-500-nasdaq-nvidia-treasurys-123445799.html",
-  "https://www.thestreet.com/stock-market-today/stock-market-today-dow-jones-sp-500-nasdaq-updates-nov-11-2026"
+  {
+   "title": "PreMarket Daily: Marvell's soft outlook and $95 oil put Nasdaq futures on the defensive",
+   "url": "https://premarketdaily.com/2026/12/02/marvells-soft-outlook-and-95-oil-put-nasdaq-futures-on-the-defensive/"
+  },
+  {
+   "title": "Saxo Market Quick Take – 2 December 2026",
+   "url": "https://www.home.saxo/en-mena/content/articles/macro/market-quick-take---chipmakers-extend-the-rally-as-tanker-attacks-lift-oil---2-december-2026-02122026"
+  },
+  {
+   "title": "Oninvest: U.S. Stock Market Overview for Today, December 2",
+   "url": "https://en.oninvest.com/article/morning-in-new-york-the-ai-sector-s-rally-is-set-to-pause"
+  },
+  {
+   "title": "Benzinga: Futures mixed; MRVL, OKTA, CRDO in focus",
+   "url": "https://www.benzinga.com/markets/equities/26/12/63780571/stock-market-today-dow-jones-sp-500-futures-trade-mixed-as-trump-hails-most-significant-bipartisan-victory-after-permitting-reform-bill-mrvl-okta-crdo-in-focus"
+  },
+  {
+   "title": "Futubull: Pre-market – Marvell, Okta fall after earnings",
+   "url": "https://news.futunn.com/en/flash/1006229783/pre-market-us-stocks-optical-communications-stocks-declined-with-marvell"
+  },
+  {
+   "title": "Seeking Alpha: Biggest stock movers Wednesday: GTLB, CRDO, MRVL",
+   "url": "https://seekingalpha.com/news/4678525-biggest-stock-movers-wednesday-gtlb-crdo-mrvl-and-more"
+  },
+  {
+   "title": "Macy's to report Q3 2026 results on December 2",
+   "url": "https://finviz.com/news/423868/macys-inc-to-report-third-quarter-2026-results-on-december-2-2026"
+  },
+  {
+   "title": "CNBC: Biggest analyst calls Tuesday",
+   "url": "https://cnbc.com/2026/12/01/biggest-analyst-calls-tuesday-from-stocks-like-spacex.html"
+  }
  ]
 }
