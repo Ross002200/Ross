@@ -144,7 +144,7 @@
 "day": {
 "state": "bekliyor",
 "gate": "kapalı",
-"gate_why": "SPY 50 günlük ortalamanın altında",
+"gate_why": "SPY 50 günlük ortalamanın altında; SPY düşen 20 günlük ortalamanın altında; SPY bugün %-1.64 ve VWAP altında",
 "active": null,
 "stops": 0,
 "wins": 0,
@@ -221,7 +221,17 @@
 ],
 "tv": "https://www.tradingview.com/symbols/ACN/",
 "status": "sırada",
-"last": 249.55
+"last": 258.87,
+"cond": {
+"open": 254.0,
+"vwap": 259.16,
+"px": 258.87,
+"ok": false,
+"need": [
+"fiyat VWAP'ın (259.16) altında"
+],
+"at": "23:30"
+}
 },
 {
 "symbol": "BF-B",
@@ -287,7 +297,15 @@
 ],
 "tv": "https://www.tradingview.com/symbols/BF-B/",
 "status": "sırada",
-"last": 29.61
+"last": 30.32,
+"cond": {
+"open": 30.0,
+"vwap": 30.3,
+"px": 30.32,
+"ok": true,
+"need": [],
+"at": "23:30"
+}
 },
 {
 "symbol": "CHKP",
@@ -358,17 +376,19 @@
 "sent": [],
 "market": {
 "regime": "düşüş",
-"note": "Piyasa kalkanı aktif: SPY 50 günlük ortalamanın altında. Yeni işlem açılmaz.",
+"note": "Piyasa kalkanı aktif: SPY 50 günlük ortalamanın altında; SPY düşen 20 günlük ortalamanın altında; SPY bugün %-1.64 ve VWAP altında. Yeni işlem açılmaz.",
 "shield": [
-"SPY 50 günlük ortalamanın altında"
+"SPY 50 günlük ortalamanın altında",
+"SPY düşen 20 günlük ortalamanın altında",
+"SPY bugün %-1.64 ve VWAP altında"
 ],
 "caution": [],
-"spy": null,
+"spy": -1.64,
 "morning": null,
 "flag": null,
 "sectors": {}
 },
-"updated": "2026-12-04T08:46:40+00:00",
+"updated": "2026-12-04T20:31:18+00:00",
 "history": {
 "days": 20,
 "n": 9,
