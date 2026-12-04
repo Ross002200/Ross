@@ -4233,35 +4233,68 @@
 },
 {
 "date": "2026-12-04",
-"updated": "15:44 NY",
+"updated": "15:51 NY",
 "regime": "düşüş",
-"note": "Piyasa kalkanı aktif: SPY 50 günlük ortalamanın altında; SPY düşen 20 günlük ortalamanın altında; SPY bugün %-1.53 ve VWAP altında. Yeni işlem açılmaz.",
+"note": "Piyasa kalkanı aktif: SPY 50 günlük ortalamanın altında; SPY düşen 20 günlük ortalamanın altında. Yeni işlem açılmaz.",
 "spy_first30": -0.92,
 "macro": [
 "Tarım dışı istihdam (NFP), Kasım"
 ],
-"universe": 708,
-"screened": 263,
+"universe": 704,
+"screened": 259,
 "candidates": 30,
 "clean": [],
 "filters": {
-"Aziz · Fiyat VWAP altında": 19,
+"Aziz · Fiyat VWAP altında": 21,
 "kodeks · Derece B": 17,
 "Thranduil · Geri çekilmede süpürüp kapatma": 13,
-"kodeks · Derece A": 11,
+"kodeks · Derece A": 12,
 "Thranduil · Raschke · Giriş ucuz yarıda değil": 7,
 "Minervini · Ödül/risk": 6,
-"Dhaliwal · Sall · Taze olumsuz haber": 4,
+"Dhaliwal · Sall · Taze olumsuz haber": 3,
 "Minervini · Stop mesafesi": 3,
 "Minervini · J Law · Luk · RS": 3
 },
 "actions": [
-"IBS dönüşü (kapanışta) · NXPI: Piyasa fiyatından alındı 270.91 · stop 254.66 · hedef 338.6 · kural dışı: shield",
-"RSI(2) kapanışta · AAPL: Piyasa fiyatından alındı 345.23 · stop 303.82 · hedef 431.49 · kural dışı: shield",
-"IBS dönüşü (kapanışta) · HON: Piyasa fiyatından alındı 232.63 · stop 218.67 · hedef 290.75 · kural dışı: shield",
-"RSI(2) kapanışta · TSCO: Piyasa fiyatından alındı 37.49 · stop 32.99 · hedef 46.85 · kural dışı: shield"
+"Garanti saati geçti ama sert kuralları geçen aday yok: hak boş kaldı."
 ],
 "trades": [
+{
+"symbol": "ACN",
+"status": "closed",
+"entry": 225.75,
+"stop": 212.21,
+"target": 282.16,
+"exit": 256.9415,
+"net_r": 2.05,
+"pnl": 80.5,
+"note": "Çıkış: önceki günün tepesinin üstünde kapanış",
+"scenario": "IBS dönüşü (kapanışta): giriş 225.75, stop 212.21, hedef 282.16 (en fazla 5 gün)"
+},
+{
+"symbol": "BDX",
+"status": "closed",
+"entry": 219.47,
+"stop": 206.31,
+"target": 274.31,
+"exit": 217.6811,
+"net_r": -0.2,
+"pnl": -7.93,
+"note": "Çıkış: önceki günün tepesinin üstünde kapanış",
+"scenario": "IBS dönüşü (kapanışta): giriş 219.47, stop 206.31, hedef 274.31 (en fazla 5 gün)"
+},
+{
+"symbol": "DUOL",
+"status": "closed",
+"entry": 150.07,
+"stop": 150.07,
+"target": 187.57,
+"exit": 161.3193,
+"net_r": 1.08,
+"pnl": 42.31,
+"note": "Çıkış: önceki günün tepesinin üstünde kapanış",
+"scenario": "IBS dönüşü (kapanışta): giriş 150.07, stop 141.07, hedef 187.57 (en fazla 5 gün)"
+},
 {
 "symbol": "NXPI",
 "status": "open",
@@ -4290,7 +4323,7 @@
 "symbol": "HON",
 "status": "open",
 "entry": 232.63,
-"stop": 218.67,
+"stop": 232.63,
 "target": 290.75,
 "exit": null,
 "net_r": null,
@@ -4312,24 +4345,23 @@
 }
 ],
 "day": {
-"losses": 0,
-"wins": 0,
-"r": 0.0
+"losses": 1,
+"wins": 2,
+"r": 2.93
 },
-"equity": 9351.89,
-"drawdown": 7.15,
+"equity": 9466.77,
+"drawdown": 6.01,
 "risk_pct": 1.0,
 "kelly_quarter": 0.0,
-"sample": 80,
+"sample": 83,
 "mgmt": "likidite",
 "shield": [
 "SPY 50 günlük ortalamanın altında",
-"SPY düşen 20 günlük ortalamanın altında",
-"SPY bugün %-1.53 ve VWAP altında"
+"SPY düşen 20 günlük ortalamanın altında"
 ],
-"breadth": 58,
-"fees_paid": 250.5,
-"fees_today": 6.0,
+"breadth": 57,
+"fees_paid": 255.0,
+"fees_today": 15.0,
 "night": null
 }
 ]
