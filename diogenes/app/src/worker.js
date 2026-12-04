@@ -5,7 +5,7 @@ import {panoGorunum,seritOlustur,karne,ozetMetni,piyasaGovdeDogrula,uzunDegisim}
 import {zarfAdiCoz,zarfBul,esleKelimeleri,planBul,bugunCevabi} from "./dazai.js";
 import {karneHesapla,dokum,sikHarcamalar,gecmisTahmin,uyariKontrol,karneBildirimi,harcamaHizi,zarfTahmini} from "./harcama.js";
 import {degerle,politikaKontrol,tufeYillik} from "./varlik.js";
-import {taksitOnerileri,otomatikAylik,taksitEslesme} from "./borc.js";
+import {taksitOnerileri,otomatikAylik,taksitEslesme,BORC_DUS,taksitGeriAlSql} from "./borc.js";
 import {planDurumu,yatirimOnerisi,payKontrol,alimSql,hatirlatma} from "./yatirim.js";
 import Anthropic from "@anthropic-ai/sdk";
 import {aracGirdisi,harcamaSuz,taslakOzeti,asistanDongusu,sohbetDolu,GUNLUK_SORU,SOHBET_TUR,MESAJ_MAX} from "./asistan.js";
@@ -114,7 +114,7 @@ async function taksitIsle(env,v,h,istek,zarfId,bugun){
   const zid=v.aktifZarf.has(e.borc.zarf_id)?e.borc.zarf_id:null;
   await env.DB.batch([
     env.DB.prepare("INSERT INTO harcamalar(istek_id,tutar_kurus,aciklama,zarf_id,tarih,kaynak,etiket) VALUES(?,?,?,?,?,'dazai',?) ON CONFLICT(istek_id) DO NOTHING").bind(tk,h.tutar_kurus,`${e.borc.ad} taksidi`,zid,h.tarih,h.etiket||""),
-    env.DB.prepare("UPDATE borclar SET kalan_kurus=MAX(0,kalan_kurus-?),kalan_taksit=CASE WHEN kalan_taksit IS NULL THEN NULL ELSE MAX(0,kalan_taksit-1) END WHERE id=?").bind(h.tutar_kurus,e.borc.id),
+    env.DB.prepare(BORC_DUS).bind(h.tutar_kurus,e.borc.id),
     env.DB.prepare("INSERT INTO taksit_istek(istek_id,harcama_istek,tarih) VALUES(?,?,?) ON CONFLICT(istek_id) DO NOTHING").bind(istek,tk,bugun)]);
   await otomatikYaz(env,await veriYukle(env));
   if(zid!=null)await eksiKontrol(env,ay,zid,"taksit-"+istek);
@@ -138,6 +138,16 @@ async function harcamaEkle(env,b,bugun,ctx){
   await eksiKontrol(env,row.tarih.slice(0,7),row.zarf_id,row.id);
   arkada(ctx,uyariGonder(env,row.zarf_id,row.tarih,bugun));
   return {ok:true,id:row.id};
+}
+// Taksit harcaması silinirse borç geri artar ve otomatik zarf yeniden hesaplanır (borç takibi spec §6).
+async function harcamaSil(env,b){
+  const h=await env.DB.prepare("SELECT id,istek_id,tutar_kurus FROM harcamalar WHERE id=?").bind(Number(b.id)).first();
+  if(!h)return {ok:true};
+  const geri=taksitGeriAlSql(h);
+  if(!geri){await env.DB.prepare("DELETE FROM harcamalar WHERE id=?").bind(h.id).run();return {ok:true};}
+  await env.DB.batch(geri.map(([s,...p])=>env.DB.prepare(s).bind(...p)));
+  await otomatikYaz(env,await veriYukle(env));
+  return {ok:true,mesaj:"Taksit silindi; borcun kalanı geri arttı."};
 }
 async function harcamaDuzenle(env,b,bugun,ctx){
   const id=Number(b.id),h=harcamaDogrula({...b,istek_id:null},bugun);
@@ -183,7 +193,7 @@ async function oneriUygula(env,id,karar,duzenleme,bugun){
   if(r.eskidi){
     await env.DB.prepare("UPDATE oneriler SET durum='eskidi',anahtar=anahtar||':eski:'||id,karar=? WHERE id=?").bind(nowIso(),id).run();
     if(oneri.tur==="dagitim"){const v2=await veriYukle(env);await oneriEkle(env,"dagitim",row.anahtar,{...oneri.detay,kalemler:dagitimOner(oneri.detay.tutar,v2.dagitimDurumu(oneri.detay.ay)).kalemler});}
-    return json({error:`${r.eskidi} Öneri yenilendi, tekrar bak.`},409);
+    return json({error:`${r.eskidi} ${oneri.tur==="dagitim"?"Öneri yenilendi, tekrar bak.":"Kart kapatıldı."}`},409);
   }
   try{await env.DB.batch(r.ifadeler.map(([sql,...p])=>env.DB.prepare(sql).bind(...p)));}
   catch(e){await env.DB.prepare("UPDATE oneriler SET durum='bekliyor' WHERE id=? AND durum='isleniyor'").bind(id).run();throw e;}
@@ -396,6 +406,8 @@ async function listeKaydet(env,b,bugun){
       const z=durum.zarflar.find(z=>z.id===id);
       if(z&&z.kalan!==0)st.push(env.DB.prepare("INSERT INTO dagitimlar(ay,zarf_id,tutar_kurus,tarih) VALUES(?,?,?,?)").bind(ay,id,-z.kalan,bugun));
     }else st.push(env.DB.prepare(`DELETE FROM ${tablo} WHERE id=?`).bind(id));
+    // Silinen borcun bekleyen taksit kartı kapanır.
+    if(tablo==="borclar")st.push(env.DB.prepare("UPDATE oneriler SET durum='eskidi',anahtar=anahtar||':eski:'||id,karar=? WHERE tur='taksit' AND durum='bekliyor' AND anahtar LIKE ?").bind(nowIso(),`taksit:${id}:%`));
     // Kimlik yeniden kullanılabilir: silinen yatırım basamağının seçimi yeni basamağa geçmesin.
     if(tablo==="merdiven"&&id===v.yatirim.basamakId)st.push(env.DB.prepare("DELETE FROM ayarlar WHERE anahtar='yatirim_basamak'"));
   }
@@ -493,7 +505,7 @@ async function api(req,env,url,ctx){
     }
     if(p==="/api/harcama"&&m==="POST")return json(await harcamaEkle(env,b,bugun,ctx));
     if(p==="/api/harcama/duzenle"&&m==="POST")return json(await harcamaDuzenle(env,b,bugun,ctx));
-    if(p==="/api/harcama/sil"&&m==="POST"){await env.DB.prepare("DELETE FROM harcamalar WHERE id=?").bind(Number(b.id)).run();return json({ok:true});}
+    if(p==="/api/harcama/sil"&&m==="POST")return json(await harcamaSil(env,b));
     if(p==="/api/gelir"&&m==="POST")return json(await gelirEkle(env,b,bugun));
     if(p==="/api/gelir/duzenle"&&m==="POST"){const g=gelirDogrula(b,bugun);const r=await env.DB.prepare("UPDATE gelirler SET tutar_kurus=?,aciklama=?,tarih=? WHERE id=?").bind(g.tutar_kurus,g.aciklama,g.tarih,Number(b.id)).run();if(!r.meta.changes)throw new Hata("Gelir bulunamadı.");await gelirOnerisiYenile(env,Number(b.id),g);return json({ok:true});}
     if(p==="/api/gelir/sil"&&m==="POST"){await env.DB.prepare("DELETE FROM gelirler WHERE id=?").bind(Number(b.id)).run();await gelirOnerisiYenile(env,Number(b.id),null);return json({ok:true});}

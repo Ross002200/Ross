@@ -120,8 +120,10 @@ Bugün Diogenes'te borçlar yalnızca kayıttır. Taksit ödense de kalan tutar 
 4. **Taksit algılama her girişte çalışır:** Dazai (zarf söylense de), asistan ve uygulamanın harcama ekranı. Yalnızca harcamanın zarfı borcun zarfından farklıysa taksit sayılmaz.
 5. **Ayarlar ekranı:** dörtten fazla alanı olan listeler (borçlar) telefonda üç sütunlu kart düzenine geçer ve her alanın üstünde başlık gösterir. Onay kutusunun etiketi "Otomatik"tir.
 6. **Ertelenen küçükler:**
-   - kartla Dazai'nin aynı anda işlemesi borcu iki kez düşürebilir (çok dar bir yarış);
    - aynı tutarlı "Kredi" ve "Kredi kartı" borçlarında ad eşleşmesi kısa adı seçebilir;
-   - silinen borcun bekleyen kartı görünür kalır;
    - silinen zarfa bağlı borç listesi kaydedilemeyebilir;
-   - taksit harcaması silinince borç geri artmaz.
+   - taksit harcamasının tutarı düzenlenirse borç düzeltilmez.
+7. **Düzeltilenler (2026-12-04):**
+   - Borç yalnız harcama gerçekten yazıldıysa düşer (`changes()`); kart ve Dazai aynı anda işlese de bir kez.
+   - Taksit harcaması silinince borcun kalanı ve kalan taksidi geri artar, Dazai kaydı temizlenir, o ayın kartı yeniden çıkabilir. İkinci silme etkisizdir.
+   - Silinen borcun bekleyen kartı kapanır.

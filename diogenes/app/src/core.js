@@ -1,5 +1,7 @@
 // Diogenes çekirdeği (saf; sunucuda ve tarayıcıda çalışır). Tutarlar kuruş (tam sayı), tarihler YYYY-AA-GG (İstanbul).
 import {bol,planDurumu} from "./yatirim.js";
+// Borç yalnız hemen önceki harcama INSERT'i gerçekten satır yazdıysa düşer (changes()): kart ve Dazai aynı anda işlese de bir kez.
+export const BORC_DUS="UPDATE borclar SET kalan_kurus=MAX(0,kalan_kurus-?),kalan_taksit=CASE WHEN kalan_taksit IS NULL THEN NULL ELSE MAX(0,kalan_taksit-1) END WHERE id=? AND changes()>0";
 export class Hata extends Error{constructor(m){super(m);this.name="Hata";}}
 export const MAX_KURUS=1_000_000_000;
 
@@ -358,7 +360,7 @@ export function uygulaSql(oneri,karar,duzenleme,ctx){
       if(!(ctx.borclar||[]).some(b=>b.id===d.borc_id))return {eskidi:"Borç artık yok."};
       ekle("INSERT INTO harcamalar(istek_id,tutar_kurus,aciklama,zarf_id,tarih,kaynak) VALUES(?,?,?,?,?,'el') ON CONFLICT(istek_id) DO NOTHING",
         `taksit:${d.borc_id}:${d.tarih.slice(0,7)}`,d.tutar,`${d.ad} taksidi`,ctx.aktifZarf.has(d.zarf_id)?d.zarf_id:null,d.tarih);
-      ekle("UPDATE borclar SET kalan_kurus=MAX(0,kalan_kurus-?),kalan_taksit=CASE WHEN kalan_taksit IS NULL THEN NULL ELSE MAX(0,kalan_taksit-1) END WHERE id=?",d.tutar,d.borc_id);
+      ekle(BORC_DUS,d.tutar,d.borc_id);
     }
   }else if(oneri.tur==="yatirim"){
     const y=ctx.yatirim,kalan=planDurumu(ctx.merdiven,y.paylar,y.basamakId).paylasilmamis;

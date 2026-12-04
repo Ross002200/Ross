@@ -81,7 +81,7 @@ test("uygulaSql taksit: harcama, kalan ve taksit; zarfsız; reddet; silinmiş bo
   const ctx={aktifZarf:new Set([9]),borclar:[B(1)],simdi:"t",bugun:"2026-02-06"};
   const {ifadeler}=uygulaSql(oneri,"onayla",null,ctx);
   assert.deepEqual(ifadeler[0],["INSERT INTO harcamalar(istek_id,tutar_kurus,aciklama,zarf_id,tarih,kaynak) VALUES(?,?,?,?,?,'el') ON CONFLICT(istek_id) DO NOTHING","taksit:1:2026-02",100000,"Borç1 taksidi",9,"2026-02-05"]);
-  assert.deepEqual(ifadeler[1],["UPDATE borclar SET kalan_kurus=MAX(0,kalan_kurus-?),kalan_taksit=CASE WHEN kalan_taksit IS NULL THEN NULL ELSE MAX(0,kalan_taksit-1) END WHERE id=?",100000,1]);
+  assert.deepEqual(ifadeler[1],[BORC_DUS,100000,1]);
   assert.match(ifadeler.at(-1)[0],/UPDATE oneriler SET durum/);
   assert.equal(uygulaSql(oneri,"onayla",null,{...ctx,aktifZarf:new Set()}).ifadeler[0][4],null,"zarf yoksa Atanmamış");
   assert.equal(uygulaSql(oneri,"reddet",null,ctx).ifadeler.length,1,"reddet yalnız öneriyi kapatır");
@@ -96,4 +96,44 @@ test("oneriGorunum taksit kartı", () => {
   assert.deepEqual(g.satirlar,[{zarf_id:9,ad:"Borçlar",tutar:100000}]);
   const g2=oneriGorunum({...o,detay:{...o.detay,zarf_id:null,kalan_taksit_sonra:2}},{durum:()=>({zarflar:[]}),zarfAd:new Map(),merdiven:[],mctx:{}});
   assert.match(g2.aciklama,/Atanmamış zarfından düşerim; 2 taksit kalır\./);
+});
+
+// Ertelenen küçükler (2026-12-04): gerçek migrasyonla bellekte SQLite.
+import fs from "node:fs";
+import {DatabaseSync} from "node:sqlite";
+import {BORC_DUS,taksitGeriAlSql} from "../src/borc.js";
+function vt(){
+  const db=new DatabaseSync(":memory:");
+  for(const f of fs.readdirSync(new URL("../migrations/",import.meta.url)).sort())db.exec(fs.readFileSync(new URL("../migrations/"+f,import.meta.url),"utf8"));
+  db.exec("INSERT INTO borclar(id,ad,kalan_kurus,aylik_kurus,kalan_taksit,gun,zarf_id) VALUES(1,'Borç1',300000,100000,3,5,9)");
+  db.exec("INSERT INTO oneriler(id,tur,anahtar,detay_json,durum,olusturma) VALUES(5,'taksit','taksit:1:2026-02','{}','onaylandi','t')");
+  return db;
+}
+const parti=(db,xs)=>{db.exec("BEGIN");for(const [s,...p] of xs)db.prepare(s).run(...p);db.exec("COMMIT");};
+const borc=db=>({...db.prepare("SELECT kalan_kurus k,kalan_taksit t FROM borclar").get()});
+const ode=["INSERT INTO harcamalar(istek_id,tutar_kurus,aciklama,zarf_id,tarih,kaynak) VALUES(?,?,?,?,?,'el') ON CONFLICT(istek_id) DO NOTHING","taksit:1:2026-02",100000,"Borç1 taksidi",9,"2026-02-05"];
+
+test("taksit: kart ve Dazai aynı anda işlerse borç bir kez düşer", () => {
+  const db=vt();
+  parti(db,[ode,[BORC_DUS,100000,1]]);parti(db,[ode,[BORC_DUS,100000,1]]);
+  assert.deepEqual(borc(db),{k:200000,t:2});
+  assert.equal(uygulaSql({id:5,tur:"taksit",detay:{borc_id:1,ad:"Borç1",tutar:100000,zarf_id:9,tarih:"2026-02-05"}},"onayla",null,{aktifZarf:new Set([9]),borclar:[B(1)],simdi:"t",bugun:"2026-02-06"}).ifadeler[1][0],BORC_DUS,"kart da aynı ifadeyi kullanır");
+});
+
+test("taksitGeriAlSql: silinen taksit borcu geri artırır, kart yeniden açılabilir, iki kez silmek iki kez artırmaz", () => {
+  const db=vt();parti(db,[ode,[BORC_DUS,100000,1]]);
+  db.exec("INSERT INTO taksit_istek VALUES('dz-1','taksit:1:2026-02','2026-02-05')");
+  const h={...db.prepare("SELECT id,istek_id,tutar_kurus FROM harcamalar").get()};
+  parti(db,taksitGeriAlSql(h));parti(db,taksitGeriAlSql(h));
+  assert.deepEqual(borc(db),{k:300000,t:3});
+  assert.equal(db.prepare("SELECT count(*) n FROM harcamalar").get().n,0);
+  assert.equal(db.prepare("SELECT count(*) n FROM taksit_istek").get().n,0);
+  assert.equal(db.prepare("SELECT anahtar FROM oneriler").get().anahtar,"taksit:1:2026-02:silindi:5");
+  assert.equal(taksitGeriAlSql({id:3,istek_id:"el-1",tutar_kurus:5}),null,"taksit değilse null");
+});
+
+test("taksitGeriAlSql: kalan_taksit boş borçta boş kalır", () => {
+  const db=vt();db.exec("UPDATE borclar SET kalan_taksit=NULL");parti(db,[ode,[BORC_DUS,100000,1]]);
+  parti(db,taksitGeriAlSql({...db.prepare("SELECT id,istek_id,tutar_kurus FROM harcamalar").get()}));
+  assert.deepEqual(borc(db),{k:300000,t:null});
 });
