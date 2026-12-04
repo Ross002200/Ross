@@ -1,12 +1,12 @@
 {
-"updated": "2026-12-03T21:15:17+00:00",
+"updated": "2026-12-04T10:51:55+00:00",
 "lab_start": "2026-10-02",
 "split": "2026-05-07",
 "period": [
 "2025-10-08",
 "2026-12-03"
 ],
-"universe": 671,
+"universe": 670,
 "strategies": [
 {
 "id": "minervini",
@@ -16,25 +16,25 @@
 "rules": "Trend şablonu (fiyat > 50 > 150 > 200 günlük ortalama, 200 günlük yükseliyor, 52 hafta dibinin %25+ üstü, zirveye %25 yakın, RS ≥ 70). Son 10 gün dar (aralık < %10) ve hacim kuruyor. 10 günlük zirvenin kırılımında al; stop sıkışmanın dibi (en fazla %8). +%20'de sat ya da 20 günlük ortalamanın altında kapanınca çık.",
 "backtest": {
 "n": 705,
-"win": 28.4,
-"avg_win": 87.42,
-"avg_loss": -44.33,
-"pf": 0.78,
-"exp": -6.96,
+"win": 28.5,
+"avg_win": 87.32,
+"avg_loss": -44.28,
+"pf": 0.79,
+"exp": -6.76,
 "se": 2.86,
-"net": -4905.0,
+"net": -4765.0,
 "fees": 2115.0,
 "fee_share": null,
-"dd": 5633.0,
+"dd": 5630.0,
 "days": 12.2,
 "avg_r": -0.07,
 "max_ls": 26,
 "cur_ls": 1,
-"t": -1.28,
-"p": 0.2008,
+"t": -1.25,
+"p": 0.2101,
 "ci": [
--17.17,
-0.85
+-16.92,
+1.12
 ],
 "months": 13,
 "p_holm": 1.0,
@@ -66,28 +66,28 @@
 },
 "test": {
 "n": 239,
-"win": 21.8,
-"avg_win": 84.47,
-"avg_loss": -44.46,
-"pf": 0.53,
-"exp": -16.41,
-"se": 4.37,
-"net": -3921.0,
+"win": 22.2,
+"avg_win": 84.15,
+"avg_loss": -44.31,
+"pf": 0.54,
+"exp": -15.82,
+"se": 4.38,
+"net": -3782.0,
 "fees": 717.0,
 "fee_share": null,
-"dd": 4089.0,
+"dd": 4053.0,
 "days": 11.5,
-"avg_r": -0.21,
+"avg_r": -0.2,
 "max_ls": 23,
 "cur_ls": 1,
-"t": -3.44,
-"p": 0.0006,
+"t": -3.36,
+"p": 0.0008,
 "ci": [
--23.39,
--8.53
+-22.54,
+-7.88
 ],
 "months": 6,
-"p_holm": 0.0156,
+"p_holm": 0.02,
 "significant": false
 },
 "lesson": {
@@ -100,9 +100,9 @@
 "learn_n": 187,
 "learn_all": 466,
 "test": {
-"base": -16.41,
-"filt": -24.09,
-"n": 124,
+"base": -15.82,
+"filt": -23.46,
+"n": 125,
 "n_all": 239
 },
 "works": false
@@ -125,6 +125,21 @@
 "pct": -3.38,
 "r": -0.7,
 "pnl": -36.81,
+"pos": 1000.0
+},
+{
+"sym": "VRTX",
+"sig": "2026-09-23",
+"entry_d": "2026-09-24",
+"exit_d": "2026-09-30",
+"days": 5,
+"entry": 526.5,
+"stop": 501.01,
+"exit": 522.81,
+"why": "çıkış",
+"pct": -0.7,
+"r": -0.14,
+"pnl": -10.0,
 "pos": 1000.0
 },
 {
@@ -155,21 +170,6 @@
 "pct": -2.66,
 "r": -0.64,
 "pnl": -29.64,
-"pos": 1000.0
-},
-{
-"sym": "VRTX",
-"sig": "2026-09-25",
-"entry_d": "2026-09-28",
-"exit_d": "2026-10-02",
-"days": 5,
-"entry": 529.52,
-"stop": 501.01,
-"exit": 501.01,
-"why": "stop",
-"pct": -5.38,
-"r": -1.0,
-"pnl": -56.84,
 "pos": 1000.0
 },
 {
@@ -1901,11 +1901,11 @@
 "days": 13,
 "entry": 435.75,
 "stop": 407.18,
-"exit": 417.14,
+"exit": 417.15,
 "why": "çıkış",
 "pct": -4.27,
 "r": -0.65,
-"pnl": -45.71,
+"pnl": -45.69,
 "pos": 1000.0
 },
 {
@@ -2111,11 +2111,11 @@
 "days": 6,
 "entry": 79.78,
 "stop": 75.33,
-"exit": 76.62,
+"exit": 76.63,
 "why": "çıkış",
-"pct": -3.96,
+"pct": -3.95,
 "r": -0.71,
-"pnl": -42.61,
+"pnl": -42.48,
 "pos": 1000.0
 },
 {
@@ -3112,16 +3112,6 @@
 "stop": 346.69
 },
 {
-"sym": "ECL",
-"sig": "2026-12-03",
-"entry_d": null,
-"exit_d": null,
-"status": "bekliyor",
-"plan": "313.77 $ üstüne çıkarsa (alış-stop emri)",
-"entry": 313.77,
-"stop": 293.72
-},
-{
 "sym": "HLT",
 "sig": "2026-12-03",
 "entry_d": null,
@@ -3150,16 +3140,6 @@
 "plan": "429.82 $ üstüne çıkarsa (alış-stop emri)",
 "entry": 429.82,
 "stop": 405.1
-},
-{
-"sym": "MMM",
-"sig": "2026-12-03",
-"entry_d": null,
-"exit_d": null,
-"status": "bekliyor",
-"plan": "193.27 $ üstüne çıkarsa (alış-stop emri)",
-"entry": 193.27,
-"stop": 177.81
 },
 {
 "sym": "MO",
@@ -3254,31 +3234,31 @@
 ],
 "tools": {
 "mc": {
-"m20_median": -163.0,
-"m20_p05": -669.0,
-"m20_p95": 462.0,
-"m20_pos": 32.0,
-"dd20_60": 86.6,
+"m20_median": -158.0,
+"m20_p05": -660.0,
+"m20_p95": 465.0,
+"m20_pos": 33.0,
+"dd20_60": 86.1,
 "runs": 3000,
-"ls_p50": 11,
+"ls_p50": 10,
 "ls_p95": 18
 },
 "vix": {
 "n": 705,
-"base_exp": -6.96,
-"vix_exp": -6.86,
-"base_dd": 5633.0,
-"vix_dd": 5587.0,
-"base_q": -0.092,
-"vix_q": -0.092,
+"base_exp": -6.76,
+"vix_exp": -6.67,
+"base_dd": 5630.0,
+"vix_dd": 5584.0,
+"base_q": -0.089,
+"vix_q": -0.09,
 "better": false
 }
 },
 "streak": {
 "level": "normal",
-"text": "Kayıp serisi beklentisi: 100 işlemde genelde 11, kötü durumda 18 kayıp üst üste normal. Şu an 4."
+"text": "Kayıp serisi beklentisi: 100 işlemde genelde 10, kötü durumda 18 kayıp üst üste normal. Şu an 4."
 },
-"sig_text": "İstatistik: işlem başı -7.0 $ (90% aralık -17.2 / +0.8), t = -1.28, 38 strateji için düzeltilmiş p = 1.0. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
+"sig_text": "İstatistik: işlem başı -6.8 $ (90% aralık -16.9 / +1.1), t = -1.25, 37 strateji için düzeltilmiş p = 1.0. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
 },
 {
 "id": "kullamagi_bo",
@@ -3287,52 +3267,52 @@
 "kind": "swing",
 "rules": "Son 1-3 ayda %25-30+ yükselmiş, günlük ortalama aralığı ≥ %3 hisse; 10 gün dar konsolidasyon, fiyat 10 > 20 günlük ortalama. Konsolidasyon zirvesinin kırılımında al; stop giriş gününün dibi (≤ 1 ATR). 10 günlük ortalamanın altında kapanınca çık.",
 "backtest": {
-"n": 432,
-"win": 15.7,
+"n": 431,
+"win": 15.8,
 "avg_win": 108.4,
-"avg_loss": -29.46,
+"avg_loss": -29.43,
 "pf": 0.69,
-"exp": -7.76,
+"exp": -7.69,
 "se": 3.41,
-"net": -3352.0,
-"fees": 1296.0,
+"net": -3313.0,
+"fees": 1293.0,
 "fee_share": null,
-"dd": 3511.0,
+"dd": 3472.0,
 "days": 4.8,
-"avg_r": -0.12,
+"avg_r": -0.11,
 "max_ls": 33,
 "cur_ls": 0,
-"t": -1.6,
-"p": 0.1092,
+"t": -1.59,
+"p": 0.1129,
 "ci": [
--14.32,
-0.47
+-14.26,
+0.65
 ],
 "months": 13,
 "p_holm": 1.0,
 "significant": false
 },
 "learn": {
-"n": 235,
-"win": 14.0,
+"n": 234,
+"win": 14.1,
 "avg_win": 119.9,
-"avg_loss": -29.13,
-"pf": 0.67,
-"exp": -8.21,
-"se": 4.74,
-"net": -1928.0,
-"fees": 705.0,
+"avg_loss": -29.08,
+"pf": 0.68,
+"exp": -8.07,
+"se": 4.76,
+"net": -1889.0,
+"fees": 702.0,
 "fee_share": null,
-"dd": 2036.0,
+"dd": 1997.0,
 "days": 4.7,
 "avg_r": -0.14,
 "max_ls": 33,
 "cur_ls": 0,
-"t": -1.25,
-"p": 0.21,
+"t": -1.23,
+"p": 0.2191,
 "ci": [
--16.69,
-4.19
+-16.54,
+4.4
 ],
 "months": 8
 },
@@ -3365,12 +3345,12 @@
 "lesson": {
 "feature": "gap",
 "op": ">=",
-"value": 0.7569910467739628,
+"value": 0.766596019264107,
 "text": "Yalnız giriş günü açılış boşluğu (%) ≥ 0.8 iken işlem aç",
-"learn_base": -8.21,
+"learn_base": -8.07,
 "learn_filt": 0.43,
 "learn_n": 94,
-"learn_all": 235,
+"learn_all": 234,
 "test": {
 "base": -7.23,
 "filt": -5.95,
@@ -5109,7 +5089,7 @@
 "status": "bekliyor",
 "plan": "122.12 $ üstüne çıkarsa (alış-stop emri)",
 "entry": 122.12,
-"stop": 116.05
+"stop": 116.02
 }
 ],
 "live": {
@@ -5294,7 +5274,7 @@
 "status": "bekliyor",
 "plan": "122.12 $ üstüne çıkarsa (alış-stop emri)",
 "entry": 122.12,
-"stop": 116.05
+"stop": 116.02
 }
 ],
 "status": "zayıf",
@@ -5338,28 +5318,28 @@
 "status": "bekliyor",
 "plan": "122.12 $ üstüne çıkarsa (alış-stop emri)",
 "entry": 122.12,
-"stop": 116.05
+"stop": 116.02
 }
 ],
 "tools": {
 "mc": {
-"m20_median": -212.0,
+"m20_median": -218.0,
 "m20_p05": -554.0,
-"m20_p95": 431.0,
-"m20_pos": 28.0,
-"dd20_60": 88.7,
+"m20_p95": 415.0,
+"m20_pos": 27.0,
+"dd20_60": 89.5,
 "runs": 3000,
 "ls_p50": 18,
 "ls_p95": 31
 },
 "vix": {
-"n": 432,
-"base_exp": -7.76,
-"vix_exp": -7.65,
-"base_dd": 3511.0,
-"vix_dd": 3420.0,
-"base_q": -0.11,
-"vix_q": -0.11,
+"n": 431,
+"base_exp": -7.69,
+"vix_exp": -7.58,
+"base_dd": 3472.0,
+"vix_dd": 3381.0,
+"base_q": -0.109,
+"vix_q": -0.109,
 "better": false
 }
 },
@@ -5367,7 +5347,7 @@
 "level": "normal",
 "text": "Kayıp serisi beklentisi: 100 işlemde genelde 18, kötü durumda 31 kayıp üst üste normal. Şu an 12."
 },
-"sig_text": "İstatistik: işlem başı -7.8 $ (90% aralık -14.3 / +0.5), t = -1.6, 38 strateji için düzeltilmiş p = 1.0. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
+"sig_text": "İstatistik: işlem başı -7.7 $ (90% aralık -14.3 / +0.7), t = -1.59, 37 strateji için düzeltilmiş p = 1.0. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
 },
 {
 "id": "kullamagi_ep",
@@ -5376,25 +5356,25 @@
 "kind": "swing",
 "rules": "Haberle %8+ boşlukla açılış, hacim 3 kat, gün güçlü kapanış; önceden aşırı yükselmemiş. Ertesi açılışta al; stop boşluk gününün dibi (≤ %10). 10 günlük ortalamanın altında kapanınca çık.",
 "backtest": {
-"n": 101,
-"win": 28.7,
-"avg_win": 104.67,
+"n": 100,
+"win": 28.0,
+"avg_win": 107.99,
 "avg_loss": -51.88,
 "pf": 0.81,
-"exp": -6.93,
-"se": 8.87,
-"net": -700.0,
-"fees": 303.0,
+"exp": -7.12,
+"se": 8.96,
+"net": -712.0,
+"fees": 300.0,
 "fee_share": null,
-"dd": 1097.0,
-"days": 10.4,
-"avg_r": -0.1,
+"dd": 1109.0,
+"days": 10.2,
+"avg_r": -0.11,
 "max_ls": 14,
 "cur_ls": 0,
-"t": -1.13,
-"p": 0.259,
+"t": -1.14,
+"p": 0.2524,
 "ci": [
--16.26,
+-16.63,
 4.03
 ],
 "months": 12,
@@ -5426,25 +5406,25 @@
 "months": 8
 },
 "test": {
-"n": 44,
-"win": 36.4,
-"avg_win": 98.36,
+"n": 43,
+"win": 34.9,
+"avg_win": 104.13,
 "avg_loss": -52.62,
-"pf": 1.07,
-"exp": 2.28,
-"se": 14.03,
-"net": 100.0,
-"fees": 132.0,
-"fee_share": 57.0,
+"pf": 1.06,
+"exp": 2.06,
+"se": 14.36,
+"net": 89.0,
+"fees": 129.0,
+"fee_share": 59.0,
 "dd": 544.0,
-"days": 11.0,
-"avg_r": 0.08,
+"days": 10.6,
+"avg_r": 0.05,
 "max_ls": 7,
 "cur_ls": 0,
-"t": 0.4,
-"p": 0.6897,
+"t": 0.34,
+"p": 0.7302,
 "ci": [
--10.92,
+-12.15,
 9.04
 ],
 "months": 5,
@@ -6075,31 +6055,31 @@
 "pending": [],
 "tools": {
 "mc": {
-"m20_median": -157.0,
-"m20_p05": -747.0,
-"m20_p95": 593.0,
-"m20_pos": 36.0,
-"dd20_60": 87.8,
+"m20_median": -178.0,
+"m20_p05": -727.0,
+"m20_p95": 551.0,
+"m20_pos": 34.0,
+"dd20_60": 87.3,
 "runs": 3000,
-"ls_p50": 10,
+"ls_p50": 11,
 "ls_p95": 18
 },
 "vix": {
-"n": 101,
-"base_exp": -6.93,
-"vix_exp": -6.69,
-"base_dd": 1097.0,
-"vix_dd": 1095.0,
-"base_q": -0.078,
-"vix_q": -0.076,
+"n": 100,
+"base_exp": -7.12,
+"vix_exp": -6.87,
+"base_dd": 1109.0,
+"vix_dd": 1107.0,
+"base_q": -0.08,
+"vix_q": -0.077,
 "better": true
 }
 },
 "streak": {
 "level": "normal",
-"text": "Kayıp serisi beklentisi: 100 işlemde genelde 10, kötü durumda 18 kayıp üst üste normal. Şu an 0."
+"text": "Kayıp serisi beklentisi: 100 işlemde genelde 11, kötü durumda 18 kayıp üst üste normal. Şu an 0."
 },
-"sig_text": "İstatistik: işlem başı -6.9 $ (90% aralık -16.3 / +4.0), t = -1.13, 38 strateji için düzeltilmiş p = 1.0. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
+"sig_text": "İstatistik: işlem başı -7.1 $ (90% aralık -16.6 / +4.0), t = -1.14, 37 strateji için düzeltilmiş p = 1.0. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
 },
 {
 "id": "kell",
@@ -6108,75 +6088,75 @@
 "kind": "swing",
 "rules": "10 > 20 > 50 günlük ortalama ve yükseliyor. Geri çekilmede 20 günlüğe değip fiyat yeniden 10 günlüğün üstünde yeşil kapanınca ertesi açılışta al. Stop son 3 günün dibi (≤ 1,5 ATR). 20 günlüğün altında kapanınca çık.",
 "backtest": {
-"n": 2705,
+"n": 2700,
 "win": 24.5,
-"avg_win": 93.04,
-"avg_loss": -32.57,
+"avg_win": 93.26,
+"avg_loss": -32.59,
 "pf": 0.93,
-"exp": -1.74,
-"se": 1.58,
-"net": -4701.0,
-"fees": 8115.0,
-"fee_share": 238.0,
-"dd": 6324.0,
+"exp": -1.73,
+"se": 1.59,
+"net": -4671.0,
+"fees": 8100.0,
+"fee_share": 236.0,
+"dd": 6294.0,
 "days": 8.8,
 "avg_r": -0.01,
 "max_ls": 61,
 "cur_ls": 0,
 "t": -0.59,
-"p": 0.5521,
+"p": 0.5548,
 "ci": [
--6.39,
-2.67
+-6.34,
+2.69
 ],
 "months": 13,
 "p_holm": 1.0,
 "significant": false
 },
 "learn": {
-"n": 1506,
+"n": 1503,
 "win": 24.4,
-"avg_win": 100.65,
-"avg_loss": -31.29,
+"avg_win": 100.83,
+"avg_loss": -31.3,
 "pf": 1.04,
-"exp": 0.86,
+"exp": 0.88,
 "se": 2.25,
-"net": 1293.0,
-"fees": 4518.0,
-"fee_share": 78.0,
+"net": 1319.0,
+"fees": 4509.0,
+"fee_share": 77.0,
 "dd": 3732.0,
 "days": 8.7,
 "avg_r": 0.08,
 "max_ls": 61,
 "cur_ls": 0,
-"t": 0.26,
-"p": 0.7933,
+"t": 0.27,
+"p": 0.7892,
 "ci": [
--4.18,
-5.43
+-4.13,
+5.47
 ],
 "months": 8
 },
 "test": {
-"n": 1199,
-"win": 24.8,
-"avg_win": 83.63,
-"avg_loss": -34.18,
+"n": 1197,
+"win": 24.7,
+"avg_win": 83.91,
+"avg_loss": -34.21,
 "pf": 0.81,
 "exp": -5.0,
-"se": 2.19,
-"net": -5994.0,
-"fees": 3597.0,
+"se": 2.2,
+"net": -5990.0,
+"fees": 3591.0,
 "fee_share": null,
-"dd": 6681.0,
+"dd": 6678.0,
 "days": 8.8,
-"avg_r": -0.12,
+"avg_r": -0.13,
 "max_ls": 50,
 "cur_ls": 0,
 "t": -0.99,
-"p": 0.3231,
+"p": 0.3237,
 "ci": [
--12.75,
+-12.78,
 3.69
 ],
 "months": 6,
@@ -6186,17 +6166,17 @@
 "lesson": {
 "feature": "rs",
 "op": ">=",
-"value": 78.24817518248175,
+"value": 78.23529411764706,
 "text": "Yalnız göreli güç ≥ 78.2 iken işlem aç",
-"learn_base": 0.86,
-"learn_filt": 4.44,
-"learn_n": 605,
-"learn_all": 1506,
+"learn_base": 0.88,
+"learn_filt": 4.45,
+"learn_n": 602,
+"learn_all": 1503,
 "test": {
 "base": -5.0,
-"filt": -5.82,
-"n": 435,
-"n_all": 1199
+"filt": -5.69,
+"n": 431,
+"n_all": 1197
 },
 "works": false
 },
@@ -12697,11 +12677,11 @@
 "days": 8,
 "entry": 43.68,
 "stop": 42.5,
-"exit": 42.75,
+"exit": 42.74,
 "why": "çıkış",
-"pct": -2.13,
-"r": -0.79,
-"pnl": -24.29,
+"pct": -2.15,
+"r": -0.8,
+"pnl": -24.52,
 "pos": 1000.0
 },
 {
@@ -12781,11 +12761,11 @@
 "days": 7,
 "entry": 223.32,
 "stop": 216.75,
-"exit": 216.46,
+"exit": 216.0,
 "why": "stop",
-"pct": -3.07,
-"r": -1.04,
-"pnl": -33.72,
+"pct": -3.28,
+"r": -1.11,
+"pnl": -35.78,
 "pos": 1000.0
 },
 {
@@ -13861,11 +13841,11 @@
 "days": 6,
 "entry": 9.78,
 "stop": 9.14,
-"exit": 9.5,
+"exit": 9.51,
 "why": "çıkış",
-"pct": -2.86,
-"r": -0.44,
-"pnl": -31.63,
+"pct": -2.76,
+"r": -0.42,
+"pnl": -30.61,
 "pos": 1000.0
 },
 {
@@ -14152,7 +14132,7 @@
 "sig": "2026-12-02",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 696.71,
+"entry": 699.69,
 "stop": 674.26,
 "status": "açık"
 },
@@ -14194,7 +14174,7 @@
 "sig": "2026-12-02",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 108.75,
+"entry": 108.66,
 "stop": 106.55,
 "status": "açık"
 },
@@ -14321,7 +14301,7 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 96.45,
+"entry": 96.44,
 "stop": 93.0
 },
 {
@@ -14331,7 +14311,7 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 47.21,
+"entry": 47.19,
 "stop": 46.44
 },
 {
@@ -14341,7 +14321,7 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 28.42,
+"entry": 28.43,
 "stop": 27.92
 },
 {
@@ -14351,7 +14331,7 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 216.46,
+"entry": 216.41,
 "stop": 211.24
 }
 ],
@@ -14359,14 +14339,14 @@
 "n": 431,
 "win": 14.4,
 "avg_win": 63.58,
-"avg_loss": -41.04,
+"avg_loss": -41.05,
 "pf": 0.26,
-"exp": -25.99,
+"exp": -26.0,
 "se": 2.81,
-"net": -11204.0,
+"net": -11205.0,
 "fees": 1293.0,
 "fee_share": null,
-"dd": 11438.0,
+"dd": 11439.0,
 "days": 6.2,
 "avg_r": -0.49,
 "max_ls": 77,
@@ -15764,7 +15744,7 @@
 "sig": "2026-12-02",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 696.71,
+"entry": 699.69,
 "stop": 674.26,
 "status": "açık"
 },
@@ -15791,7 +15771,7 @@
 "sig": "2026-12-02",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 108.75,
+"entry": 108.66,
 "stop": 106.55,
 "status": "açık"
 },
@@ -15903,7 +15883,7 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 96.45,
+"entry": 96.44,
 "stop": 93.0
 },
 {
@@ -15913,7 +15893,7 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 47.21,
+"entry": 47.19,
 "stop": 46.44
 },
 {
@@ -15923,7 +15903,7 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 28.42,
+"entry": 28.43,
 "stop": 27.92
 },
 {
@@ -15933,12 +15913,12 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 216.46,
+"entry": 216.41,
 "stop": 211.24
 }
 ],
 "status": "zayıf",
-"status_why": "Canlı denemede 431 işlem: %14 kazanma, net -11204 $ — mezuniyet şartı (%60 + artı net) henüz yok.",
+"status_why": "Canlı denemede 431 işlem: %14 kazanma, net -11205 $ — mezuniyet şartı (%60 + artı net) henüz yok.",
 "pending": [
 {
 "sym": "ACHC",
@@ -15967,7 +15947,7 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 96.45,
+"entry": 96.44,
 "stop": 93.0
 },
 {
@@ -15977,7 +15957,7 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 47.21,
+"entry": 47.19,
 "stop": 46.44
 },
 {
@@ -15987,7 +15967,7 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 28.42,
+"entry": 28.43,
 "stop": 27.92
 },
 {
@@ -15997,27 +15977,27 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 216.46,
+"entry": 216.41,
 "stop": 211.24
 }
 ],
 "tools": {
 "mc": {
-"m20_median": -89.0,
-"m20_p05": -532.0,
-"m20_p95": 648.0,
-"m20_pos": 40.0,
-"dd20_60": 76.2,
+"m20_median": -86.0,
+"m20_p05": -530.0,
+"m20_p95": 676.0,
+"m20_pos": 41.0,
+"dd20_60": 75.7,
 "runs": 3000,
 "ls_p50": 12,
 "ls_p95": 21
 },
 "vix": {
-"n": 2705,
-"base_exp": -1.74,
+"n": 2700,
+"base_exp": -1.73,
 "vix_exp": -1.9,
-"base_dd": 6324.0,
-"vix_dd": 6714.0,
+"base_dd": 6294.0,
+"vix_dd": 6685.0,
 "base_q": -0.021,
 "vix_q": -0.024,
 "better": false
@@ -16027,7 +16007,7 @@
 "level": "normal",
 "text": "Kayıp serisi beklentisi: 100 işlemde genelde 12, kötü durumda 21 kayıp üst üste normal. Şu an 19."
 },
-"sig_text": "İstatistik: işlem başı -1.7 $ (90% aralık -6.4 / +2.7), t = -0.59, 38 strateji için düzeltilmiş p = 1.0. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
+"sig_text": "İstatistik: işlem başı -1.7 $ (90% aralık -6.3 / +2.7), t = -0.59, 37 strateji için düzeltilmiş p = 1.0. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
 },
 {
 "id": "raschke",
@@ -16058,7 +16038,7 @@
 -2.1
 ],
 "months": 13,
-"p_holm": 0.3768,
+"p_holm": 0.3611,
 "significant": false
 },
 "learn": {
@@ -19218,7 +19198,7 @@
 "status": "bekliyor",
 "plan": "314.04 $ üstüne çıkarsa (alış-stop emri)",
 "entry": 314.04,
-"stop": 308.29
+"stop": 308.19
 },
 {
 "sym": "AON",
@@ -19226,8 +19206,8 @@
 "entry_d": null,
 "exit_d": null,
 "status": "bekliyor",
-"plan": "336.11 $ üstüne çıkarsa (alış-stop emri)",
-"entry": 336.11,
+"plan": "336.17 $ üstüne çıkarsa (alış-stop emri)",
+"entry": 336.17,
 "stop": 331.92
 },
 {
@@ -19236,8 +19216,8 @@
 "entry_d": null,
 "exit_d": null,
 "status": "bekliyor",
-"plan": "66.57 $ üstüne çıkarsa (alış-stop emri)",
-"entry": 66.57,
+"plan": "66.59 $ üstüne çıkarsa (alış-stop emri)",
+"entry": 66.59,
 "stop": 64.33
 },
 {
@@ -19246,8 +19226,8 @@
 "entry_d": null,
 "exit_d": null,
 "status": "bekliyor",
-"plan": "215.58 $ üstüne çıkarsa (alış-stop emri)",
-"entry": 215.58,
+"plan": "215.66 $ üstüne çıkarsa (alış-stop emri)",
+"entry": 215.66,
 "stop": 212.11
 },
 {
@@ -19266,8 +19246,8 @@
 "entry_d": null,
 "exit_d": null,
 "status": "bekliyor",
-"plan": "27.27 $ üstüne çıkarsa (alış-stop emri)",
-"entry": 27.27,
+"plan": "27.28 $ üstüne çıkarsa (alış-stop emri)",
+"entry": 27.28,
 "stop": 26.31
 },
 {
@@ -19276,8 +19256,8 @@
 "entry_d": null,
 "exit_d": null,
 "status": "bekliyor",
-"plan": "275.84 $ üstüne çıkarsa (alış-stop emri)",
-"entry": 275.84,
+"plan": "275.85 $ üstüne çıkarsa (alış-stop emri)",
+"entry": 275.85,
 "stop": 266.76
 },
 {
@@ -19316,8 +19296,8 @@
 "entry_d": null,
 "exit_d": null,
 "status": "bekliyor",
-"plan": "486.95 $ üstüne çıkarsa (alış-stop emri)",
-"entry": 486.95,
+"plan": "486.96 $ üstüne çıkarsa (alış-stop emri)",
+"entry": 486.96,
 "stop": 471.37
 },
 {
@@ -19326,8 +19306,8 @@
 "entry_d": null,
 "exit_d": null,
 "status": "bekliyor",
-"plan": "249.05 $ üstüne çıkarsa (alış-stop emri)",
-"entry": 249.05,
+"plan": "249.06 $ üstüne çıkarsa (alış-stop emri)",
+"entry": 249.06,
 "stop": 244.78
 },
 {
@@ -19336,8 +19316,8 @@
 "entry_d": null,
 "exit_d": null,
 "status": "bekliyor",
-"plan": "462.52 $ üstüne çıkarsa (alış-stop emri)",
-"entry": 462.52,
+"plan": "462.54 $ üstüne çıkarsa (alış-stop emri)",
+"entry": 462.54,
 "stop": 454.91
 },
 {
@@ -19348,7 +19328,7 @@
 "status": "bekliyor",
 "plan": "259.03 $ üstüne çıkarsa (alış-stop emri)",
 "entry": 259.03,
-"stop": 252.61
+"stop": 252.62
 },
 {
 "sym": "YOU",
@@ -19358,7 +19338,7 @@
 "status": "bekliyor",
 "plan": "56.56 $ üstüne çıkarsa (alış-stop emri)",
 "entry": 56.56,
-"stop": 53.4
+"stop": 53.38
 }
 ],
 "live": {
@@ -19703,7 +19683,7 @@
 "status": "bekliyor",
 "plan": "314.04 $ üstüne çıkarsa (alış-stop emri)",
 "entry": 314.04,
-"stop": 308.29
+"stop": 308.19
 },
 {
 "sym": "AON",
@@ -19711,8 +19691,8 @@
 "entry_d": null,
 "exit_d": null,
 "status": "bekliyor",
-"plan": "336.11 $ üstüne çıkarsa (alış-stop emri)",
-"entry": 336.11,
+"plan": "336.17 $ üstüne çıkarsa (alış-stop emri)",
+"entry": 336.17,
 "stop": 331.92
 },
 {
@@ -19721,8 +19701,8 @@
 "entry_d": null,
 "exit_d": null,
 "status": "bekliyor",
-"plan": "66.57 $ üstüne çıkarsa (alış-stop emri)",
-"entry": 66.57,
+"plan": "66.59 $ üstüne çıkarsa (alış-stop emri)",
+"entry": 66.59,
 "stop": 64.33
 },
 {
@@ -19731,8 +19711,8 @@
 "entry_d": null,
 "exit_d": null,
 "status": "bekliyor",
-"plan": "215.58 $ üstüne çıkarsa (alış-stop emri)",
-"entry": 215.58,
+"plan": "215.66 $ üstüne çıkarsa (alış-stop emri)",
+"entry": 215.66,
 "stop": 212.11
 },
 {
@@ -19751,8 +19731,8 @@
 "entry_d": null,
 "exit_d": null,
 "status": "bekliyor",
-"plan": "27.27 $ üstüne çıkarsa (alış-stop emri)",
-"entry": 27.27,
+"plan": "27.28 $ üstüne çıkarsa (alış-stop emri)",
+"entry": 27.28,
 "stop": 26.31
 },
 {
@@ -19761,8 +19741,8 @@
 "entry_d": null,
 "exit_d": null,
 "status": "bekliyor",
-"plan": "275.84 $ üstüne çıkarsa (alış-stop emri)",
-"entry": 275.84,
+"plan": "275.85 $ üstüne çıkarsa (alış-stop emri)",
+"entry": 275.85,
 "stop": 266.76
 },
 {
@@ -19801,8 +19781,8 @@
 "entry_d": null,
 "exit_d": null,
 "status": "bekliyor",
-"plan": "486.95 $ üstüne çıkarsa (alış-stop emri)",
-"entry": 486.95,
+"plan": "486.96 $ üstüne çıkarsa (alış-stop emri)",
+"entry": 486.96,
 "stop": 471.37
 },
 {
@@ -19811,8 +19791,8 @@
 "entry_d": null,
 "exit_d": null,
 "status": "bekliyor",
-"plan": "249.05 $ üstüne çıkarsa (alış-stop emri)",
-"entry": 249.05,
+"plan": "249.06 $ üstüne çıkarsa (alış-stop emri)",
+"entry": 249.06,
 "stop": 244.78
 },
 {
@@ -19821,8 +19801,8 @@
 "entry_d": null,
 "exit_d": null,
 "status": "bekliyor",
-"plan": "462.52 $ üstüne çıkarsa (alış-stop emri)",
-"entry": 462.52,
+"plan": "462.54 $ üstüne çıkarsa (alış-stop emri)",
+"entry": 462.54,
 "stop": 454.91
 },
 {
@@ -19833,7 +19813,7 @@
 "status": "bekliyor",
 "plan": "259.03 $ üstüne çıkarsa (alış-stop emri)",
 "entry": 259.03,
-"stop": 252.61
+"stop": 252.62
 },
 {
 "sym": "YOU",
@@ -19843,7 +19823,7 @@
 "status": "bekliyor",
 "plan": "56.56 $ üstüne çıkarsa (alış-stop emri)",
 "entry": 56.56,
-"stop": 53.4
+"stop": 53.38
 }
 ],
 "status": "zayıf",
@@ -19867,7 +19847,7 @@
 "status": "bekliyor",
 "plan": "314.04 $ üstüne çıkarsa (alış-stop emri)",
 "entry": 314.04,
-"stop": 308.29
+"stop": 308.19
 },
 {
 "sym": "AON",
@@ -19875,8 +19855,8 @@
 "entry_d": null,
 "exit_d": null,
 "status": "bekliyor",
-"plan": "336.11 $ üstüne çıkarsa (alış-stop emri)",
-"entry": 336.11,
+"plan": "336.17 $ üstüne çıkarsa (alış-stop emri)",
+"entry": 336.17,
 "stop": 331.92
 },
 {
@@ -19885,8 +19865,8 @@
 "entry_d": null,
 "exit_d": null,
 "status": "bekliyor",
-"plan": "66.57 $ üstüne çıkarsa (alış-stop emri)",
-"entry": 66.57,
+"plan": "66.59 $ üstüne çıkarsa (alış-stop emri)",
+"entry": 66.59,
 "stop": 64.33
 },
 {
@@ -19895,8 +19875,8 @@
 "entry_d": null,
 "exit_d": null,
 "status": "bekliyor",
-"plan": "215.58 $ üstüne çıkarsa (alış-stop emri)",
-"entry": 215.58,
+"plan": "215.66 $ üstüne çıkarsa (alış-stop emri)",
+"entry": 215.66,
 "stop": 212.11
 },
 {
@@ -19915,8 +19895,8 @@
 "entry_d": null,
 "exit_d": null,
 "status": "bekliyor",
-"plan": "27.27 $ üstüne çıkarsa (alış-stop emri)",
-"entry": 27.27,
+"plan": "27.28 $ üstüne çıkarsa (alış-stop emri)",
+"entry": 27.28,
 "stop": 26.31
 },
 {
@@ -19925,8 +19905,8 @@
 "entry_d": null,
 "exit_d": null,
 "status": "bekliyor",
-"plan": "275.84 $ üstüne çıkarsa (alış-stop emri)",
-"entry": 275.84,
+"plan": "275.85 $ üstüne çıkarsa (alış-stop emri)",
+"entry": 275.85,
 "stop": 266.76
 },
 {
@@ -19965,8 +19945,8 @@
 "entry_d": null,
 "exit_d": null,
 "status": "bekliyor",
-"plan": "486.95 $ üstüne çıkarsa (alış-stop emri)",
-"entry": 486.95,
+"plan": "486.96 $ üstüne çıkarsa (alış-stop emri)",
+"entry": 486.96,
 "stop": 471.37
 },
 {
@@ -19975,8 +19955,8 @@
 "entry_d": null,
 "exit_d": null,
 "status": "bekliyor",
-"plan": "249.05 $ üstüne çıkarsa (alış-stop emri)",
-"entry": 249.05,
+"plan": "249.06 $ üstüne çıkarsa (alış-stop emri)",
+"entry": 249.06,
 "stop": 244.78
 },
 {
@@ -19985,8 +19965,8 @@
 "entry_d": null,
 "exit_d": null,
 "status": "bekliyor",
-"plan": "462.52 $ üstüne çıkarsa (alış-stop emri)",
-"entry": 462.52,
+"plan": "462.54 $ üstüne çıkarsa (alış-stop emri)",
+"entry": 462.54,
 "stop": 454.91
 },
 {
@@ -19997,7 +19977,7 @@
 "status": "bekliyor",
 "plan": "259.03 $ üstüne çıkarsa (alış-stop emri)",
 "entry": 259.03,
-"stop": 252.61
+"stop": 252.62
 },
 {
 "sym": "YOU",
@@ -20007,7 +19987,7 @@
 "status": "bekliyor",
 "plan": "56.56 $ üstüne çıkarsa (alış-stop emri)",
 "entry": 56.56,
-"stop": 53.4
+"stop": 53.38
 }
 ],
 "tools": {
@@ -20036,7 +20016,7 @@
 "level": "normal",
 "text": "Kayıp serisi beklentisi: 100 işlemde genelde 8, kötü durumda 13 kayıp üst üste normal. Şu an 3."
 },
-"sig_text": "İstatistik: işlem başı -6.4 $ (90% aralık -10.7 / -2.1), t = -2.42, 38 strateji için düzeltilmiş p = 0.3768. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
+"sig_text": "İstatistik: işlem başı -6.4 $ (90% aralık -10.7 / -2.1), t = -2.42, 37 strateji için düzeltilmiş p = 0.3611. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
 },
 {
 "id": "bnf",
@@ -20045,26 +20025,26 @@
 "kind": "kısa swing",
 "rules": "Likit hisse 25 günlük ortalamanın %15+ altına düşünce ertesi açılışta al (aşırı satım). Hedef ortalamanın %97'si; stop %10; en fazla 10 gün.",
 "backtest": {
-"n": 713,
-"win": 51.2,
-"avg_win": 99.14,
+"n": 712,
+"win": 51.1,
+"avg_win": 99.09,
 "avg_loss": -83.59,
 "pf": 1.24,
-"exp": 9.95,
-"se": 4.02,
-"net": 7095.0,
-"fees": 2139.0,
+"exp": 9.8,
+"se": 4.03,
+"net": 6977.0,
+"fees": 2136.0,
 "fee_share": 23.0,
 "dd": 1244.0,
 "days": 7.6,
 "avg_r": 0.13,
 "max_ls": 17,
 "cur_ls": 0,
-"t": 1.51,
-"p": 0.1312,
+"t": 1.49,
+"p": 0.135,
 "ci": [
--1.42,
-21.19
+-1.64,
+20.82
 ],
 "months": 13,
 "p_holm": 1.0,
@@ -20095,29 +20075,29 @@
 "months": 8
 },
 "test": {
-"n": 254,
-"win": 55.1,
-"avg_win": 107.4,
+"n": 253,
+"win": 54.9,
+"avg_win": 107.33,
 "avg_loss": -80.01,
-"pf": 1.65,
-"exp": 23.29,
-"se": 6.93,
-"net": 5916.0,
-"fees": 762.0,
-"fee_share": 11.0,
+"pf": 1.64,
+"exp": 22.92,
+"se": 6.95,
+"net": 5798.0,
+"fees": 759.0,
+"fee_share": 12.0,
 "dd": 1348.0,
 "days": 7.6,
 "avg_r": 0.26,
 "max_ls": 14,
 "cur_ls": 0,
-"t": 2.58,
-"p": 0.01,
+"t": 2.62,
+"p": 0.0087,
 "ci": [
 11.28,
-41.06
+40.43
 ],
 "months": 6,
-"p_holm": 0.24,
+"p_holm": 0.2088,
 "significant": false
 },
 "lesson": {
@@ -20130,10 +20110,10 @@
 "learn_n": 216,
 "learn_all": 459,
 "test": {
-"base": 23.29,
+"base": 22.92,
 "filt": 33.84,
 "n": 28,
-"n_all": 254
+"n_all": 253
 },
 "works": true
 },
@@ -24627,8 +24607,8 @@
 "sig": "2026-12-02",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 268.44,
-"stop": 241.6,
+"entry": 268.51,
+"stop": 241.66,
 "status": "açık"
 },
 {
@@ -24638,8 +24618,8 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 69.3,
-"stop": 62.37
+"entry": 69.26,
+"stop": 62.33
 }
 ],
 "live": {
@@ -25169,8 +25149,8 @@
 "sig": "2026-12-02",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 268.44,
-"stop": 241.6,
+"entry": 268.51,
+"stop": 241.66,
 "status": "açık"
 },
 {
@@ -25180,8 +25160,8 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 69.3,
-"stop": 62.37
+"entry": 69.26,
+"stop": 62.33
 }
 ],
 "status": "deneniyor",
@@ -25194,29 +25174,29 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 69.3,
-"stop": 62.37
+"entry": 69.26,
+"stop": 62.33
 }
 ],
 "tools": {
 "mc": {
-"m20_median": 167.0,
-"m20_p05": -592.0,
-"m20_p95": 1014.0,
-"m20_pos": 64.0,
-"dd20_60": 57.8,
+"m20_median": 183.0,
+"m20_p05": -619.0,
+"m20_p95": 1057.0,
+"m20_pos": 65.0,
+"dd20_60": 57.0,
 "runs": 3000,
 "ls_p50": 6,
 "ls_p95": 9
 },
 "vix": {
-"n": 713,
-"base_exp": 9.95,
-"vix_exp": 7.81,
+"n": 712,
+"base_exp": 9.8,
+"vix_exp": 7.66,
 "base_dd": 1244.0,
 "vix_dd": 1429.0,
-"base_q": 0.093,
-"vix_q": 0.076,
+"base_q": 0.091,
+"vix_q": 0.075,
 "better": false
 }
 },
@@ -25224,7 +25204,7 @@
 "level": "normal",
 "text": "Kayıp serisi beklentisi: 100 işlemde genelde 6, kötü durumda 9 kayıp üst üste normal. Şu an 1."
 },
-"sig_text": "İstatistik: işlem başı +9.9 $ (90% aralık -1.4 / +21.2), t = 1.51, 38 strateji için düzeltilmiş p = 1.0. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
+"sig_text": "İstatistik: işlem başı +9.8 $ (90% aralık -1.6 / +20.8), t = 1.49, 37 strateji için düzeltilmiş p = 1.0. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
 },
 {
 "id": "bnf_ders",
@@ -28949,8 +28929,8 @@
 "sig": "2026-12-02",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 268.44,
-"stop": 241.6,
+"entry": 268.51,
+"stop": 241.66,
 "status": "açık"
 },
 {
@@ -28960,8 +28940,8 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 69.3,
-"stop": 62.37
+"entry": 69.26,
+"stop": 62.33
 }
 ],
 "live": {
@@ -29473,8 +29453,8 @@
 "sig": "2026-12-02",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 268.44,
-"stop": 241.6,
+"entry": 268.51,
+"stop": 241.66,
 "status": "açık"
 },
 {
@@ -29484,8 +29464,8 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 69.3,
-"stop": 62.37
+"entry": 69.26,
+"stop": 62.33
 }
 ],
 "status": "deneniyor",
@@ -29498,8 +29478,8 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 69.3,
-"stop": 62.37
+"entry": 69.26,
+"stop": 62.33
 }
 ],
 "tools": {
@@ -29528,7 +29508,7 @@
 "level": "normal",
 "text": "Kayıp serisi beklentisi: 100 işlemde genelde 5, kötü durumda 7 kayıp üst üste normal. Şu an 1."
 },
-"sig_text": "İstatistik: işlem başı +29.8 $ (90% aralık +19.6 / +35.8), t = 6.92, 38 strateji için düzeltilmiş p = 0.0. Şans eseri olma ihtimali düşük."
+"sig_text": "İstatistik: işlem başı +29.8 $ (90% aralık +19.6 / +35.8), t = 6.92, 37 strateji için düzeltilmiş p = 0.0. Şans eseri olma ihtimali düşük."
 },
 {
 "id": "bnf5",
@@ -29537,26 +29517,26 @@
 "kind": "kısa swing",
 "rules": "Likit hisse 25 günlük ortalamanın %15+ altına düşünce ertesi açılışta al. Hedef ortalamanın %97'si; stop %10; en fazla 5 gün.",
 "backtest": {
-"n": 825,
+"n": 824,
 "win": 52.1,
-"avg_win": 73.23,
+"avg_win": 73.34,
 "avg_loss": -63.82,
 "pf": 1.25,
-"exp": 7.61,
+"exp": 7.59,
 "se": 2.98,
-"net": 6278.0,
-"fees": 2475.0,
+"net": 6252.0,
+"fees": 2472.0,
 "fee_share": 28.0,
 "dd": 1309.0,
 "days": 4.5,
 "avg_r": 0.11,
 "max_ls": 17,
 "cur_ls": 0,
-"t": 1.29,
-"p": 0.1977,
+"t": 1.28,
+"p": 0.1994,
 "ci": [
--1.65,
-17.24
+-1.69,
+17.22
 ],
 "months": 13,
 "p_holm": 1.0,
@@ -29587,29 +29567,29 @@
 "months": 8
 },
 "test": {
-"n": 297,
-"win": 58.2,
-"avg_win": 81.74,
+"n": 296,
+"win": 58.1,
+"avg_win": 82.06,
 "avg_loss": -61.92,
 "pf": 1.84,
-"exp": 21.76,
-"se": 5.3,
-"net": 6463.0,
-"fees": 891.0,
+"exp": 21.74,
+"se": 5.32,
+"net": 6436.0,
+"fees": 888.0,
 "fee_share": 12.0,
 "dd": 635.0,
 "days": 4.5,
 "avg_r": 0.25,
 "max_ls": 14,
 "cur_ls": 0,
-"t": 2.15,
-"p": 0.0316,
+"t": 2.14,
+"p": 0.0323,
 "ci": [
-5.02,
-35.85
+4.95,
+35.94
 ],
 "months": 6,
-"p_holm": 0.6952,
+"p_holm": 0.6783,
 "significant": false
 },
 "lesson": {
@@ -29622,10 +29602,10 @@
 "learn_n": 261,
 "learn_all": 528,
 "test": {
-"base": 21.76,
+"base": 21.74,
 "filt": 43.2,
 "n": 33,
-"n_all": 297
+"n_all": 296
 },
 "works": true
 },
@@ -34843,11 +34823,11 @@
 "days": 5,
 "entry": 17.06,
 "stop": 15.35,
-"exit": 19.16,
+"exit": 19.15,
 "why": "süre",
-"pct": 12.31,
+"pct": 12.25,
 "r": 1.23,
-"pnl": 120.09,
+"pnl": 119.51,
 "pos": 1000.0
 },
 {
@@ -34918,8 +34898,8 @@
 "sig": "2026-12-02",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 268.44,
-"stop": 241.6,
+"entry": 268.51,
+"stop": 241.66,
 "status": "açık"
 },
 {
@@ -34929,8 +34909,8 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 69.3,
-"stop": 62.37
+"entry": 69.26,
+"stop": 62.33
 }
 ],
 "live": {
@@ -35208,8 +35188,8 @@
 "sig": "2026-12-02",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 268.44,
-"stop": 241.6,
+"entry": 268.51,
+"stop": 241.66,
 "status": "açık"
 },
 {
@@ -35219,8 +35199,8 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 69.3,
-"stop": 62.37
+"entry": 69.26,
+"stop": 62.33
 }
 ],
 "status": "deneniyor",
@@ -35233,25 +35213,25 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 69.3,
-"stop": 62.37
+"entry": 69.26,
+"stop": 62.33
 }
 ],
 "tools": {
 "mc": {
-"m20_median": 137.0,
+"m20_median": 151.0,
 "m20_p05": -468.0,
-"m20_p95": 768.0,
-"m20_pos": 64.0,
-"dd20_60": 52.1,
+"m20_p95": 773.0,
+"m20_pos": 65.0,
+"dd20_60": 51.0,
 "runs": 3000,
 "ls_p50": 5,
-"ls_p95": 8
+"ls_p95": 9
 },
 "vix": {
-"n": 825,
-"base_exp": 7.61,
-"vix_exp": 6.63,
+"n": 824,
+"base_exp": 7.59,
+"vix_exp": 6.61,
 "base_dd": 1309.0,
 "vix_dd": 1296.0,
 "base_q": 0.089,
@@ -35261,9 +35241,9 @@
 },
 "streak": {
 "level": "normal",
-"text": "Kayıp serisi beklentisi: 100 işlemde genelde 5, kötü durumda 8 kayıp üst üste normal. Şu an 1."
+"text": "Kayıp serisi beklentisi: 100 işlemde genelde 5, kötü durumda 9 kayıp üst üste normal. Şu an 1."
 },
-"sig_text": "İstatistik: işlem başı +7.6 $ (90% aralık -1.6 / +17.2), t = 1.29, 38 strateji için düzeltilmiş p = 1.0. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
+"sig_text": "İstatistik: işlem başı +7.6 $ (90% aralık -1.7 / +17.2), t = 1.28, 37 strateji için düzeltilmiş p = 1.0. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
 },
 {
 "id": "bnf5_ders",
@@ -35294,7 +35274,7 @@
 25.68
 ],
 "months": 9,
-"p_holm": 0.03,
+"p_holm": 0.029,
 "significant": true
 },
 "learn": {
@@ -39654,11 +39634,11 @@
 "days": 5,
 "entry": 17.06,
 "stop": 15.35,
-"exit": 19.16,
+"exit": 19.15,
 "why": "süre",
-"pct": 12.31,
+"pct": 12.25,
 "r": 1.23,
-"pnl": 120.09,
+"pnl": 119.51,
 "pos": 1000.0
 },
 {
@@ -39729,8 +39709,8 @@
 "sig": "2026-12-02",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 268.44,
-"stop": 241.6,
+"entry": 268.51,
+"stop": 241.66,
 "status": "açık"
 },
 {
@@ -39740,17 +39720,17 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 69.3,
-"stop": 62.37
+"entry": 69.26,
+"stop": 62.33
 }
 ],
 "live": {
 "n": 267,
 "win": 43.1,
-"avg_win": 92.11,
+"avg_win": 92.1,
 "avg_loss": -84.45,
 "pf": 0.83,
-"exp": -8.4,
+"exp": -8.41,
 "se": 6.32,
 "net": -2244.0,
 "fees": 801.0,
@@ -40019,8 +39999,8 @@
 "sig": "2026-12-02",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 268.44,
-"stop": 241.6,
+"entry": 268.51,
+"stop": 241.66,
 "status": "açık"
 },
 {
@@ -40030,8 +40010,8 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 69.3,
-"stop": 62.37
+"entry": 69.26,
+"stop": 62.33
 }
 ],
 "status": "deneniyor",
@@ -40044,8 +40024,8 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 69.3,
-"stop": 62.37
+"entry": 69.26,
+"stop": 62.33
 }
 ],
 "tools": {
@@ -40074,7 +40054,7 @@
 "level": "normal",
 "text": "Kayıp serisi beklentisi: 100 işlemde genelde 5, kötü durumda 8 kayıp üst üste normal. Şu an 1."
 },
-"sig_text": "İstatistik: işlem başı +14.1 $ (90% aralık +9.3 / +25.7), t = 3.3, 38 strateji için düzeltilmiş p = 0.03. Şans eseri olma ihtimali düşük."
+"sig_text": "İstatistik: işlem başı +14.1 $ (90% aralık +9.3 / +25.7), t = 3.3, 37 strateji için düzeltilmiş p = 0.029. Şans eseri olma ihtimali düşük."
 },
 {
 "id": "bnf_close",
@@ -40083,25 +40063,25 @@
 "kind": "kısa swing",
 "rules": "25 günlük ortalamanın %15+ altında kapanışta al (ertesi açılış yerine); hedef ortalamanın %97'si; stop %10; en fazla 5 gün.",
 "backtest": {
-"n": 773,
-"win": 51.9,
-"avg_win": 76.48,
+"n": 772,
+"win": 51.8,
+"avg_win": 76.57,
 "avg_loss": -65.62,
-"pf": 1.26,
-"exp": 8.09,
-"se": 3.27,
-"net": 6257.0,
-"fees": 2319.0,
+"pf": 1.25,
+"exp": 8.06,
+"se": 3.28,
+"net": 6220.0,
+"fees": 2316.0,
 "fee_share": 27.0,
 "dd": 1760.0,
 "days": 5.5,
 "avg_r": 0.11,
 "max_ls": 16,
 "cur_ls": 0,
-"t": 1.06,
-"p": 0.2889,
+"t": 1.05,
+"p": 0.2917,
 "ci": [
--2.87,
+-2.89,
 21.53
 ],
 "months": 13,
@@ -40133,29 +40113,29 @@
 "months": 8
 },
 "test": {
-"n": 276,
-"win": 59.1,
-"avg_win": 88.39,
+"n": 275,
+"win": 58.9,
+"avg_win": 88.71,
 "avg_loss": -60.01,
 "pf": 2.12,
-"exp": 27.63,
-"se": 6.02,
-"net": 7627.0,
-"fees": 828.0,
+"exp": 27.6,
+"se": 6.05,
+"net": 7590.0,
+"fees": 825.0,
 "fee_share": 10.0,
 "dd": 608.0,
 "days": 5.5,
 "avg_r": 0.31,
 "max_ls": 9,
 "cur_ls": 0,
-"t": 2.2,
-"p": 0.0279,
+"t": 2.19,
+"p": 0.0287,
 "ci": [
-7.36,
+7.25,
 43.96
 ],
 "months": 6,
-"p_holm": 0.6417,
+"p_holm": 0.6314,
 "significant": false
 },
 "lesson": {
@@ -40168,10 +40148,10 @@
 "learn_n": 221,
 "learn_all": 497,
 "test": {
-"base": 27.63,
+"base": 27.6,
 "filt": 97.12,
 "n": 30,
-"n_all": 276
+"n_all": 275
 },
 "works": true
 },
@@ -45069,7 +45049,7 @@
 "why": "hedef",
 "pct": 23.02,
 "r": 2.3,
-"pnl": 227.21,
+"pnl": 227.22,
 "pos": 1000.0
 },
 {
@@ -45080,11 +45060,11 @@
 "days": 6,
 "entry": 48.55,
 "stop": 43.69,
-"exit": 53.83,
+"exit": 53.82,
 "why": "süre",
-"pct": 10.87,
+"pct": 10.85,
 "r": 1.09,
-"pnl": 105.65,
+"pnl": 105.55,
 "pos": 1000.0
 },
 {
@@ -45194,8 +45174,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 69.3,
-"stop": 62.37,
+"entry": 69.26,
+"stop": 62.33,
 "status": "açık"
 },
 {
@@ -45203,8 +45183,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 192.88,
-"stop": 173.59,
+"entry": 192.95,
+"stop": 173.65,
 "status": "açık"
 }
 ],
@@ -45528,8 +45508,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 69.3,
-"stop": 62.37,
+"entry": 69.26,
+"stop": 62.33,
 "status": "açık"
 },
 {
@@ -45537,8 +45517,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 192.88,
-"stop": 173.59,
+"entry": 192.95,
+"stop": 173.65,
 "status": "açık"
 }
 ],
@@ -45547,22 +45527,22 @@
 "pending": [],
 "tools": {
 "mc": {
-"m20_median": 158.0,
-"m20_p05": -467.0,
-"m20_p95": 836.0,
+"m20_median": 167.0,
+"m20_p05": -489.0,
+"m20_p95": 851.0,
 "m20_pos": 66.0,
-"dd20_60": 55.1,
+"dd20_60": 53.2,
 "runs": 3000,
 "ls_p50": 5,
 "ls_p95": 9
 },
 "vix": {
-"n": 773,
-"base_exp": 8.09,
-"vix_exp": 6.76,
+"n": 772,
+"base_exp": 8.06,
+"vix_exp": 6.72,
 "base_dd": 1760.0,
 "vix_dd": 1842.0,
-"base_q": 0.089,
+"base_q": 0.088,
 "vix_q": 0.077,
 "better": false
 }
@@ -45571,7 +45551,7 @@
 "level": "normal",
 "text": "Kayıp serisi beklentisi: 100 işlemde genelde 5, kötü durumda 9 kayıp üst üste normal. Şu an 1."
 },
-"sig_text": "İstatistik: işlem başı +8.1 $ (90% aralık -2.9 / +21.5), t = 1.06, 38 strateji için düzeltilmiş p = 1.0. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
+"sig_text": "İstatistik: işlem başı +8.1 $ (90% aralık -2.9 / +21.5), t = 1.05, 37 strateji için düzeltilmiş p = 1.0. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
 },
 {
 "id": "bnf_close_ders",
@@ -45602,7 +45582,7 @@
 53.21
 ],
 "months": 9,
-"p_holm": 0.9384,
+"p_holm": 0.8976,
 "significant": false
 },
 "learn": {
@@ -49564,7 +49544,7 @@
 "why": "hedef",
 "pct": 23.02,
 "r": 2.3,
-"pnl": 227.21,
+"pnl": 227.22,
 "pos": 1000.0
 },
 {
@@ -49575,11 +49555,11 @@
 "days": 6,
 "entry": 48.55,
 "stop": 43.69,
-"exit": 53.83,
+"exit": 53.82,
 "why": "süre",
-"pct": 10.87,
+"pct": 10.85,
 "r": 1.09,
-"pnl": 105.65,
+"pnl": 105.55,
 "pos": 1000.0
 },
 {
@@ -49689,8 +49669,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 69.3,
-"stop": 62.37,
+"entry": 69.26,
+"stop": 62.33,
 "status": "açık"
 },
 {
@@ -49698,8 +49678,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 192.88,
-"stop": 173.59,
+"entry": 192.95,
+"stop": 173.65,
 "status": "açık"
 }
 ],
@@ -50050,8 +50030,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 69.3,
-"stop": 62.37,
+"entry": 69.26,
+"stop": 62.33,
 "status": "açık"
 },
 {
@@ -50059,8 +50039,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 192.88,
-"stop": 173.59,
+"entry": 192.95,
+"stop": 173.65,
 "status": "açık"
 }
 ],
@@ -50093,7 +50073,7 @@
 "level": "normal",
 "text": "Kayıp serisi beklentisi: 100 işlemde genelde 5, kötü durumda 8 kayıp üst üste normal. Şu an 1."
 },
-"sig_text": "İstatistik: işlem başı +22.8 $ (90% aralık +11.6 / +53.2), t = 2.05, 38 strateji için düzeltilmiş p = 0.9384. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
+"sig_text": "İstatistik: işlem başı +22.8 $ (90% aralık +11.6 / +53.2), t = 2.05, 37 strateji için düzeltilmiş p = 0.8976. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
 },
 {
 "id": "connors_close",
@@ -50102,65 +50082,65 @@
 "kind": "kısa swing",
 "rules": "Fiyat 200 günlüğün üstünde, RSI(2) < 10 iken kapanışta al; 5 günlük ortalamanın üstünde kapanınca sat; stop %7; en fazla 5 gün.",
 "backtest": {
-"n": 4343,
+"n": 4333,
 "win": 59.4,
-"avg_win": 27.53,
-"avg_loss": -39.49,
+"avg_win": 27.54,
+"avg_loss": -39.47,
 "pf": 1.02,
-"exp": 0.29,
+"exp": 0.31,
 "se": 0.65,
-"net": 1260.0,
-"fees": 13029.0,
+"net": 1328.0,
+"fees": 12999.0,
 "fee_share": 91.0,
 "dd": 4260.0,
 "days": 4.1,
 "avg_r": 0.05,
 "max_ls": 46,
 "cur_ls": 5,
-"t": 0.21,
-"p": 0.8322,
+"t": 0.22,
+"p": 0.8242,
 "ci": [
--1.97,
-2.44
+-1.98,
+2.46
 ],
 "months": 13,
 "p_holm": 1.0,
 "significant": false
 },
 "learn": {
-"n": 2479,
+"n": 2472,
 "win": 58.9,
-"avg_win": 27.48,
-"avg_loss": -40.38,
+"avg_win": 27.47,
+"avg_loss": -40.31,
 "pf": 0.98,
-"exp": -0.41,
+"exp": -0.39,
 "se": 0.87,
-"net": -1027.0,
-"fees": 7437.0,
-"fee_share": 116.0,
-"dd": 3524.0,
+"net": -956.0,
+"fees": 7416.0,
+"fee_share": 115.0,
+"dd": 3454.0,
 "days": 4.1,
 "avg_r": 0.04,
 "max_ls": 46,
 "cur_ls": 7,
-"t": -0.19,
-"p": 0.8523,
+"t": -0.17,
+"p": 0.8634,
 "ci": [
--3.92,
-2.86
+-3.94,
+2.91
 ],
 "months": 8
 },
 "test": {
-"n": 1864,
+"n": 1861,
 "win": 60.0,
-"avg_win": 27.58,
-"avg_loss": -38.27,
+"avg_win": 27.63,
+"avg_loss": -38.32,
 "pf": 1.08,
 "exp": 1.23,
 "se": 0.98,
-"net": 2287.0,
-"fees": 5592.0,
+"net": 2284.0,
+"fees": 5583.0,
 "fee_share": 71.0,
 "dd": 2359.0,
 "days": 4.1,
@@ -50168,7 +50148,7 @@
 "max_ls": 14,
 "cur_ls": 5,
 "t": 0.85,
-"p": 0.3926,
+"p": 0.3931,
 "ci": [
 -0.74,
 4.22
@@ -50180,17 +50160,17 @@
 "lesson": {
 "feature": "gap",
 "op": ">=",
-"value": -0.06395004305253417,
+"value": -0.06340564204967432,
 "text": "Yalnız giriş günü açılış boşluğu (%) ≥ -0.1 iken işlem aç",
-"learn_base": -0.41,
-"learn_filt": 6.25,
-"learn_n": 992,
-"learn_all": 2479,
+"learn_base": -0.39,
+"learn_filt": 6.26,
+"learn_n": 989,
+"learn_all": 2472,
 "test": {
 "base": 1.23,
-"filt": -4.09,
-"n": 630,
-"n_all": 1864
+"filt": -4.15,
+"n": 626,
+"n_all": 1861
 },
 "works": false
 },
@@ -61117,11 +61097,11 @@
 "days": 3,
 "entry": 117.95,
 "stop": 109.69,
-"exit": 120.44,
+"exit": 120.39,
 "why": "çıkış",
-"pct": 2.11,
+"pct": 2.07,
 "r": 0.3,
-"pnl": 18.11,
+"pnl": 17.69,
 "pos": 1000.0
 },
 {
@@ -61177,11 +61157,11 @@
 "days": 3,
 "entry": 66.31,
 "stop": 61.67,
-"exit": 67.76,
+"exit": 67.75,
 "why": "çıkış",
-"pct": 2.19,
+"pct": 2.17,
 "r": 0.31,
-"pnl": 18.87,
+"pnl": 18.72,
 "pos": 1000.0
 },
 {
@@ -61450,8 +61430,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 334.69,
-"stop": 311.26,
+"entry": 334.87,
+"stop": 311.43,
 "status": "açık"
 },
 {
@@ -61468,8 +61448,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 147.14,
-"stop": 136.84,
+"entry": 147.1,
+"stop": 136.8,
 "status": "açık"
 },
 {
@@ -61495,8 +61475,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 45.97,
-"stop": 42.75,
+"entry": 45.93,
+"stop": 42.71,
 "status": "açık"
 },
 {
@@ -61504,8 +61484,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 99.49,
-"stop": 92.53,
+"entry": 99.48,
+"stop": 92.52,
 "status": "açık"
 },
 {
@@ -61513,8 +61493,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 19.49,
-"stop": 18.13,
+"entry": 19.48,
+"stop": 18.12,
 "status": "açık"
 },
 {
@@ -61522,7 +61502,7 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 9.5,
+"entry": 9.51,
 "stop": 8.84,
 "status": "açık"
 }
@@ -61533,9 +61513,9 @@
 "avg_win": 35.59,
 "avg_loss": -54.9,
 "pf": 0.7,
-"exp": -7.99,
+"exp": -8.0,
 "se": 2.13,
-"net": -5660.0,
+"net": -5661.0,
 "fees": 2124.0,
 "fee_share": null,
 "dd": 7983.0,
@@ -62054,8 +62034,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 334.69,
-"stop": 311.26,
+"entry": 334.87,
+"stop": 311.43,
 "status": "açık"
 },
 {
@@ -62072,8 +62052,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 147.14,
-"stop": 136.84,
+"entry": 147.1,
+"stop": 136.8,
 "status": "açık"
 },
 {
@@ -62099,8 +62079,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 45.97,
-"stop": 42.75,
+"entry": 45.93,
+"stop": 42.71,
 "status": "açık"
 },
 {
@@ -62108,8 +62088,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 99.49,
-"stop": 92.53,
+"entry": 99.48,
+"stop": 92.52,
 "status": "açık"
 },
 {
@@ -62117,8 +62097,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 19.49,
-"stop": 18.13,
+"entry": 19.48,
+"stop": 18.12,
 "status": "açık"
 },
 {
@@ -62126,33 +62106,33 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 9.5,
+"entry": 9.51,
 "stop": 8.84,
 "status": "açık"
 }
 ],
 "status": "deneniyor",
-"status_why": "Canlı denemede 708 işlem: %52 kazanma, net -5660 $ — mezuniyet şartı (%60 + artı net) henüz yok.",
+"status_why": "Canlı denemede 708 işlem: %52 kazanma, net -5661 $ — mezuniyet şartı (%60 + artı net) henüz yok.",
 "pending": [],
 "tools": {
 "mc": {
-"m20_median": 14.0,
-"m20_p05": -301.0,
-"m20_p95": 321.0,
-"m20_pos": 53.0,
-"dd20_60": 45.7,
+"m20_median": 2.0,
+"m20_p05": -310.0,
+"m20_p95": 324.0,
+"m20_pos": 50.0,
+"dd20_60": 48.8,
 "runs": 3000,
 "ls_p50": 4,
 "ls_p95": 7
 },
 "vix": {
-"n": 4343,
-"base_exp": 0.29,
-"vix_exp": -0.04,
+"n": 4333,
+"base_exp": 0.31,
+"vix_exp": -0.02,
 "base_dd": 4260.0,
 "vix_dd": 4337.0,
 "base_q": 0.007,
-"vix_q": -0.001,
+"vix_q": -0.0,
 "better": false
 }
 },
@@ -62160,7 +62140,7 @@
 "level": "normal",
 "text": "Kayıp serisi beklentisi: 100 işlemde genelde 4, kötü durumda 7 kayıp üst üste normal. Şu an 0."
 },
-"sig_text": "İstatistik: işlem başı +0.3 $ (90% aralık -2.0 / +2.4), t = 0.21, 38 strateji için düzeltilmiş p = 1.0. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
+"sig_text": "İstatistik: işlem başı +0.3 $ (90% aralık -2.0 / +2.5), t = 0.22, 37 strateji için düzeltilmiş p = 1.0. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
 },
 {
 "id": "connors_close_genis",
@@ -62169,15 +62149,15 @@
 "kind": "kısa swing",
 "rules": "Fiyat 200 günlüğün üstünde, RSI(2) < 10 iken kapanışta al; 5 günlük ortalamanın üstünde kapanınca sat; stop %12 (Connors'un stopsuz kuralına en yakın); en fazla 10 gün.",
 "backtest": {
-"n": 4216,
+"n": 4206,
 "win": 62.0,
-"avg_win": 27.75,
-"avg_loss": -41.51,
+"avg_win": 27.76,
+"avg_loss": -41.49,
 "pf": 1.09,
-"exp": 1.4,
+"exp": 1.42,
 "se": 0.73,
-"net": 5895.0,
-"fees": 12648.0,
+"net": 5969.0,
+"fees": 12618.0,
 "fee_share": 68.0,
 "dd": 4513.0,
 "days": 4.8,
@@ -62185,49 +62165,49 @@
 "max_ls": 37,
 "cur_ls": 7,
 "t": 0.9,
-"p": 0.3707,
+"p": 0.3675,
 "ci": [
--1.18,
-3.69
+-1.2,
+3.72
 ],
 "months": 13,
 "p_holm": 1.0,
 "significant": false
 },
 "learn": {
-"n": 2401,
-"win": 61.3,
-"avg_win": 27.4,
-"avg_loss": -42.7,
+"n": 2394,
+"win": 61.4,
+"avg_win": 27.39,
+"avg_loss": -42.63,
 "pf": 1.02,
-"exp": 0.3,
+"exp": 0.34,
 "se": 0.97,
-"net": 726.0,
-"fees": 7203.0,
-"fee_share": 91.0,
+"net": 802.0,
+"fees": 7182.0,
+"fee_share": 90.0,
 "dd": 3876.0,
 "days": 4.8,
 "avg_r": 0.03,
 "max_ls": 37,
 "cur_ls": 17,
-"t": 0.12,
-"p": 0.9047,
+"t": 0.13,
+"p": 0.8955,
 "ci": [
--3.72,
-3.65
+-3.74,
+3.75
 ],
 "months": 8
 },
 "test": {
-"n": 1815,
-"win": 62.8,
-"avg_win": 28.21,
-"avg_loss": -39.88,
+"n": 1812,
+"win": 62.7,
+"avg_win": 28.25,
+"avg_loss": -39.93,
 "pf": 1.19,
 "exp": 2.85,
-"se": 1.09,
-"net": 5169.0,
-"fees": 5445.0,
+"se": 1.1,
+"net": 5167.0,
+"fees": 5436.0,
 "fee_share": 51.0,
 "dd": 2104.0,
 "days": 4.8,
@@ -62235,7 +62215,7 @@
 "max_ls": 14,
 "cur_ls": 7,
 "t": 1.78,
-"p": 0.0748,
+"p": 0.0746,
 "ci": [
 0.46,
 6.2
@@ -62247,17 +62227,17 @@
 "lesson": {
 "feature": "gap",
 "op": ">=",
-"value": -0.06086566461405152,
+"value": -0.060845294680960116,
 "text": "Yalnız giriş günü açılış boşluğu (%) ≥ -0.1 iken işlem aç",
-"learn_base": 0.3,
-"learn_filt": 6.77,
-"learn_n": 961,
-"learn_all": 2401,
+"learn_base": 0.34,
+"learn_filt": 6.8,
+"learn_n": 958,
+"learn_all": 2394,
 "test": {
 "base": 2.85,
-"filt": -1.5,
-"n": 610,
-"n_all": 1815
+"filt": -1.51,
+"n": 607,
+"n_all": 1812
 },
 "works": false
 },
@@ -71330,11 +71310,11 @@
 "days": 11,
 "entry": 404.02,
 "stop": 355.54,
-"exit": 365.83,
+"exit": 365.77,
 "why": "süre",
-"pct": -9.45,
+"pct": -9.47,
 "r": -0.79,
-"pnl": -97.53,
+"pnl": -97.67,
 "pos": 1000.0
 },
 {
@@ -72902,11 +72882,11 @@
 "days": 3,
 "entry": 117.95,
 "stop": 103.8,
-"exit": 120.44,
+"exit": 120.39,
 "why": "çıkış",
-"pct": 2.11,
-"r": 0.18,
-"pnl": 18.11,
+"pct": 2.07,
+"r": 0.17,
+"pnl": 17.69,
 "pos": 1000.0
 },
 {
@@ -72962,11 +72942,11 @@
 "days": 3,
 "entry": 66.31,
 "stop": 58.35,
-"exit": 67.76,
+"exit": 67.75,
 "why": "çıkış",
-"pct": 2.19,
+"pct": 2.17,
 "r": 0.18,
-"pnl": 18.87,
+"pnl": 18.72,
 "pos": 1000.0
 },
 {
@@ -73235,8 +73215,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 334.69,
-"stop": 294.53,
+"entry": 334.87,
+"stop": 294.69,
 "status": "açık"
 },
 {
@@ -73253,8 +73233,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 147.14,
-"stop": 129.48,
+"entry": 147.1,
+"stop": 129.45,
 "status": "açık"
 },
 {
@@ -73280,8 +73260,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 45.97,
-"stop": 40.45,
+"entry": 45.93,
+"stop": 40.42,
 "status": "açık"
 },
 {
@@ -73289,8 +73269,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 99.49,
-"stop": 87.55,
+"entry": 99.48,
+"stop": 87.54,
 "status": "açık"
 },
 {
@@ -73298,8 +73278,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 19.49,
-"stop": 17.15,
+"entry": 19.48,
+"stop": 17.14,
 "status": "açık"
 },
 {
@@ -73307,8 +73287,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 9.5,
-"stop": 8.36,
+"entry": 9.51,
+"stop": 8.37,
 "status": "açık"
 }
 ],
@@ -73320,7 +73300,7 @@
 "pf": 0.67,
 "exp": -9.31,
 "se": 2.46,
-"net": -6380.0,
+"net": -6381.0,
 "fees": 2055.0,
 "fee_share": null,
 "dd": 9003.0,
@@ -73902,8 +73882,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 334.69,
-"stop": 294.53,
+"entry": 334.87,
+"stop": 294.69,
 "status": "açık"
 },
 {
@@ -73920,8 +73900,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 147.14,
-"stop": 129.48,
+"entry": 147.1,
+"stop": 129.45,
 "status": "açık"
 },
 {
@@ -73947,8 +73927,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 45.97,
-"stop": 40.45,
+"entry": 45.93,
+"stop": 40.42,
 "status": "açık"
 },
 {
@@ -73956,8 +73936,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 99.49,
-"stop": 87.55,
+"entry": 99.48,
+"stop": 87.54,
 "status": "açık"
 },
 {
@@ -73965,8 +73945,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 19.49,
-"stop": 17.15,
+"entry": 19.48,
+"stop": 17.14,
 "status": "açık"
 },
 {
@@ -73974,29 +73954,29 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 9.5,
-"stop": 8.36,
+"entry": 9.51,
+"stop": 8.37,
 "status": "açık"
 }
 ],
 "status": "deneniyor",
-"status_why": "Canlı denemede 685 işlem: %55 kazanma, net -6380 $ — mezuniyet şartı (%60 + artı net) henüz yok.",
+"status_why": "Canlı denemede 685 işlem: %55 kazanma, net -6381 $ — mezuniyet şartı (%60 + artı net) henüz yok.",
 "pending": [],
 "tools": {
 "mc": {
-"m20_median": 33.0,
-"m20_p05": -337.0,
-"m20_p95": 363.0,
-"m20_pos": 56.0,
+"m20_median": 37.0,
+"m20_p05": -341.0,
+"m20_p95": 366.0,
+"m20_pos": 57.0,
 "dd20_60": 44.2,
 "runs": 3000,
 "ls_p50": 4,
 "ls_p95": 7
 },
 "vix": {
-"n": 4216,
-"base_exp": 1.4,
-"vix_exp": 1.05,
+"n": 4206,
+"base_exp": 1.42,
+"vix_exp": 1.07,
 "base_dd": 4513.0,
 "vix_dd": 4564.0,
 "base_q": 0.03,
@@ -74008,7 +73988,7 @@
 "level": "normal",
 "text": "Kayıp serisi beklentisi: 100 işlemde genelde 4, kötü durumda 7 kayıp üst üste normal. Şu an 0."
 },
-"sig_text": "İstatistik: işlem başı +1.4 $ (90% aralık -1.2 / +3.7), t = 0.9, 38 strateji için düzeltilmiş p = 1.0. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
+"sig_text": "İstatistik: işlem başı +1.4 $ (90% aralık -1.2 / +3.7), t = 0.9, 37 strateji için düzeltilmiş p = 1.0. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
 },
 {
 "id": "haftalik_donus",
@@ -74017,76 +73997,76 @@
 "kind": "haftalık",
 "rules": "Cuma kapanışında haftanın en çok düşen %10'u (likit, 200 günlüğün üstünde); Pazartesi açılışta al; stop %12; bir hafta sonra sat.",
 "backtest": {
-"n": 1143,
-"win": 47.4,
-"avg_win": 52.24,
-"avg_loss": -46.88,
+"n": 1139,
+"win": 47.5,
+"avg_win": 52.56,
+"avg_loss": -46.87,
 "pf": 1.01,
-"exp": 0.13,
-"se": 2.05,
-"net": 144.0,
-"fees": 3429.0,
-"fee_share": 96.0,
-"dd": 2327.0,
+"exp": 0.36,
+"se": 2.06,
+"net": 406.0,
+"fees": 3417.0,
+"fee_share": 89.0,
+"dd": 2178.0,
 "days": 4.9,
 "avg_r": 0.03,
 "max_ls": 22,
 "cur_ls": 0,
-"t": 0.03,
-"p": 0.9725,
+"t": 0.1,
+"p": 0.9216,
 "ci": [
--5.74,
-5.51
+-5.49,
+5.66
 ],
 "months": 12,
 "p_holm": 1.0,
 "significant": false
 },
 "learn": {
-"n": 642,
-"win": 45.2,
+"n": 639,
+"win": 45.4,
 "avg_win": 49.17,
 "avg_loss": -47.45,
-"pf": 0.85,
-"exp": -3.8,
-"se": 2.59,
-"net": -2442.0,
-"fees": 1926.0,
+"pf": 0.86,
+"exp": -3.6,
+"se": 2.6,
+"net": -2300.0,
+"fees": 1917.0,
 "fee_share": null,
-"dd": 4147.0,
+"dd": 4031.0,
 "days": 4.9,
-"avg_r": -0.01,
+"avg_r": -0.0,
 "max_ls": 22,
 "cur_ls": 0,
-"t": -0.73,
-"p": 0.4668,
+"t": -0.7,
+"p": 0.4859,
 "ci": [
--11.31,
-4.94
+-11.01,
+5.12
 ],
 "months": 8
 },
 "test": {
-"n": 501,
-"win": 50.3,
-"avg_win": 55.78,
+"n": 500,
+"win": 50.2,
+"avg_win": 56.48,
 "avg_loss": -46.07,
-"pf": 1.23,
-"exp": 5.16,
-"se": 3.29,
-"net": 2585.0,
-"fees": 1503.0,
-"fee_share": 37.0,
-"dd": 1148.0,
+"pf": 1.24,
+"exp": 5.41,
+"se": 3.31,
+"net": 2706.0,
+"fees": 1500.0,
+"fee_share": 36.0,
+"dd": 1166.0,
 "days": 4.9,
 "avg_r": 0.07,
 "max_ls": 8,
 "cur_ls": 0,
-"t": 1.34,
-"p": 0.1787,
+"t": 1.44,
+"p": 0.1498,
 "ci": [
--1.13,
-10.9
+-0.42,
+10.89
 ],
 "months": 5,
 "p_holm": 1.0,
@@ -74095,23 +74075,23 @@
 "lesson": {
 "feature": "rs",
 "op": ">=",
-"value": 73.55598411602952,
-"text": "Yalnız göreli güç ≥ 73.6 iken işlem aç",
-"learn_base": -3.8,
-"learn_filt": 1.52,
-"learn_n": 257,
-"learn_all": 642,
+"value": 73.51906158357772,
+"text": "Yalnız göreli güç ≥ 73.5 iken işlem aç",
+"learn_base": -3.6,
+"learn_filt": 1.64,
+"learn_n": 256,
+"learn_all": 639,
 "test": {
-"base": 5.16,
-"filt": 1.53,
+"base": 5.41,
+"filt": 2.13,
 "n": 233,
-"n_all": 501
+"n_all": 500
 },
 "works": false
 },
 "mistakes": [
 "Kayıpların %3'i ilk 2 günde stopla kapandı.",
-"Kayıpların %86'i stopa değmeden küçük zararla kapandı: komisyon (işlem başı 3 $) bu işlemleri eksiye çeviriyor."
+"Kayıpların %85'i stopa değmeden küçük zararla kapandı: komisyon (işlem başı 3 $) bu işlemleri eksiye çeviriyor."
 ],
 "recent": [
 {
@@ -78680,23 +78660,23 @@
 "pending": [],
 "tools": {
 "mc": {
-"m20_median": -4.0,
-"m20_p05": -486.0,
-"m20_p95": 510.0,
-"m20_pos": 49.0,
-"dd20_60": 64.8,
+"m20_median": -0.0,
+"m20_p05": -493.0,
+"m20_p95": 544.0,
+"m20_pos": 50.0,
+"dd20_60": 62.4,
 "runs": 3000,
 "ls_p50": 6,
 "ls_p95": 10
 },
 "vix": {
-"n": 1143,
-"base_exp": 0.13,
-"vix_exp": -0.48,
-"base_dd": 2327.0,
-"vix_dd": 2529.0,
-"base_q": 0.002,
-"vix_q": -0.007,
+"n": 1139,
+"base_exp": 0.36,
+"vix_exp": -0.25,
+"base_dd": 2178.0,
+"vix_dd": 2267.0,
+"base_q": 0.005,
+"vix_q": -0.004,
 "better": false
 }
 },
@@ -78704,7 +78684,7 @@
 "level": "normal",
 "text": "Kayıp serisi beklentisi: 100 işlemde genelde 6, kötü durumda 10 kayıp üst üste normal. Şu an 1."
 },
-"sig_text": "İstatistik: işlem başı +0.1 $ (90% aralık -5.7 / +5.5), t = 0.03, 38 strateji için düzeltilmiş p = 1.0. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
+"sig_text": "İstatistik: işlem başı +0.4 $ (90% aralık -5.5 / +5.7), t = 0.1, 37 strateji için düzeltilmiş p = 1.0. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
 },
 {
 "id": "haftalik_momentum",
@@ -78713,76 +78693,76 @@
 "kind": "haftalık",
 "rules": "Cuma kapanışında 6 ayın en güçlü %10'u (50 günlüğün üstünde); Pazartesi açılışta al; stop %12; bir hafta sonra sat.",
 "backtest": {
-"n": 1520,
-"win": 50.1,
-"avg_win": 58.21,
-"avg_loss": -56.49,
+"n": 1515,
+"win": 50.2,
+"avg_win": 58.36,
+"avg_loss": -56.31,
 "pf": 1.04,
-"exp": 1.01,
-"se": 2.1,
-"net": 1531.0,
-"fees": 4560.0,
-"fee_share": 75.0,
-"dd": 3599.0,
+"exp": 1.21,
+"se": 2.11,
+"net": 1840.0,
+"fees": 4545.0,
+"fee_share": 71.0,
+"dd": 3595.0,
 "days": 4.9,
-"avg_r": 0.03,
+"avg_r": 0.04,
 "max_ls": 16,
 "cur_ls": 0,
-"t": 0.28,
-"p": 0.7784,
+"t": 0.34,
+"p": 0.7363,
 "ci": [
--4.02,
-6.46
+-3.84,
+6.73
 ],
 "months": 12,
 "p_holm": 1.0,
 "significant": false
 },
 "learn": {
-"n": 906,
+"n": 904,
 "win": 50.4,
-"avg_win": 55.5,
-"avg_loss": -53.61,
-"pf": 1.05,
-"exp": 1.42,
+"avg_win": 55.76,
+"avg_loss": -53.39,
+"pf": 1.06,
+"exp": 1.67,
 "se": 2.41,
-"net": 1290.0,
-"fees": 2718.0,
-"fee_share": 68.0,
-"dd": 2578.0,
+"net": 1510.0,
+"fees": 2712.0,
+"fee_share": 64.0,
+"dd": 2472.0,
 "days": 4.9,
 "avg_r": 0.04,
 "max_ls": 16,
 "cur_ls": 0,
-"t": 0.28,
-"p": 0.7809,
+"t": 0.32,
+"p": 0.746,
 "ci": [
--6.17,
-9.31
+-5.97,
+9.65
 ],
 "months": 8
 },
 "test": {
-"n": 614,
-"win": 49.7,
+"n": 611,
+"win": 49.8,
 "avg_win": 62.26,
-"avg_loss": -60.68,
-"pf": 1.01,
-"exp": 0.39,
-"se": 3.81,
-"net": 241.0,
-"fees": 1842.0,
-"fee_share": 88.0,
-"dd": 2247.0,
+"avg_loss": -60.58,
+"pf": 1.02,
+"exp": 0.54,
+"se": 3.82,
+"net": 330.0,
+"fees": 1833.0,
+"fee_share": 85.0,
+"dd": 2159.0,
 "days": 4.8,
 "avg_r": 0.03,
 "max_ls": 12,
 "cur_ls": 0,
-"t": 0.08,
-"p": 0.9401,
+"t": 0.1,
+"p": 0.9181,
 "ci": [
 -7.62,
-8.07
+8.13
 ],
 "months": 5,
 "p_holm": 1.0,
@@ -78793,15 +78773,15 @@
 "op": "<=",
 "value": 0.18573304238002075,
 "text": "Yalnız giriş günü açılış boşluğu (%) ≤ 0.2 iken işlem aç",
-"learn_base": 1.42,
-"learn_filt": 10.08,
-"learn_n": 453,
-"learn_all": 906,
+"learn_base": 1.67,
+"learn_filt": 10.33,
+"learn_n": 452,
+"learn_all": 904,
 "test": {
-"base": 0.39,
-"filt": -3.7,
-"n": 311,
-"n_all": 614
+"base": 0.54,
+"filt": -3.42,
+"n": 310,
+"n_all": 611
 },
 "works": false
 },
@@ -84420,6 +84400,21 @@
 "pos": 1000.0
 },
 {
+"sym": "SG",
+"sig": "2026-11-13",
+"entry_d": "2026-11-16",
+"exit_d": "2026-11-20",
+"days": 5,
+"entry": 12.16,
+"stop": 10.7,
+"exit": 12.16,
+"why": "süre",
+"pct": 0.0,
+"r": 0.0,
+"pnl": -3.0,
+"pos": 1000.0
+},
+{
 "sym": "ACHC",
 "sig": "2026-11-20",
 "entry_d": "2026-11-23",
@@ -85276,17 +85271,17 @@
 }
 ],
 "live": {
-"n": 391,
-"win": 39.6,
+"n": 392,
+"win": 39.5,
 "avg_win": 58.28,
-"avg_loss": -72.41,
+"avg_loss": -72.12,
 "pf": 0.53,
-"exp": -20.6,
-"se": 4.26,
-"net": -8054.0,
-"fees": 1173.0,
+"exp": -20.55,
+"se": 4.25,
+"net": -8057.0,
+"fees": 1176.0,
 "fee_share": null,
-"dd": 9243.0,
+"dd": 9246.0,
 "days": 4.8,
 "avg_r": -0.15,
 "max_ls": 26,
@@ -85772,27 +85767,27 @@
 }
 ],
 "status": "deneniyor",
-"status_why": "Canlı denemede 391 işlem: %40 kazanma, net -8054 $ — mezuniyet şartı (%60 + artı net) henüz yok.",
+"status_why": "Canlı denemede 392 işlem: %40 kazanma, net -8057 $ — mezuniyet şartı (%60 + artı net) henüz yok.",
 "pending": [],
 "tools": {
 "mc": {
-"m20_median": -3.0,
-"m20_p05": -559.0,
-"m20_p95": 644.0,
-"m20_pos": 50.0,
-"dd20_60": 65.5,
+"m20_median": 10.0,
+"m20_p05": -543.0,
+"m20_p95": 624.0,
+"m20_pos": 51.0,
+"dd20_60": 66.7,
 "runs": 3000,
 "ls_p50": 6,
 "ls_p95": 9
 },
 "vix": {
-"n": 1520,
-"base_exp": 1.01,
-"vix_exp": 0.75,
-"base_dd": 3599.0,
-"vix_dd": 3629.0,
-"base_q": 0.012,
-"vix_q": 0.009,
+"n": 1515,
+"base_exp": 1.21,
+"vix_exp": 0.96,
+"base_dd": 3595.0,
+"vix_dd": 3628.0,
+"base_q": 0.015,
+"vix_q": 0.012,
 "better": false
 }
 },
@@ -85800,7 +85795,7 @@
 "level": "normal",
 "text": "Kayıp serisi beklentisi: 100 işlemde genelde 6, kötü durumda 9 kayıp üst üste normal. Şu an 2."
 },
-"sig_text": "İstatistik: işlem başı +1.0 $ (90% aralık -4.0 / +6.5), t = 0.28, 38 strateji için düzeltilmiş p = 1.0. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
+"sig_text": "İstatistik: işlem başı +1.2 $ (90% aralık -3.8 / +6.7), t = 0.34, 37 strateji için düzeltilmiş p = 1.0. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
 },
 {
 "id": "haftalik_zirve",
@@ -85809,26 +85804,26 @@
 "kind": "haftalık",
 "rules": "Cuma kapanışı 52 haftalık zirvenin %2 yakınında ve 200 günlüğün üstünde; Pazartesi açılışta al; stop %12; bir hafta sonra sat.",
 "backtest": {
-"n": 1636,
-"win": 47.5,
-"avg_win": 35.05,
-"avg_loss": -33.57,
+"n": 1629,
+"win": 47.6,
+"avg_win": 35.12,
+"avg_loss": -33.75,
 "pf": 0.94,
-"exp": -0.98,
+"exp": -0.99,
 "se": 1.27,
-"net": -1601.0,
-"fees": 4908.0,
-"fee_share": 148.0,
+"net": -1605.0,
+"fees": 4887.0,
+"fee_share": 149.0,
 "dd": 2190.0,
 "days": 5.0,
 "avg_r": 0.02,
 "max_ls": 17,
 "cur_ls": 1,
 "t": -0.34,
-"p": 0.7325,
+"p": 0.732,
 "ci": [
--5.06,
-3.81
+-5.11,
+3.84
 ],
 "months": 12,
 "p_holm": 1.0,
@@ -85859,26 +85854,26 @@
 "months": 8
 },
 "test": {
-"n": 507,
-"win": 46.0,
-"avg_win": 36.91,
-"avg_loss": -32.81,
+"n": 500,
+"win": 46.2,
+"avg_win": 37.17,
+"avg_loss": -33.39,
 "pf": 0.96,
-"exp": -0.77,
-"se": 2.47,
-"net": -390.0,
-"fees": 1521.0,
-"fee_share": 134.0,
-"dd": 1624.0,
+"exp": -0.79,
+"se": 2.5,
+"net": -394.0,
+"fees": 1500.0,
+"fee_share": 136.0,
+"dd": 1628.0,
 "days": 5.0,
 "avg_r": 0.02,
 "max_ls": 8,
 "cur_ls": 1,
 "t": -0.22,
-"p": 0.8259,
+"p": 0.8247,
 "ci": [
--7.44,
-3.7
+-7.65,
+3.78
 ],
 "months": 5,
 "p_holm": 1.0,
@@ -85887,17 +85882,17 @@
 "lesson": {
 "feature": "rs",
 "op": ">=",
-"value": 85.10076840046595,
+"value": 85.07897309255543,
 "text": "Yalnız göreli güç ≥ 85.1 iken işlem aç",
 "learn_base": -1.07,
 "learn_filt": 3.41,
 "learn_n": 452,
 "learn_all": 1129,
 "test": {
-"base": -0.77,
-"filt": 4.45,
-"n": 193,
-"n_all": 507
+"base": -0.79,
+"filt": 4.6,
+"n": 188,
+"n_all": 500
 },
 "works": true
 },
@@ -90430,19 +90425,19 @@
 "pending": [],
 "tools": {
 "mc": {
-"m20_median": -28.0,
-"m20_p05": -391.0,
-"m20_p95": 356.0,
-"m20_pos": 44.0,
-"dd20_60": 58.8,
+"m20_median": -29.0,
+"m20_p05": -373.0,
+"m20_p95": 370.0,
+"m20_pos": 45.0,
+"dd20_60": 59.8,
 "runs": 3000,
 "ls_p50": 6,
 "ls_p95": 10
 },
 "vix": {
-"n": 1636,
-"base_exp": -0.98,
-"vix_exp": -0.86,
+"n": 1629,
+"base_exp": -0.99,
+"vix_exp": -0.87,
 "base_dd": 2190.0,
 "vix_dd": 2138.0,
 "base_q": -0.019,
@@ -90454,7 +90449,7 @@
 "level": "normal",
 "text": "Kayıp serisi beklentisi: 100 işlemde genelde 6, kötü durumda 10 kayıp üst üste normal. Şu an 1."
 },
-"sig_text": "İstatistik: işlem başı -1.0 $ (90% aralık -5.1 / +3.8), t = -0.34, 38 strateji için düzeltilmiş p = 1.0. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
+"sig_text": "İstatistik: işlem başı -1.0 $ (90% aralık -5.1 / +3.8), t = -0.34, 37 strateji için düzeltilmiş p = 1.0. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
 },
 {
 "id": "haftalik_zirve_ders",
@@ -90463,26 +90458,26 @@
 "kind": "haftalık",
 "rules": "Cuma kapanışı 52 haftalık zirvenin %2 yakınında ve 200 günlüğün üstünde; Pazartesi açılışta al; stop %12; bir hafta sonra sat. Ders filtresi: Yalnız göreli güç ≥ 85.1 iken işlem aç.",
 "backtest": {
-"n": 645,
-"win": 50.9,
-"avg_win": 48.43,
-"avg_loss": -42.55,
+"n": 640,
+"win": 51.1,
+"avg_win": 48.57,
+"avg_loss": -43.06,
 "pf": 1.18,
-"exp": 3.72,
-"se": 2.66,
-"net": 2398.0,
-"fees": 1935.0,
-"fee_share": 45.0,
+"exp": 3.76,
+"se": 2.68,
+"net": 2404.0,
+"fees": 1920.0,
+"fee_share": 44.0,
 "dd": 987.0,
 "days": 5.0,
 "avg_r": 0.06,
 "max_ls": 11,
 "cur_ls": 0,
 "t": 0.79,
-"p": 0.4295,
+"p": 0.4279,
 "ci": [
--3.38,
-10.75
+-3.42,
+10.83
 ],
 "months": 12,
 "p_holm": 1.0,
@@ -90513,26 +90508,26 @@
 "months": 8
 },
 "test": {
-"n": 193,
-"win": 47.7,
-"avg_win": 53.98,
-"avg_loss": -40.66,
+"n": 188,
+"win": 48.4,
+"avg_win": 54.54,
+"avg_loss": -42.25,
 "pf": 1.21,
-"exp": 4.45,
-"se": 5.51,
-"net": 859.0,
-"fees": 579.0,
-"fee_share": 40.0,
-"dd": 955.0,
+"exp": 4.6,
+"se": 5.66,
+"net": 865.0,
+"fees": 564.0,
+"fee_share": 39.0,
+"dd": 949.0,
 "days": 5.0,
 "avg_r": 0.06,
 "max_ls": 7,
 "cur_ls": 0,
 "t": 0.6,
-"p": 0.5514,
+"p": 0.5455,
 "ci": [
--7.99,
-13.73
+-8.4,
+13.92
 ],
 "months": 5,
 "p_holm": 1.0,
@@ -92960,19 +92955,19 @@
 "pending": [],
 "tools": {
 "mc": {
-"m20_median": 65.0,
-"m20_p05": -396.0,
-"m20_p95": 587.0,
-"m20_pos": 59.0,
-"dd20_60": 51.1,
+"m20_median": 57.0,
+"m20_p05": -394.0,
+"m20_p95": 624.0,
+"m20_pos": 58.0,
+"dd20_60": 49.2,
 "runs": 3000,
 "ls_p50": 6,
 "ls_p95": 9
 },
 "vix": {
-"n": 645,
-"base_exp": 3.72,
-"vix_exp": 3.83,
+"n": 640,
+"base_exp": 3.76,
+"vix_exp": 3.87,
 "base_dd": 987.0,
 "vix_dd": 971.0,
 "base_q": 0.055,
@@ -92984,7 +92979,7 @@
 "level": "normal",
 "text": "Kayıp serisi beklentisi: 100 işlemde genelde 6, kötü durumda 9 kayıp üst üste normal. Şu an 2."
 },
-"sig_text": "İstatistik: işlem başı +3.7 $ (90% aralık -3.4 / +10.8), t = 0.79, 38 strateji için düzeltilmiş p = 1.0. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
+"sig_text": "İstatistik: işlem başı +3.8 $ (90% aralık -3.4 / +10.8), t = 0.79, 37 strateji için düzeltilmiş p = 1.0. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
 },
 {
 "id": "ibs_trend",
@@ -92993,75 +92988,75 @@
 "kind": "kısa swing",
 "rules": "Fiyat 200 günlüğün üstünde, günü düşüşle ve gün aralığının alt %20'sinde (IBS < 0,2) kapattı: kapanışta al; önceki günün tepesinin üstünde kapanınca sat; stop %6; en fazla 5 gün.",
 "backtest": {
-"n": 8911,
-"win": 55.5,
-"avg_win": 30.17,
-"avg_loss": -38.69,
-"pf": 0.97,
-"exp": -0.46,
+"n": 8896,
+"win": 55.6,
+"avg_win": 30.18,
+"avg_loss": -38.7,
+"pf": 0.98,
+"exp": -0.41,
 "se": 0.47,
-"net": -4109.0,
-"fees": 26733.0,
-"fee_share": 118.0,
-"dd": 6805.0,
+"net": -3654.0,
+"fees": 26688.0,
+"fee_share": 116.0,
+"dd": 6351.0,
 "days": 4.2,
 "avg_r": 0.04,
 "max_ls": 32,
 "cur_ls": 19,
-"t": -0.37,
-"p": 0.7129,
+"t": -0.33,
+"p": 0.7435,
 "ci": [
--2.58,
-1.51
+-2.55,
+1.57
 ],
 "months": 13,
 "p_holm": 1.0,
 "significant": false
 },
 "learn": {
-"n": 5042,
-"win": 56.3,
+"n": 5034,
+"win": 56.4,
 "avg_win": 30.11,
-"avg_loss": -38.33,
-"pf": 1.01,
-"exp": 0.21,
+"avg_loss": -38.27,
+"pf": 1.02,
+"exp": 0.3,
 "se": 0.64,
-"net": 1036.0,
-"fees": 15126.0,
-"fee_share": 94.0,
+"net": 1489.0,
+"fees": 15102.0,
+"fee_share": 91.0,
 "dd": 3541.0,
 "days": 4.2,
 "avg_r": 0.05,
 "max_ls": 32,
 "cur_ls": 5,
-"t": 0.13,
-"p": 0.9004,
+"t": 0.18,
+"p": 0.8567,
 "ci": [
--2.48,
-2.38
+-2.44,
+2.45
 ],
 "months": 8
 },
 "test": {
-"n": 3869,
+"n": 3862,
 "win": 54.5,
-"avg_win": 30.25,
-"avg_loss": -39.13,
+"avg_win": 30.27,
+"avg_loss": -39.24,
 "pf": 0.93,
 "exp": -1.33,
 "se": 0.71,
-"net": -5145.0,
-"fees": 11607.0,
+"net": -5143.0,
+"fees": 11586.0,
 "fee_share": 180.0,
-"dd": 6086.0,
+"dd": 6083.0,
 "days": 4.2,
 "avg_r": 0.03,
 "max_ls": 24,
 "cur_ls": 19,
 "t": -0.65,
-"p": 0.5161,
+"p": 0.5163,
 "ci": [
--4.19,
+-4.2,
 2.33
 ],
 "months": 6,
@@ -93071,17 +93066,17 @@
 "lesson": {
 "feature": "rv",
 "op": ">=",
-"value": 1.0025655483022489,
+"value": 1.0019696645752645,
 "text": "Yalnız sinyal günü hacmi (normalin katı) ≥ 1.0 iken işlem aç",
-"learn_base": 0.21,
-"learn_filt": 3.33,
-"learn_n": 2017,
-"learn_all": 5042,
+"learn_base": 0.3,
+"learn_filt": 3.5,
+"learn_n": 2014,
+"learn_all": 5034,
 "test": {
 "base": -1.33,
-"filt": 1.77,
-"n": 1402,
-"n_all": 3869
+"filt": 1.74,
+"n": 1403,
+"n_all": 3862
 },
 "works": true
 },
@@ -118360,11 +118355,11 @@
 "days": 6,
 "entry": 294.48,
 "stop": 276.81,
-"exit": 285.58,
+"exit": 285.6,
 "why": "süre",
 "pct": -3.02,
 "r": -0.5,
-"pnl": -33.22,
+"pnl": -33.15,
 "pos": 1000.0
 },
 {
@@ -118390,11 +118385,11 @@
 "days": 6,
 "entry": 273.94,
 "stop": 257.5,
-"exit": 264.3,
+"exit": 264.38,
 "why": "süre",
-"pct": -3.52,
-"r": -0.59,
-"pnl": -38.19,
+"pct": -3.49,
+"r": -0.58,
+"pnl": -37.9,
 "pos": 1000.0
 },
 {
@@ -118405,11 +118400,11 @@
 "days": 6,
 "entry": 97.59,
 "stop": 91.73,
-"exit": 94.83,
+"exit": 94.85,
 "why": "süre",
-"pct": -2.83,
+"pct": -2.81,
 "r": -0.47,
-"pnl": -31.28,
+"pnl": -31.08,
 "pos": 1000.0
 },
 {
@@ -118450,11 +118445,11 @@
 "days": 5,
 "entry": 24.71,
 "stop": 23.23,
-"exit": 24.96,
+"exit": 24.97,
 "why": "çıkış",
-"pct": 1.01,
-"r": 0.17,
-"pnl": 7.12,
+"pct": 1.05,
+"r": 0.18,
+"pnl": 7.52,
 "pos": 1000.0
 },
 {
@@ -119008,11 +119003,11 @@
 "days": 4,
 "entry": 154.58,
 "stop": 145.31,
-"exit": 160.33,
+"exit": 160.27,
 "why": "çıkış",
-"pct": 3.72,
-"r": 0.62,
-"pnl": 34.2,
+"pct": 3.68,
+"r": 0.61,
+"pnl": 33.81,
 "pos": 1000.0
 },
 {
@@ -119041,11 +119036,11 @@
 "days": 4,
 "entry": 309.72,
 "stop": 291.14,
-"exit": 312.46,
+"exit": 312.3,
 "why": "çıkış",
-"pct": 0.88,
-"r": 0.15,
-"pnl": 5.85,
+"pct": 0.83,
+"r": 0.14,
+"pnl": 5.33,
 "pos": 1000.0
 },
 {
@@ -119080,11 +119075,11 @@
 "days": 4,
 "entry": 159.75,
 "stop": 150.16,
-"exit": 160.63,
+"exit": 160.64,
 "why": "çıkış",
-"pct": 0.55,
+"pct": 0.56,
 "r": 0.09,
-"pnl": 2.54,
+"pnl": 2.57,
 "pos": 1000.0
 },
 {
@@ -119341,11 +119336,11 @@
 "days": 4,
 "entry": 67.06,
 "stop": 63.04,
-"exit": 67.76,
+"exit": 67.75,
 "why": "çıkış",
-"pct": 1.04,
+"pct": 1.03,
 "r": 0.17,
-"pnl": 7.44,
+"pnl": 7.29,
 "pos": 1000.0
 },
 {
@@ -119785,11 +119780,11 @@
 "days": 4,
 "entry": 245.35,
 "stop": 230.63,
-"exit": 250.51,
+"exit": 250.74,
 "why": "çıkış",
-"pct": 2.1,
-"r": 0.35,
-"pnl": 18.03,
+"pct": 2.2,
+"r": 0.37,
+"pnl": 18.97,
 "pos": 1000.0
 },
 {
@@ -119866,11 +119861,11 @@
 "days": 3,
 "entry": 227.66,
 "stop": 214.0,
-"exit": 249.59,
+"exit": 249.7,
 "why": "çıkış",
-"pct": 9.63,
+"pct": 9.68,
 "r": 1.61,
-"pnl": 93.33,
+"pnl": 93.81,
 "pos": 1000.0
 },
 {
@@ -119905,11 +119900,11 @@
 "days": 3,
 "entry": 189.95,
 "stop": 178.55,
-"exit": 192.75,
+"exit": 192.74,
 "why": "çıkış",
 "pct": 1.47,
-"r": 0.25,
-"pnl": 11.74,
+"r": 0.24,
+"pnl": 11.69,
 "pos": 1000.0
 },
 {
@@ -120784,8 +120779,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 178.27,
-"stop": 167.57,
+"entry": 178.06,
+"stop": 167.38,
 "status": "açık"
 },
 {
@@ -120802,8 +120797,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 14.41,
-"stop": 13.55,
+"entry": 14.44,
+"stop": 13.57,
 "status": "açık"
 },
 {
@@ -120847,8 +120842,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 264.45,
-"stop": 248.58,
+"entry": 264.55,
+"stop": 248.68,
 "status": "açık"
 },
 {
@@ -120865,8 +120860,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 21.57,
-"stop": 20.28,
+"entry": 21.56,
+"stop": 20.27,
 "status": "açık"
 },
 {
@@ -120901,8 +120896,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 431.63,
-"stop": 405.73,
+"entry": 431.75,
+"stop": 405.84,
 "status": "açık"
 },
 {
@@ -120919,8 +120914,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 58.2,
-"stop": 54.71,
+"entry": 58.16,
+"stop": 54.67,
 "status": "açık"
 },
 {
@@ -120928,8 +120923,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 90.64,
-"stop": 85.2,
+"entry": 90.63,
+"stop": 85.19,
 "status": "açık"
 },
 {
@@ -120937,8 +120932,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 50.38,
-"stop": 47.36,
+"entry": 50.26,
+"stop": 47.24,
 "status": "açık"
 },
 {
@@ -120955,8 +120950,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 13.65,
-"stop": 12.83,
+"entry": 13.66,
+"stop": 12.84,
 "status": "açık"
 },
 {
@@ -120964,8 +120959,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 283.64,
-"stop": 266.62,
+"entry": 283.61,
+"stop": 266.59,
 "status": "açık"
 },
 {
@@ -120991,8 +120986,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 109.34,
-"stop": 102.78,
+"entry": 109.36,
+"stop": 102.8,
 "status": "açık"
 },
 {
@@ -121009,8 +121004,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 303.11,
-"stop": 284.92,
+"entry": 303.1,
+"stop": 284.91,
 "status": "açık"
 },
 {
@@ -121036,8 +121031,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 161.36,
-"stop": 151.68,
+"entry": 161.37,
+"stop": 151.69,
 "status": "açık"
 },
 {
@@ -121045,8 +121040,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 36.34,
-"stop": 34.16,
+"entry": 36.29,
+"stop": 34.11,
 "status": "açık"
 }
 ],
@@ -121058,7 +121053,7 @@
 "pf": 1.06,
 "exp": 1.28,
 "se": 1.27,
-"net": 2233.0,
+"net": 2234.0,
 "fees": 5229.0,
 "fee_share": 70.0,
 "dd": 10042.0,
@@ -122495,8 +122490,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 178.27,
-"stop": 167.57,
+"entry": 178.06,
+"stop": 167.38,
 "status": "açık"
 },
 {
@@ -122513,8 +122508,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 14.41,
-"stop": 13.55,
+"entry": 14.44,
+"stop": 13.57,
 "status": "açık"
 },
 {
@@ -122558,8 +122553,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 264.45,
-"stop": 248.58,
+"entry": 264.55,
+"stop": 248.68,
 "status": "açık"
 },
 {
@@ -122576,8 +122571,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 21.57,
-"stop": 20.28,
+"entry": 21.56,
+"stop": 20.27,
 "status": "açık"
 },
 {
@@ -122612,8 +122607,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 431.63,
-"stop": 405.73,
+"entry": 431.75,
+"stop": 405.84,
 "status": "açık"
 },
 {
@@ -122630,8 +122625,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 58.2,
-"stop": 54.71,
+"entry": 58.16,
+"stop": 54.67,
 "status": "açık"
 },
 {
@@ -122639,8 +122634,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 90.64,
-"stop": 85.2,
+"entry": 90.63,
+"stop": 85.19,
 "status": "açık"
 },
 {
@@ -122648,8 +122643,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 50.38,
-"stop": 47.36,
+"entry": 50.26,
+"stop": 47.24,
 "status": "açık"
 },
 {
@@ -122666,8 +122661,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 13.65,
-"stop": 12.83,
+"entry": 13.66,
+"stop": 12.84,
 "status": "açık"
 },
 {
@@ -122675,8 +122670,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 283.64,
-"stop": 266.62,
+"entry": 283.61,
+"stop": 266.59,
 "status": "açık"
 },
 {
@@ -122702,8 +122697,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 109.34,
-"stop": 102.78,
+"entry": 109.36,
+"stop": 102.8,
 "status": "açık"
 },
 {
@@ -122720,8 +122715,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 303.11,
-"stop": 284.92,
+"entry": 303.1,
+"stop": 284.91,
 "status": "açık"
 },
 {
@@ -122747,8 +122742,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 161.36,
-"stop": 151.68,
+"entry": 161.37,
+"stop": 151.69,
 "status": "açık"
 },
 {
@@ -122756,33 +122751,33 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 36.34,
-"stop": 34.16,
+"entry": 36.29,
+"stop": 34.11,
 "status": "açık"
 }
 ],
 "status": "zayıf",
-"status_why": "Canlı denemede 1743 işlem: %58 kazanma, net +2233 $ — mezuniyet şartı (%60 + artı net) henüz yok.",
+"status_why": "Canlı denemede 1743 işlem: %58 kazanma, net +2234 $ — mezuniyet şartı (%60 + artı net) henüz yok.",
 "pending": [],
 "tools": {
 "mc": {
-"m20_median": -16.0,
-"m20_p05": -339.0,
-"m20_p95": 333.0,
-"m20_pos": 47.0,
-"dd20_60": 53.9,
+"m20_median": -13.0,
+"m20_p05": -337.0,
+"m20_p95": 325.0,
+"m20_pos": 48.0,
+"dd20_60": 54.6,
 "runs": 3000,
 "ls_p50": 5,
 "ls_p95": 8
 },
 "vix": {
-"n": 8911,
-"base_exp": -0.46,
-"vix_exp": -0.72,
-"base_dd": 6805.0,
-"vix_dd": 8685.0,
-"base_q": -0.01,
-"vix_q": -0.017,
+"n": 8896,
+"base_exp": -0.41,
+"vix_exp": -0.67,
+"base_dd": 6351.0,
+"vix_dd": 8235.0,
+"base_q": -0.009,
+"vix_q": -0.016,
 "better": false
 }
 },
@@ -122790,7 +122785,7 @@
 "level": "normal",
 "text": "Kayıp serisi beklentisi: 100 işlemde genelde 5, kötü durumda 8 kayıp üst üste normal. Şu an 0."
 },
-"sig_text": "İstatistik: işlem başı -0.5 $ (90% aralık -2.6 / +1.5), t = -0.37, 38 strateji için düzeltilmiş p = 1.0. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
+"sig_text": "İstatistik: işlem başı -0.4 $ (90% aralık -2.5 / +1.6), t = -0.33, 37 strateji için düzeltilmiş p = 1.0. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
 },
 {
 "id": "ibs_trend_ders",
@@ -122799,75 +122794,75 @@
 "kind": "kısa swing",
 "rules": "Fiyat 200 günlüğün üstünde, günü düşüşle ve gün aralığının alt %20'sinde (IBS < 0,2) kapattı: kapanışta al; önceki günün tepesinin üstünde kapanınca sat; stop %6; en fazla 5 gün. Ders filtresi: Yalnız sinyal günü hacmi (normalin katı) ≥ 1.0 iken işlem aç.",
 "backtest": {
-"n": 3419,
+"n": 3417,
 "win": 57.9,
-"avg_win": 34.4,
-"avg_loss": -40.84,
+"avg_win": 34.39,
+"avg_loss": -40.79,
 "pf": 1.16,
-"exp": 2.69,
+"exp": 2.77,
 "se": 0.85,
-"net": 9206.0,
-"fees": 10257.0,
-"fee_share": 53.0,
-"dd": 1765.0,
+"net": 9477.0,
+"fees": 10251.0,
+"fee_share": 52.0,
+"dd": 1822.0,
 "days": 4.1,
-"avg_r": 0.09,
+"avg_r": 0.1,
 "max_ls": 29,
-"cur_ls": 13,
-"t": 2.69,
-"p": 0.0072,
+"cur_ls": 14,
+"t": 2.75,
+"p": 0.0059,
 "ci": [
-1.06,
-4.16
+1.16,
+4.26
 ],
 "months": 13,
-"p_holm": 0.2016,
+"p_holm": 0.1596,
 "significant": false
 },
 "learn": {
-"n": 2017,
-"win": 58.3,
-"avg_win": 35.18,
-"avg_loss": -41.2,
-"pf": 1.19,
-"exp": 3.33,
+"n": 2014,
+"win": 58.5,
+"avg_win": 35.15,
+"avg_loss": -41.11,
+"pf": 1.2,
+"exp": 3.5,
 "se": 1.15,
-"net": 6719.0,
-"fees": 6051.0,
-"fee_share": 47.0,
+"net": 7040.0,
+"fees": 6042.0,
+"fee_share": 46.0,
 "dd": 1107.0,
 "days": 4.1,
 "avg_r": 0.11,
 "max_ls": 29,
 "cur_ls": 4,
-"t": 4.24,
+"t": 4.7,
 "p": 0.0,
 "ci": [
-2.02,
-4.36
+2.29,
+4.49
 ],
 "months": 8
 },
 "test": {
-"n": 1402,
+"n": 1403,
 "win": 57.2,
 "avg_win": 33.28,
-"avg_loss": -40.33,
+"avg_loss": -40.35,
 "pf": 1.1,
-"exp": 1.77,
+"exp": 1.74,
 "se": 1.25,
-"net": 2487.0,
-"fees": 4206.0,
+"net": 2437.0,
+"fees": 4209.0,
 "fee_share": 63.0,
 "dd": 1104.0,
-"days": 4.1,
+"days": 4.2,
 "avg_r": 0.08,
 "max_ls": 22,
-"cur_ls": 13,
-"t": 0.8,
-"p": 0.4208,
+"cur_ls": 14,
+"t": 0.78,
+"p": 0.4365,
 "ci": [
--1.95,
+-2.04,
 5.13
 ],
 "months": 6,
@@ -125296,6 +125291,21 @@
 "pct": -6.0,
 "r": -1.0,
 "pnl": -63.0,
+"pos": 1000.0
+},
+{
+"sym": "BR",
+"sig": "2026-10-26",
+"entry_d": "2026-10-26",
+"exit_d": "2026-10-29",
+"days": 4,
+"entry": 181.09,
+"stop": 170.22,
+"exit": 178.14,
+"why": "çıkış",
+"pct": -1.63,
+"r": -0.27,
+"pnl": -19.29,
 "pos": 1000.0
 },
 {
@@ -130534,6 +130544,21 @@
 "pos": 1000.0
 },
 {
+"sym": "MCK",
+"sig": "2026-11-23",
+"entry_d": "2026-11-23",
+"exit_d": "2026-11-24",
+"days": 2,
+"entry": 1048.42,
+"stop": 985.51,
+"exit": 1078.09,
+"why": "çıkış",
+"pct": 2.83,
+"r": 0.47,
+"pnl": 25.3,
+"pos": 1000.0
+},
+{
 "sym": "ABBV",
 "sig": "2026-11-25",
 "entry_d": "2026-11-25",
@@ -130541,11 +130566,11 @@
 "days": 6,
 "entry": 294.48,
 "stop": 276.81,
-"exit": 285.58,
+"exit": 285.6,
 "why": "süre",
 "pct": -3.02,
 "r": -0.5,
-"pnl": -33.22,
+"pnl": -33.15,
 "pos": 1000.0
 },
 {
@@ -130571,11 +130596,11 @@
 "days": 6,
 "entry": 273.94,
 "stop": 257.5,
-"exit": 264.3,
+"exit": 264.38,
 "why": "süre",
-"pct": -3.52,
-"r": -0.59,
-"pnl": -38.19,
+"pct": -3.49,
+"r": -0.58,
+"pnl": -37.9,
 "pos": 1000.0
 },
 {
@@ -130586,11 +130611,11 @@
 "days": 6,
 "entry": 97.59,
 "stop": 91.73,
-"exit": 94.83,
+"exit": 94.85,
 "why": "süre",
-"pct": -2.83,
+"pct": -2.81,
 "r": -0.47,
-"pnl": -31.28,
+"pnl": -31.08,
 "pos": 1000.0
 },
 {
@@ -130631,11 +130656,11 @@
 "days": 5,
 "entry": 24.71,
 "stop": 23.23,
-"exit": 24.96,
+"exit": 24.97,
 "why": "çıkış",
-"pct": 1.01,
-"r": 0.17,
-"pnl": 7.12,
+"pct": 1.05,
+"r": 0.18,
+"pnl": 7.52,
 "pos": 1000.0
 },
 {
@@ -130940,11 +130965,11 @@
 "days": 4,
 "entry": 154.58,
 "stop": 145.31,
-"exit": 160.33,
+"exit": 160.27,
 "why": "çıkış",
-"pct": 3.72,
-"r": 0.62,
-"pnl": 34.2,
+"pct": 3.68,
+"r": 0.61,
+"pnl": 33.81,
 "pos": 1000.0
 },
 {
@@ -130964,11 +130989,11 @@
 "days": 4,
 "entry": 309.72,
 "stop": 291.14,
-"exit": 312.46,
+"exit": 312.3,
 "why": "çıkış",
-"pct": 0.88,
-"r": 0.15,
-"pnl": 5.85,
+"pct": 0.83,
+"r": 0.14,
+"pnl": 5.33,
 "pos": 1000.0
 },
 {
@@ -131003,11 +131028,11 @@
 "days": 4,
 "entry": 159.75,
 "stop": 150.16,
-"exit": 160.63,
+"exit": 160.64,
 "why": "çıkış",
-"pct": 0.55,
+"pct": 0.56,
 "r": 0.09,
-"pnl": 2.54,
+"pnl": 2.57,
 "pos": 1000.0
 },
 {
@@ -131207,11 +131232,11 @@
 "days": 4,
 "entry": 67.06,
 "stop": 63.04,
-"exit": 67.76,
+"exit": 67.75,
 "why": "çıkış",
-"pct": 1.04,
+"pct": 1.03,
 "r": 0.17,
-"pnl": 7.44,
+"pnl": 7.29,
 "pos": 1000.0
 },
 {
@@ -131612,11 +131637,11 @@
 "days": 4,
 "entry": 245.35,
 "stop": 230.63,
-"exit": 250.51,
+"exit": 250.74,
 "why": "çıkış",
-"pct": 2.1,
-"r": 0.35,
-"pnl": 18.03,
+"pct": 2.2,
+"r": 0.37,
+"pnl": 18.97,
 "pos": 1000.0
 },
 {
@@ -131654,11 +131679,11 @@
 "days": 3,
 "entry": 227.66,
 "stop": 214.0,
-"exit": 249.59,
+"exit": 249.7,
 "why": "çıkış",
-"pct": 9.63,
+"pct": 9.68,
 "r": 1.61,
-"pnl": 93.33,
+"pnl": 93.81,
 "pos": 1000.0
 },
 {
@@ -131945,8 +131970,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 264.45,
-"stop": 248.58,
+"entry": 264.55,
+"stop": 248.68,
 "status": "açık"
 },
 {
@@ -131954,8 +131979,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 50.38,
-"stop": 47.36,
+"entry": 50.26,
+"stop": 47.24,
 "status": "açık"
 },
 {
@@ -131972,8 +131997,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 283.64,
-"stop": 266.62,
+"entry": 283.61,
+"stop": 266.59,
 "status": "açık"
 },
 {
@@ -131984,18 +132009,54 @@
 "entry": 196.76,
 "stop": 184.95,
 "status": "açık"
+},
+{
+"sym": "ANF",
+"sig": "2026-12-03",
+"entry_d": "2026-12-03",
+"exit_d": null,
+"entry": 178.06,
+"stop": 167.38,
+"status": "açık"
+},
+{
+"sym": "HLT",
+"sig": "2026-12-03",
+"entry_d": "2026-12-03",
+"exit_d": null,
+"entry": 368.93,
+"stop": 346.79,
+"status": "açık"
+},
+{
+"sym": "KNTK",
+"sig": "2026-12-03",
+"entry_d": "2026-12-03",
+"exit_d": null,
+"entry": 58.16,
+"stop": 54.67,
+"status": "açık"
+},
+{
+"sym": "ZETA",
+"sig": "2026-12-03",
+"entry_d": "2026-12-03",
+"exit_d": null,
+"entry": 36.29,
+"stop": 34.11,
+"status": "açık"
 }
 ],
 "live": {
-"n": 555,
+"n": 557,
 "win": 61.6,
-"avg_win": 37.8,
-"avg_loss": -46.96,
+"avg_win": 37.76,
+"avg_loss": -46.83,
 "pf": 1.29,
-"exp": 5.27,
+"exp": 5.26,
 "se": 2.45,
-"net": 2924.0,
-"fees": 1665.0,
+"net": 2931.0,
+"fees": 1671.0,
 "fee_share": 36.0,
 "dd": 2186.0,
 "days": 3.7,
@@ -132621,8 +132682,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 264.45,
-"stop": 248.58,
+"entry": 264.55,
+"stop": 248.68,
 "status": "açık"
 },
 {
@@ -132630,8 +132691,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 50.38,
-"stop": 47.36,
+"entry": 50.26,
+"stop": 47.24,
 "status": "açık"
 },
 {
@@ -132648,8 +132709,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 283.64,
-"stop": 266.62,
+"entry": 283.61,
+"stop": 266.59,
 "status": "açık"
 },
 {
@@ -132660,30 +132721,66 @@
 "entry": 196.76,
 "stop": 184.95,
 "status": "açık"
+},
+{
+"sym": "ANF",
+"sig": "2026-12-03",
+"entry_d": "2026-12-03",
+"exit_d": null,
+"entry": 178.06,
+"stop": 167.38,
+"status": "açık"
+},
+{
+"sym": "HLT",
+"sig": "2026-12-03",
+"entry_d": "2026-12-03",
+"exit_d": null,
+"entry": 368.93,
+"stop": 346.79,
+"status": "açık"
+},
+{
+"sym": "KNTK",
+"sig": "2026-12-03",
+"entry_d": "2026-12-03",
+"exit_d": null,
+"entry": 58.16,
+"stop": 54.67,
+"status": "açık"
+},
+{
+"sym": "ZETA",
+"sig": "2026-12-03",
+"entry_d": "2026-12-03",
+"exit_d": null,
+"entry": 36.29,
+"stop": 34.11,
+"status": "açık"
 }
 ],
 "status": "mezun",
-"status_why": "Canlı denemede 555 işlemde %62 kazanma, net +2924 $; sınav yılı da artı.",
+"status_why": "Canlı denemede 557 işlemde %62 kazanma, net +2931 $; sınav yılı da artı.",
 "pending": [],
 "tools": {
 "mc": {
-"m20_median": 50.0,
-"m20_p05": -295.0,
-"m20_p95": 412.0,
+"m20_median": 47.0,
+"m20_p05": -297.0,
+"m20_p95": 427.0,
 "m20_pos": 59.0,
-"dd20_60": 40.9,
+"dd20_60": 39.3,
 "runs": 3000,
 "ls_p50": 5,
 "ls_p95": 8
 },
 "vix": {
-"n": 3419,
-"base_exp": 2.69,
-"vix_exp": 2.21,
-"base_dd": 1765.0,
-"vix_dd": 1878.0,
-"base_q": 0.054,
-"vix_q": 0.046,
+"n": 3417,
+"base_exp": 2.77,
+"vix_exp": 2.29,
+"base_dd": 1822.0,
+"vix_dd": 1935.0,
+"base_q": 0.056,
+"vix_q": 0.048,
 "better": false
 }
 },
@@ -132691,7 +132788,7 @@
 "level": "normal",
 "text": "Kayıp serisi beklentisi: 100 işlemde genelde 5, kötü durumda 8 kayıp üst üste normal. Şu an 0."
 },
-"sig_text": "İstatistik: işlem başı +2.7 $ (90% aralık +1.1 / +4.2), t = 2.69, 38 strateji için düzeltilmiş p = 0.2016. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
+"sig_text": "İstatistik: işlem başı +2.8 $ (90% aralık +1.2 / +4.3), t = 2.75, 37 strateji için düzeltilmiş p = 0.1596. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
 },
 {
 "id": "breitstein",
@@ -132722,7 +132819,7 @@
 -11.57
 ],
 "months": 10,
-"p_holm": 0.0032,
+"p_holm": 0.0031,
 "significant": false
 },
 "learn": {
@@ -132960,7 +133057,7 @@
 "vix": null
 },
 "streak": null,
-"sig_text": "İstatistik: işlem başı -20.3 $ (90% aralık -28.8 / -11.6), t = -3.82, 38 strateji için düzeltilmiş p = 0.0032. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
+"sig_text": "İstatistik: işlem başı -20.3 $ (90% aralık -28.8 / -11.6), t = -3.82, 37 strateji için düzeltilmiş p = 0.0031. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
 },
 {
 "id": "jlaw",
@@ -134035,7 +134132,7 @@
 "status": "bekliyor",
 "plan": "açılışta",
 "entry": 308.25,
-"stop": 291.85
+"stop": 291.84
 },
 {
 "sym": "NTSK",
@@ -134194,7 +134291,7 @@
 "status": "bekliyor",
 "plan": "açılışta",
 "entry": 308.25,
-"stop": 291.85
+"stop": 291.84
 },
 {
 "sym": "NTSK",
@@ -134248,7 +134345,7 @@
 "status": "bekliyor",
 "plan": "açılışta",
 "entry": 308.25,
-"stop": 291.85
+"stop": 291.84
 },
 {
 "sym": "NTSK",
@@ -134317,7 +134414,7 @@
 "level": "normal",
 "text": "Kayıp serisi beklentisi: 100 işlemde genelde 9, kötü durumda 16 kayıp üst üste normal. Şu an 0."
 },
-"sig_text": "İstatistik: işlem başı -2.9 $ (90% aralık -18.8 / +11.8), t = -0.31, 38 strateji için düzeltilmiş p = 1.0. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
+"sig_text": "İstatistik: işlem başı -2.9 $ (90% aralık -18.8 / +11.8), t = -0.31, 37 strateji için düzeltilmiş p = 1.0. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
 },
 {
 "id": "luk",
@@ -134398,7 +134495,7 @@
 -10.17
 ],
 "months": 6,
-"p_holm": 0.2275,
+"p_holm": 0.2093,
 "significant": false
 },
 "lesson": {
@@ -135017,7 +135114,7 @@
 "level": "normal",
 "text": "Kayıp serisi beklentisi: 100 işlemde genelde 11, kötü durumda 18 kayıp üst üste normal. Şu an 6."
 },
-"sig_text": "İstatistik: işlem başı +9.3 $ (90% aralık -25.8 / +52.4), t = 0.33, 38 strateji için düzeltilmiş p = 1.0. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
+"sig_text": "İstatistik: işlem başı +9.3 $ (90% aralık -25.8 / +52.4), t = 0.33, 37 strateji için düzeltilmiş p = 1.0. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
 },
 {
 "id": "connors",
@@ -135026,65 +135123,65 @@
 "kind": "kısa swing",
 "rules": "Fiyat 200 günlük ortalamanın üstünde ve 2 günlük RSI < 10. Ertesi açılışta al; fiyat 5 günlük ortalamanın üstünde kapanınca sat. Stop %7; en fazla 10 gün.",
 "backtest": {
-"n": 4348,
+"n": 4338,
 "win": 59.0,
 "avg_win": 25.53,
-"avg_loss": -38.63,
+"avg_loss": -38.6,
 "pf": 0.95,
-"exp": -0.78,
+"exp": -0.75,
 "se": 0.64,
-"net": -3390.0,
-"fees": 13044.0,
-"fee_share": 135.0,
+"net": -3268.0,
+"fees": 13014.0,
+"fee_share": 134.0,
 "dd": 5847.0,
 "days": 3.5,
 "avg_r": 0.03,
 "max_ls": 42,
 "cur_ls": 4,
-"t": -0.64,
-"p": 0.524,
+"t": -0.61,
+"p": 0.5388,
 "ci": [
--2.7,
-1.11
+-2.69,
+1.15
 ],
 "months": 13,
 "p_holm": 1.0,
 "significant": false
 },
 "learn": {
-"n": 2490,
+"n": 2483,
 "win": 59.7,
-"avg_win": 24.71,
-"avg_loss": -39.64,
-"pf": 0.92,
-"exp": -1.23,
-"se": 0.84,
-"net": -3068.0,
-"fees": 7470.0,
-"fee_share": 170.0,
-"dd": 4364.0,
+"avg_win": 24.69,
+"avg_loss": -39.56,
+"pf": 0.93,
+"exp": -1.19,
+"se": 0.83,
+"net": -2945.0,
+"fees": 7449.0,
+"fee_share": 165.0,
+"dd": 4241.0,
 "days": 3.5,
 "avg_r": 0.03,
 "max_ls": 42,
 "cur_ls": 3,
-"t": -0.68,
-"p": 0.4951,
+"t": -0.66,
+"p": 0.5123,
 "ci": [
--4.01,
-1.54
+-3.97,
+1.57
 ],
 "months": 8
 },
 "test": {
-"n": 1858,
+"n": 1855,
 "win": 58.1,
-"avg_win": 26.65,
-"avg_loss": -37.33,
+"avg_win": 26.7,
+"avg_loss": -37.37,
 "pf": 0.99,
 "exp": -0.17,
 "se": 0.99,
-"net": -322.0,
-"fees": 5574.0,
+"net": -323.0,
+"fees": 5565.0,
 "fee_share": 106.0,
 "dd": 2836.0,
 "days": 3.4,
@@ -135092,7 +135189,7 @@
 "max_ls": 13,
 "cur_ls": 4,
 "t": -0.11,
-"p": 0.9162,
+"p": 0.9161,
 "ci": [
 -2.39,
 2.77
@@ -135102,21 +135199,21 @@
 "significant": false
 },
 "lesson": {
-"feature": "ext",
-"op": "<=",
-"value": -2.6095444330613105,
-"text": "Yalnız 20 günlük ortalamadan uzaklık (%) ≤ -2.6 iken işlem aç",
-"learn_base": -1.23,
-"learn_filt": 1.76,
-"learn_n": 996,
-"learn_all": 2490,
+"feature": "gap",
+"op": ">=",
+"value": 0.03948766462398279,
+"text": "Yalnız giriş günü açılış boşluğu (%) ≥ 0.0 iken işlem aç",
+"learn_base": -1.19,
+"learn_filt": 0.33,
+"learn_n": 1242,
+"learn_all": 2483,
 "test": {
 "base": -0.17,
-"filt": 1.5,
-"n": 812,
-"n_all": 1858
+"filt": -4.3,
+"n": 956,
+"n_all": 1855
 },
-"works": true
+"works": false
 },
 "mistakes": [
 "Kayıpların %13'i ilk 2 günde stopla kapandı.",
@@ -146299,11 +146396,11 @@
 "days": 2,
 "entry": 118.63,
 "stop": 110.33,
-"exit": 120.44,
+"exit": 120.39,
 "why": "çıkış",
-"pct": 1.53,
-"r": 0.22,
-"pnl": 12.26,
+"pct": 1.48,
+"r": 0.21,
+"pnl": 11.84,
 "pos": 1000.0
 },
 {
@@ -146359,11 +146456,11 @@
 "days": 2,
 "entry": 66.45,
 "stop": 61.8,
-"exit": 67.76,
+"exit": 67.75,
 "why": "çıkış",
-"pct": 1.97,
+"pct": 1.96,
 "r": 0.28,
-"pnl": 16.71,
+"pnl": 16.56,
 "pos": 1000.0
 },
 {
@@ -146497,8 +146594,8 @@
 "sig": "2026-12-02",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 11.6,
-"stop": 10.79,
+"entry": 11.62,
+"stop": 10.81,
 "status": "açık"
 },
 {
@@ -146506,8 +146603,8 @@
 "sig": "2026-12-02",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 66.56,
-"stop": 61.9,
+"entry": 67.0,
+"stop": 62.31,
 "status": "açık"
 },
 {
@@ -146551,8 +146648,8 @@
 "sig": "2026-12-02",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 37.18,
-"stop": 34.58,
+"entry": 37.36,
+"stop": 34.74,
 "status": "açık"
 },
 {
@@ -146560,8 +146657,8 @@
 "sig": "2026-12-02",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 117.0,
-"stop": 108.81,
+"entry": 116.61,
+"stop": 108.45,
 "status": "açık"
 },
 {
@@ -146605,7 +146702,7 @@
 "sig": "2026-12-02",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 125.21,
+"entry": 125.2,
 "stop": 116.44,
 "status": "açık"
 },
@@ -146626,8 +146723,8 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 334.69,
-"stop": 311.26
+"entry": 334.87,
+"stop": 311.43
 },
 {
 "sym": "CTAS",
@@ -146646,8 +146743,8 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 147.14,
-"stop": 136.84
+"entry": 147.1,
+"stop": 136.8
 },
 {
 "sym": "FISV",
@@ -146676,8 +146773,8 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 45.97,
-"stop": 42.75
+"entry": 45.93,
+"stop": 42.71
 },
 {
 "sym": "MET",
@@ -146686,8 +146783,8 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 99.49,
-"stop": 92.53
+"entry": 99.48,
+"stop": 92.52
 },
 {
 "sym": "VFC",
@@ -146696,8 +146793,8 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 19.49,
-"stop": 18.13
+"entry": 19.48,
+"stop": 18.12
 },
 {
 "sym": "VYX",
@@ -146706,7 +146803,7 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 9.5,
+"entry": 9.51,
 "stop": 8.84
 }
 ],
@@ -146716,9 +146813,9 @@
 "avg_win": 32.52,
 "avg_loss": -53.33,
 "pf": 0.73,
-"exp": -6.68,
+"exp": -6.69,
 "se": 1.95,
-"net": -4859.0,
+"net": -4860.0,
 "fees": 2181.0,
 "fee_share": null,
 "dd": 6191.0,
@@ -147075,8 +147172,8 @@
 "sig": "2026-12-02",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 11.6,
-"stop": 10.79,
+"entry": 11.62,
+"stop": 10.81,
 "status": "açık"
 },
 {
@@ -147084,8 +147181,8 @@
 "sig": "2026-12-02",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 66.56,
-"stop": 61.9,
+"entry": 67.0,
+"stop": 62.31,
 "status": "açık"
 },
 {
@@ -147129,8 +147226,8 @@
 "sig": "2026-12-02",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 37.18,
-"stop": 34.58,
+"entry": 37.36,
+"stop": 34.74,
 "status": "açık"
 },
 {
@@ -147138,8 +147235,8 @@
 "sig": "2026-12-02",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 117.0,
-"stop": 108.81,
+"entry": 116.61,
+"stop": 108.45,
 "status": "açık"
 },
 {
@@ -147183,7 +147280,7 @@
 "sig": "2026-12-02",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 125.21,
+"entry": 125.2,
 "stop": 116.44,
 "status": "açık"
 },
@@ -147204,8 +147301,8 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 334.69,
-"stop": 311.26
+"entry": 334.87,
+"stop": 311.43
 },
 {
 "sym": "CTAS",
@@ -147224,8 +147321,8 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 147.14,
-"stop": 136.84
+"entry": 147.1,
+"stop": 136.8
 },
 {
 "sym": "FISV",
@@ -147254,8 +147351,8 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 45.97,
-"stop": 42.75
+"entry": 45.93,
+"stop": 42.71
 },
 {
 "sym": "MET",
@@ -147264,8 +147361,8 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 99.49,
-"stop": 92.53
+"entry": 99.48,
+"stop": 92.52
 },
 {
 "sym": "VFC",
@@ -147274,8 +147371,8 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 19.49,
-"stop": 18.13
+"entry": 19.48,
+"stop": 18.12
 },
 {
 "sym": "VYX",
@@ -147284,12 +147381,12 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 9.5,
+"entry": 9.51,
 "stop": 8.84
 }
 ],
 "status": "zayıf",
-"status_why": "Canlı denemede 727 işlem: %54 kazanma, net -4859 $ — mezuniyet şartı (%60 + artı net) henüz yok.",
+"status_why": "Canlı denemede 727 işlem: %54 kazanma, net -4860 $ — mezuniyet şartı (%60 + artı net) henüz yok.",
 "pending": [
 {
 "sym": "AAPL",
@@ -147308,8 +147405,8 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 334.69,
-"stop": 311.26
+"entry": 334.87,
+"stop": 311.43
 },
 {
 "sym": "CTAS",
@@ -147328,8 +147425,8 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 147.14,
-"stop": 136.84
+"entry": 147.1,
+"stop": 136.8
 },
 {
 "sym": "FISV",
@@ -147358,8 +147455,8 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 45.97,
-"stop": 42.75
+"entry": 45.93,
+"stop": 42.71
 },
 {
 "sym": "MET",
@@ -147368,8 +147465,8 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 99.49,
-"stop": 92.53
+"entry": 99.48,
+"stop": 92.52
 },
 {
 "sym": "VFC",
@@ -147378,8 +147475,8 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 19.49,
-"stop": 18.13
+"entry": 19.48,
+"stop": 18.12
 },
 {
 "sym": "VYX",
@@ -147388,4560 +147485,37 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 9.5,
+"entry": 9.51,
 "stop": 8.84
 }
 ],
 "tools": {
 "mc": {
-"m20_median": -20.0,
-"m20_p05": -332.0,
-"m20_p95": 291.0,
-"m20_pos": 46.0,
-"dd20_60": 54.0,
+"m20_median": -11.0,
+"m20_p05": -324.0,
+"m20_p95": 290.0,
+"m20_pos": 48.0,
+"dd20_60": 53.7,
 "runs": 3000,
-"ls_p50": 4,
+"ls_p50": 5,
 "ls_p95": 7
 },
 "vix": {
-"n": 4348,
-"base_exp": -0.78,
-"vix_exp": -0.99,
+"n": 4338,
+"base_exp": -0.75,
+"vix_exp": -0.96,
 "base_dd": 5847.0,
 "vix_dd": 6486.0,
-"base_q": -0.019,
+"base_q": -0.018,
 "vix_q": -0.024,
 "better": false
 }
 },
 "streak": {
 "level": "normal",
-"text": "Kayıp serisi beklentisi: 100 işlemde genelde 4, kötü durumda 7 kayıp üst üste normal. Şu an 0."
+"text": "Kayıp serisi beklentisi: 100 işlemde genelde 5, kötü durumda 7 kayıp üst üste normal. Şu an 0."
 },
-"sig_text": "İstatistik: işlem başı -0.8 $ (90% aralık -2.7 / +1.1), t = -0.64, 38 strateji için düzeltilmiş p = 1.0. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
-},
-{
-"id": "connors_ders",
-"name": "Larry Connors · RSI(2) geri alım + ders",
-"who": "ABD · yüksek isabetli geri çekilme sistemi (karşılaştırma için)",
-"kind": "kısa swing",
-"rules": "Fiyat 200 günlük ortalamanın üstünde ve 2 günlük RSI < 10. Ertesi açılışta al; fiyat 5 günlük ortalamanın üstünde kapanınca sat. Stop %7; en fazla 10 gün. Ders filtresi: Yalnız 20 günlük ortalamadan uzaklık (%) ≤ -2.6 iken işlem aç.",
-"backtest": {
-"n": 1808,
-"win": 60.2,
-"avg_win": 32.04,
-"avg_loss": -44.29,
-"pf": 1.09,
-"exp": 1.64,
-"se": 1.14,
-"net": 2965.0,
-"fees": 5424.0,
-"fee_share": 65.0,
-"dd": 2563.0,
-"days": 3.4,
-"avg_r": 0.07,
-"max_ls": 19,
-"cur_ls": 4,
-"t": 1.18,
-"p": 0.2364,
-"ci": [
--0.39,
-4.01
-],
-"months": 13,
-"p_holm": 1.0,
-"significant": false
-},
-"learn": {
-"n": 996,
-"win": 61.3,
-"avg_win": 31.59,
-"avg_loss": -45.59,
-"pf": 1.1,
-"exp": 1.76,
-"se": 1.52,
-"net": 1749.0,
-"fees": 2988.0,
-"fee_share": 63.0,
-"dd": 2336.0,
-"days": 3.5,
-"avg_r": 0.07,
-"max_ls": 19,
-"cur_ls": 3,
-"t": 0.92,
-"p": 0.3561,
-"ci": [
--0.85,
-5.64
-],
-"months": 8
-},
-"test": {
-"n": 812,
-"win": 58.7,
-"avg_win": 32.61,
-"avg_loss": -42.8,
-"pf": 1.08,
-"exp": 1.5,
-"se": 1.71,
-"net": 1217.0,
-"fees": 2436.0,
-"fee_share": 67.0,
-"dd": 2004.0,
-"days": 3.3,
-"avg_r": 0.06,
-"max_ls": 17,
-"cur_ls": 4,
-"t": 0.67,
-"p": 0.5026,
-"ci": [
--1.63,
-5.19
-],
-"months": 6,
-"p_holm": 1.0,
-"significant": false
-},
-"lesson": null,
-"parent": "connors",
-"mistakes": [
-"Kayıpların %18'i ilk 2 günde stopla kapandı.",
-"Kayıpların %52'i stopa değmeden küçük zararla kapandı: komisyon (işlem başı 3 $) bu işlemleri eksiye çeviriyor."
-],
-"recent": [
-{
-"sym": "UNP",
-"sig": "2026-09-30",
-"entry_d": "2026-10-01",
-"exit_d": "2026-10-02",
-"days": 2,
-"entry": 270.91,
-"stop": 251.95,
-"exit": 278.28,
-"why": "çıkış",
-"pct": 2.72,
-"r": 0.39,
-"pnl": 24.2,
-"pos": 1000.0
-},
-{
-"sym": "ACHC",
-"sig": "2026-10-01",
-"entry_d": "2026-10-02",
-"exit_d": "2026-10-02",
-"days": 1,
-"entry": 27.27,
-"stop": 25.36,
-"exit": 28.06,
-"why": "çıkış",
-"pct": 2.9,
-"r": 0.41,
-"pnl": 25.97,
-"pos": 1000.0
-},
-{
-"sym": "C",
-"sig": "2026-10-01",
-"entry_d": "2026-10-02",
-"exit_d": "2026-10-06",
-"days": 3,
-"entry": 128.35,
-"stop": 119.37,
-"exit": 128.52,
-"why": "çıkış",
-"pct": 0.13,
-"r": 0.02,
-"pnl": -1.68,
-"pos": 1000.0
-},
-{
-"sym": "CNC",
-"sig": "2026-10-01",
-"entry_d": "2026-10-02",
-"exit_d": "2026-10-02",
-"days": 1,
-"entry": 61.0,
-"stop": 56.73,
-"exit": 62.99,
-"why": "çıkış",
-"pct": 3.26,
-"r": 0.47,
-"pnl": 29.62,
-"pos": 1000.0
-},
-{
-"sym": "LH",
-"sig": "2026-10-01",
-"entry_d": "2026-10-02",
-"exit_d": "2026-10-02",
-"days": 1,
-"entry": 305.77,
-"stop": 284.37,
-"exit": 308.49,
-"why": "çıkış",
-"pct": 0.89,
-"r": 0.13,
-"pnl": 5.9,
-"pos": 1000.0
-},
-{
-"sym": "LYV",
-"sig": "2026-10-01",
-"entry_d": "2026-10-02",
-"exit_d": "2026-10-05",
-"days": 2,
-"entry": 167.9,
-"stop": 156.15,
-"exit": 170.67,
-"why": "çıkış",
-"pct": 1.65,
-"r": 0.24,
-"pnl": 13.5,
-"pos": 1000.0
-},
-{
-"sym": "TGTX",
-"sig": "2026-10-01",
-"entry_d": "2026-10-02",
-"exit_d": "2026-10-08",
-"days": 5,
-"entry": 54.17,
-"stop": 50.38,
-"exit": 53.34,
-"why": "çıkış",
-"pct": -1.53,
-"r": -0.22,
-"pnl": -18.32,
-"pos": 1000.0
-},
-{
-"sym": "VRTX",
-"sig": "2026-10-01",
-"entry_d": "2026-10-02",
-"exit_d": "2026-10-07",
-"days": 4,
-"entry": 509.5,
-"stop": 473.84,
-"exit": 505.64,
-"why": "çıkış",
-"pct": -0.76,
-"r": -0.11,
-"pnl": -10.58,
-"pos": 1000.0
-}
-],
-"forward": [
-{
-"sym": "BHVN",
-"sig": "2026-10-02",
-"entry_d": "2026-10-05",
-"exit_d": "2026-10-06",
-"days": 2,
-"entry": 12.85,
-"stop": 11.95,
-"exit": 11.95,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "BMY",
-"sig": "2026-10-02",
-"entry_d": "2026-10-05",
-"exit_d": "2026-10-14",
-"days": 8,
-"entry": 59.89,
-"stop": 55.7,
-"exit": 59.28,
-"why": "çıkış",
-"pct": -1.02,
-"r": -0.15,
-"pnl": -13.19,
-"pos": 1000.0
-},
-{
-"sym": "MARA",
-"sig": "2026-10-02",
-"entry_d": "2026-10-05",
-"exit_d": "2026-10-07",
-"days": 3,
-"entry": 11.39,
-"stop": 10.59,
-"exit": 10.59,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "WDC",
-"sig": "2026-10-02",
-"entry_d": "2026-10-05",
-"exit_d": "2026-10-07",
-"days": 3,
-"entry": 430.5,
-"stop": 400.37,
-"exit": 400.37,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "ELVN",
-"sig": "2026-10-06",
-"entry_d": "2026-10-07",
-"exit_d": "2026-10-14",
-"days": 6,
-"entry": 41.62,
-"stop": 38.71,
-"exit": 38.71,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "SYRE",
-"sig": "2026-10-06",
-"entry_d": "2026-10-07",
-"exit_d": "2026-10-09",
-"days": 3,
-"entry": 78.91,
-"stop": 73.39,
-"exit": 85.69,
-"why": "çıkış",
-"pct": 8.59,
-"r": 1.23,
-"pnl": 82.92,
-"pos": 1000.0
-},
-{
-"sym": "DE",
-"sig": "2026-10-07",
-"entry_d": "2026-10-08",
-"exit_d": "2026-10-13",
-"days": 4,
-"entry": 648.76,
-"stop": 603.35,
-"exit": 650.0,
-"why": "çıkış",
-"pct": 0.19,
-"r": 0.03,
-"pnl": -1.09,
-"pos": 1000.0
-},
-{
-"sym": "DGX",
-"sig": "2026-10-07",
-"entry_d": "2026-10-08",
-"exit_d": "2026-10-08",
-"days": 1,
-"entry": 228.16,
-"stop": 212.19,
-"exit": 230.81,
-"why": "çıkış",
-"pct": 1.16,
-"r": 0.17,
-"pnl": 8.61,
-"pos": 1000.0
-},
-{
-"sym": "EMBJ",
-"sig": "2026-10-07",
-"entry_d": "2026-10-08",
-"exit_d": "2026-10-13",
-"days": 4,
-"entry": 71.0,
-"stop": 66.03,
-"exit": 71.86,
-"why": "çıkış",
-"pct": 1.21,
-"r": 0.17,
-"pnl": 9.11,
-"pos": 1000.0
-},
-{
-"sym": "GL",
-"sig": "2026-10-07",
-"entry_d": "2026-10-08",
-"exit_d": "2026-10-08",
-"days": 1,
-"entry": 163.34,
-"stop": 151.91,
-"exit": 166.08,
-"why": "çıkış",
-"pct": 1.68,
-"r": 0.24,
-"pnl": 13.77,
-"pos": 1000.0
-},
-{
-"sym": "MHK",
-"sig": "2026-10-07",
-"entry_d": "2026-10-08",
-"exit_d": "2026-10-13",
-"days": 4,
-"entry": 117.0,
-"stop": 108.81,
-"exit": 119.44,
-"why": "çıkış",
-"pct": 2.09,
-"r": 0.3,
-"pnl": 17.85,
-"pos": 1000.0
-},
-{
-"sym": "QCOM",
-"sig": "2026-10-07",
-"entry_d": "2026-10-08",
-"exit_d": "2026-10-13",
-"days": 4,
-"entry": 174.48,
-"stop": 162.27,
-"exit": 176.86,
-"why": "çıkış",
-"pct": 1.36,
-"r": 0.19,
-"pnl": 10.64,
-"pos": 1000.0
-},
-{
-"sym": "ROIV",
-"sig": "2026-10-07",
-"entry_d": "2026-10-08",
-"exit_d": "2026-10-09",
-"days": 2,
-"entry": 34.28,
-"stop": 31.88,
-"exit": 35.44,
-"why": "çıkış",
-"pct": 3.4,
-"r": 0.49,
-"pnl": 30.99,
-"pos": 1000.0
-},
-{
-"sym": "ARM",
-"sig": "2026-10-08",
-"entry_d": "2026-10-09",
-"exit_d": "2026-10-12",
-"days": 2,
-"entry": 280.0,
-"stop": 260.4,
-"exit": 260.3,
-"why": "stop",
-"pct": -7.04,
-"r": -1.01,
-"pnl": -73.36,
-"pos": 1000.0
-},
-{
-"sym": "BRKR",
-"sig": "2026-10-08",
-"entry_d": "2026-10-09",
-"exit_d": "2026-10-20",
-"days": 8,
-"entry": 57.92,
-"stop": 53.87,
-"exit": 55.93,
-"why": "çıkış",
-"pct": -3.44,
-"r": -0.49,
-"pnl": -37.36,
-"pos": 1000.0
-},
-{
-"sym": "CF",
-"sig": "2026-10-08",
-"entry_d": "2026-10-09",
-"exit_d": "2026-10-12",
-"days": 2,
-"entry": 114.13,
-"stop": 106.14,
-"exit": 114.58,
-"why": "çıkış",
-"pct": 0.39,
-"r": 0.06,
-"pnl": 0.94,
-"pos": 1000.0
-},
-{
-"sym": "EWTX",
-"sig": "2026-10-08",
-"entry_d": "2026-10-09",
-"exit_d": "2026-10-13",
-"days": 3,
-"entry": 39.3,
-"stop": 36.55,
-"exit": 36.55,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "GRMN",
-"sig": "2026-10-08",
-"entry_d": "2026-10-09",
-"exit_d": "2026-10-13",
-"days": 3,
-"entry": 268.77,
-"stop": 249.96,
-"exit": 276.41,
-"why": "çıkış",
-"pct": 2.84,
-"r": 0.41,
-"pnl": 25.43,
-"pos": 1000.0
-},
-{
-"sym": "HOOD",
-"sig": "2026-10-08",
-"entry_d": "2026-10-09",
-"exit_d": "2026-10-13",
-"days": 3,
-"entry": 108.84,
-"stop": 101.22,
-"exit": 110.52,
-"why": "çıkış",
-"pct": 1.54,
-"r": 0.22,
-"pnl": 12.44,
-"pos": 1000.0
-},
-{
-"sym": "IVZ",
-"sig": "2026-10-09",
-"entry_d": "2026-10-12",
-"exit_d": "2026-10-15",
-"days": 4,
-"entry": 29.51,
-"stop": 27.44,
-"exit": 27.44,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "DAL",
-"sig": "2026-10-12",
-"entry_d": "2026-10-13",
-"exit_d": "2026-10-19",
-"days": 5,
-"entry": 80.7,
-"stop": 75.05,
-"exit": 75.05,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "HPQ",
-"sig": "2026-10-12",
-"entry_d": "2026-10-13",
-"exit_d": "2026-10-15",
-"days": 3,
-"entry": 30.03,
-"stop": 27.93,
-"exit": 30.85,
-"why": "çıkış",
-"pct": 2.73,
-"r": 0.39,
-"pnl": 24.31,
-"pos": 1000.0
-},
-{
-"sym": "INCY",
-"sig": "2026-10-12",
-"entry_d": "2026-10-13",
-"exit_d": "2026-10-14",
-"days": 2,
-"entry": 111.29,
-"stop": 103.5,
-"exit": 111.57,
-"why": "çıkış",
-"pct": 0.25,
-"r": 0.04,
-"pnl": -0.48,
-"pos": 1000.0
-},
-{
-"sym": "MU",
-"sig": "2026-10-12",
-"entry_d": "2026-10-13",
-"exit_d": "2026-10-15",
-"days": 3,
-"entry": 934.07,
-"stop": 868.69,
-"exit": 868.69,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "SBH",
-"sig": "2026-10-12",
-"entry_d": "2026-10-13",
-"exit_d": "2026-10-14",
-"days": 2,
-"entry": 15.83,
-"stop": 14.72,
-"exit": 16.11,
-"why": "çıkış",
-"pct": 1.77,
-"r": 0.25,
-"pnl": 14.69,
-"pos": 1000.0
-},
-{
-"sym": "SMCI",
-"sig": "2026-10-12",
-"entry_d": "2026-10-13",
-"exit_d": "2026-10-14",
-"days": 2,
-"entry": 38.66,
-"stop": 35.95,
-"exit": 35.95,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "BNY",
-"sig": "2026-10-13",
-"entry_d": "2026-10-14",
-"exit_d": "2026-10-15",
-"days": 2,
-"entry": 138.92,
-"stop": 129.2,
-"exit": 142.09,
-"why": "çıkış",
-"pct": 2.28,
-"r": 0.33,
-"pnl": 19.82,
-"pos": 1000.0
-},
-{
-"sym": "DUOL",
-"sig": "2026-10-13",
-"entry_d": "2026-10-14",
-"exit_d": "2026-10-15",
-"days": 2,
-"entry": 137.74,
-"stop": 128.1,
-"exit": 148.93,
-"why": "çıkış",
-"pct": 8.12,
-"r": 1.16,
-"pnl": 78.2,
-"pos": 1000.0
-},
-{
-"sym": "FIX",
-"sig": "2026-10-13",
-"entry_d": "2026-10-14",
-"exit_d": "2026-10-15",
-"days": 2,
-"entry": 1606.03,
-"stop": 1493.61,
-"exit": 1477.31,
-"why": "stop",
-"pct": -8.01,
-"r": -1.14,
-"pnl": -83.15,
-"pos": 1000.0
-},
-{
-"sym": "REPL",
-"sig": "2026-10-13",
-"entry_d": "2026-10-14",
-"exit_d": "2026-10-16",
-"days": 3,
-"entry": 12.05,
-"stop": 11.21,
-"exit": 11.21,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "STX",
-"sig": "2026-10-13",
-"entry_d": "2026-10-14",
-"exit_d": "2026-10-15",
-"days": 2,
-"entry": 733.04,
-"stop": 681.73,
-"exit": 679.99,
-"why": "stop",
-"pct": -7.24,
-"r": -1.03,
-"pnl": -75.37,
-"pos": 1000.0
-},
-{
-"sym": "VRTX",
-"sig": "2026-10-13",
-"entry_d": "2026-10-14",
-"exit_d": "2026-10-15",
-"days": 2,
-"entry": 490.45,
-"stop": 456.12,
-"exit": 508.75,
-"why": "çıkış",
-"pct": 3.73,
-"r": 0.53,
-"pnl": 34.31,
-"pos": 1000.0
-},
-{
-"sym": "AFRM",
-"sig": "2026-10-14",
-"entry_d": "2026-10-15",
-"exit_d": "2026-10-20",
-"days": 4,
-"entry": 68.66,
-"stop": 63.85,
-"exit": 73.85,
-"why": "çıkış",
-"pct": 7.56,
-"r": 1.08,
-"pnl": 72.59,
-"pos": 1000.0
-},
-{
-"sym": "ANET",
-"sig": "2026-10-14",
-"entry_d": "2026-10-15",
-"exit_d": "2026-10-21",
-"days": 5,
-"entry": 187.97,
-"stop": 174.81,
-"exit": 184.33,
-"why": "çıkış",
-"pct": -1.94,
-"r": -0.28,
-"pnl": -22.36,
-"pos": 1000.0
-},
-{
-"sym": "ARM",
-"sig": "2026-10-14",
-"entry_d": "2026-10-15",
-"exit_d": "2026-10-22",
-"days": 6,
-"entry": 228.87,
-"stop": 212.85,
-"exit": 212.85,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "BE",
-"sig": "2026-10-14",
-"entry_d": "2026-10-15",
-"exit_d": "2026-10-21",
-"days": 5,
-"entry": 224.28,
-"stop": 208.58,
-"exit": 238.53,
-"why": "çıkış",
-"pct": 6.35,
-"r": 0.91,
-"pnl": 60.54,
-"pos": 1000.0
-},
-{
-"sym": "CRWD",
-"sig": "2026-10-14",
-"entry_d": "2026-10-15",
-"exit_d": "2026-10-16",
-"days": 2,
-"entry": 243.11,
-"stop": 226.09,
-"exit": 226.09,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "DELL",
-"sig": "2026-10-14",
-"entry_d": "2026-10-15",
-"exit_d": "2026-10-21",
-"days": 5,
-"entry": 471.21,
-"stop": 438.23,
-"exit": 485.88,
-"why": "çıkış",
-"pct": 3.11,
-"r": 0.44,
-"pnl": 28.13,
-"pos": 1000.0
-},
-{
-"sym": "ETN",
-"sig": "2026-10-14",
-"entry_d": "2026-10-15",
-"exit_d": "2026-10-21",
-"days": 5,
-"entry": 395.12,
-"stop": 367.46,
-"exit": 393.94,
-"why": "çıkış",
-"pct": -0.3,
-"r": -0.04,
-"pnl": -5.99,
-"pos": 1000.0
-},
-{
-"sym": "FCX",
-"sig": "2026-10-14",
-"entry_d": "2026-10-15",
-"exit_d": "2026-10-28",
-"days": 10,
-"entry": 67.5,
-"stop": 62.78,
-"exit": 66.6,
-"why": "çıkış",
-"pct": -1.33,
-"r": -0.19,
-"pnl": -16.33,
-"pos": 1000.0
-},
-{
-"sym": "FROG",
-"sig": "2026-10-14",
-"entry_d": "2026-10-15",
-"exit_d": "2026-10-20",
-"days": 4,
-"entry": 88.0,
-"stop": 81.84,
-"exit": 92.37,
-"why": "çıkış",
-"pct": 4.97,
-"r": 0.71,
-"pnl": 46.66,
-"pos": 1000.0
-},
-{
-"sym": "GEV",
-"sig": "2026-10-14",
-"entry_d": "2026-10-15",
-"exit_d": "2026-10-21",
-"days": 5,
-"entry": 905.0,
-"stop": 841.65,
-"exit": 925.92,
-"why": "çıkış",
-"pct": 2.31,
-"r": 0.33,
-"pnl": 20.12,
-"pos": 1000.0
-},
-{
-"sym": "GPN",
-"sig": "2026-10-14",
-"entry_d": "2026-10-15",
-"exit_d": "2026-10-15",
-"days": 1,
-"entry": 81.73,
-"stop": 76.01,
-"exit": 84.17,
-"why": "çıkış",
-"pct": 2.99,
-"r": 0.43,
-"pnl": 26.85,
-"pos": 1000.0
-},
-{
-"sym": "HPE",
-"sig": "2026-10-14",
-"entry_d": "2026-10-15",
-"exit_d": "2026-10-16",
-"days": 2,
-"entry": 59.91,
-"stop": 55.72,
-"exit": 55.72,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "IBKR",
-"sig": "2026-10-14",
-"entry_d": "2026-10-15",
-"exit_d": "2026-10-21",
-"days": 5,
-"entry": 82.75,
-"stop": 76.96,
-"exit": 85.33,
-"why": "çıkış",
-"pct": 3.12,
-"r": 0.45,
-"pnl": 28.18,
-"pos": 1000.0
-},
-{
-"sym": "LITE",
-"sig": "2026-10-14",
-"entry_d": "2026-10-15",
-"exit_d": "2026-10-20",
-"days": 4,
-"entry": 845.0,
-"stop": 785.85,
-"exit": 785.85,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "MGNI",
-"sig": "2026-10-14",
-"entry_d": "2026-10-15",
-"exit_d": "2026-10-26",
-"days": 8,
-"entry": 23.66,
-"stop": 22.0,
-"exit": 22.0,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "MRVL",
-"sig": "2026-10-14",
-"entry_d": "2026-10-15",
-"exit_d": "2026-10-20",
-"days": 4,
-"entry": 231.0,
-"stop": 214.83,
-"exit": 240.42,
-"why": "çıkış",
-"pct": 4.08,
-"r": 0.58,
-"pnl": 37.78,
-"pos": 1000.0
-},
-{
-"sym": "NET",
-"sig": "2026-10-14",
-"entry_d": "2026-10-15",
-"exit_d": "2026-10-20",
-"days": 4,
-"entry": 310.55,
-"stop": 288.81,
-"exit": 288.81,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "PANW",
-"sig": "2026-10-14",
-"entry_d": "2026-10-15",
-"exit_d": "2026-10-16",
-"days": 2,
-"entry": 367.05,
-"stop": 341.36,
-"exit": 341.36,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "PRCH",
-"sig": "2026-10-14",
-"entry_d": "2026-10-15",
-"exit_d": "2026-10-15",
-"days": 1,
-"entry": 16.44,
-"stop": 15.29,
-"exit": 17.57,
-"why": "çıkış",
-"pct": 6.87,
-"r": 0.98,
-"pnl": 65.73,
-"pos": 1000.0
-},
-{
-"sym": "S",
-"sig": "2026-10-14",
-"entry_d": "2026-10-15",
-"exit_d": "2026-10-21",
-"days": 5,
-"entry": 22.35,
-"stop": 20.79,
-"exit": 22.77,
-"why": "çıkış",
-"pct": 1.88,
-"r": 0.27,
-"pnl": 15.79,
-"pos": 1000.0
-},
-{
-"sym": "SDGR",
-"sig": "2026-10-14",
-"entry_d": "2026-10-15",
-"exit_d": "2026-10-16",
-"days": 2,
-"entry": 24.5,
-"stop": 22.79,
-"exit": 22.79,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "SNDK",
-"sig": "2026-10-14",
-"entry_d": "2026-10-15",
-"exit_d": "2026-10-21",
-"days": 5,
-"entry": 164.21,
-"stop": 152.71,
-"exit": 172.28,
-"why": "çıkış",
-"pct": 4.91,
-"r": 0.7,
-"pnl": 46.15,
-"pos": 1000.0
-},
-{
-"sym": "STT",
-"sig": "2026-10-14",
-"entry_d": "2026-10-15",
-"exit_d": "2026-10-20",
-"days": 4,
-"entry": 167.4,
-"stop": 155.68,
-"exit": 166.58,
-"why": "çıkış",
-"pct": -0.49,
-"r": -0.07,
-"pnl": -7.9,
-"pos": 1000.0
-},
-{
-"sym": "TOST",
-"sig": "2026-10-14",
-"entry_d": "2026-10-15",
-"exit_d": "2026-10-15",
-"days": 1,
-"entry": 29.95,
-"stop": 27.85,
-"exit": 32.22,
-"why": "çıkış",
-"pct": 7.58,
-"r": 1.08,
-"pnl": 72.79,
-"pos": 1000.0
-},
-{
-"sym": "TRLV",
-"sig": "2026-10-14",
-"entry_d": "2026-10-15",
-"exit_d": "2026-10-15",
-"days": 1,
-"entry": 10.01,
-"stop": 9.31,
-"exit": 10.3,
-"why": "çıkış",
-"pct": 2.9,
-"r": 0.41,
-"pnl": 25.97,
-"pos": 1000.0
-},
-{
-"sym": "U",
-"sig": "2026-10-14",
-"entry_d": "2026-10-15",
-"exit_d": "2026-10-21",
-"days": 5,
-"entry": 40.02,
-"stop": 37.22,
-"exit": 41.21,
-"why": "çıkış",
-"pct": 2.97,
-"r": 0.42,
-"pnl": 26.74,
-"pos": 1000.0
-},
-{
-"sym": "HP",
-"sig": "2026-10-15",
-"entry_d": "2026-10-16",
-"exit_d": "2026-10-19",
-"days": 2,
-"entry": 37.82,
-"stop": 35.17,
-"exit": 38.2,
-"why": "çıkış",
-"pct": 1.0,
-"r": 0.14,
-"pnl": 7.05,
-"pos": 1000.0
-},
-{
-"sym": "INTC",
-"sig": "2026-10-15",
-"entry_d": "2026-10-16",
-"exit_d": "2026-10-21",
-"days": 4,
-"entry": 93.48,
-"stop": 86.94,
-"exit": 92.96,
-"why": "çıkış",
-"pct": -0.56,
-"r": -0.08,
-"pnl": -8.56,
-"pos": 1000.0
-},
-{
-"sym": "SEI",
-"sig": "2026-10-15",
-"entry_d": "2026-10-16",
-"exit_d": "2026-10-21",
-"days": 4,
-"entry": 64.66,
-"stop": 60.13,
-"exit": 69.37,
-"why": "çıkış",
-"pct": 7.28,
-"r": 1.04,
-"pnl": 69.84,
-"pos": 1000.0
-},
-{
-"sym": "ASML",
-"sig": "2026-10-16",
-"entry_d": "2026-10-19",
-"exit_d": "2026-10-21",
-"days": 3,
-"entry": 1678.75,
-"stop": 1561.24,
-"exit": 1676.69,
-"why": "çıkış",
-"pct": -0.12,
-"r": -0.02,
-"pnl": -4.23,
-"pos": 1000.0
-},
-{
-"sym": "AZTA",
-"sig": "2026-10-16",
-"entry_d": "2026-10-19",
-"exit_d": "2026-10-20",
-"days": 2,
-"entry": 34.55,
-"stop": 32.13,
-"exit": 35.73,
-"why": "çıkış",
-"pct": 3.42,
-"r": 0.49,
-"pnl": 31.15,
-"pos": 1000.0
-},
-{
-"sym": "DNA",
-"sig": "2026-10-16",
-"entry_d": "2026-10-19",
-"exit_d": "2026-10-21",
-"days": 3,
-"entry": 10.38,
-"stop": 9.65,
-"exit": 9.65,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "LFST",
-"sig": "2026-10-16",
-"entry_d": "2026-10-19",
-"exit_d": "2026-10-20",
-"days": 2,
-"entry": 11.74,
-"stop": 10.92,
-"exit": 12.22,
-"why": "çıkış",
-"pct": 4.09,
-"r": 0.58,
-"pnl": 37.89,
-"pos": 1000.0
-},
-{
-"sym": "PLTR",
-"sig": "2026-10-16",
-"entry_d": "2026-10-19",
-"exit_d": "2026-10-21",
-"days": 3,
-"entry": 186.99,
-"stop": 173.91,
-"exit": 201.72,
-"why": "çıkış",
-"pct": 7.87,
-"r": 1.12,
-"pnl": 75.75,
-"pos": 1000.0
-},
-{
-"sym": "SLS",
-"sig": "2026-10-16",
-"entry_d": "2026-10-19",
-"exit_d": "2026-10-20",
-"days": 2,
-"entry": 10.1,
-"stop": 9.39,
-"exit": 11.98,
-"why": "çıkış",
-"pct": 18.61,
-"r": 2.66,
-"pnl": 183.14,
-"pos": 1000.0
-},
-{
-"sym": "SNOW",
-"sig": "2026-10-16",
-"entry_d": "2026-10-19",
-"exit_d": "2026-10-21",
-"days": 3,
-"entry": 314.0,
-"stop": 292.02,
-"exit": 322.73,
-"why": "çıkış",
-"pct": 2.78,
-"r": 0.4,
-"pnl": 24.8,
-"pos": 1000.0
-},
-{
-"sym": "TWLO",
-"sig": "2026-10-16",
-"entry_d": "2026-10-19",
-"exit_d": "2026-10-21",
-"days": 3,
-"entry": 249.03,
-"stop": 231.6,
-"exit": 266.68,
-"why": "çıkış",
-"pct": 7.09,
-"r": 1.01,
-"pnl": 67.87,
-"pos": 1000.0
-},
-{
-"sym": "VIR",
-"sig": "2026-10-16",
-"entry_d": "2026-10-19",
-"exit_d": "2026-10-20",
-"days": 2,
-"entry": 10.03,
-"stop": 9.33,
-"exit": 10.74,
-"why": "çıkış",
-"pct": 7.03,
-"r": 1.0,
-"pnl": 67.25,
-"pos": 1000.0
-},
-{
-"sym": "ADPT",
-"sig": "2026-10-16",
-"entry_d": "2026-10-19",
-"exit_d": "2026-10-21",
-"days": 3,
-"entry": 24.3,
-"stop": 22.6,
-"exit": 25.33,
-"why": "çıkış",
-"pct": 4.24,
-"r": 0.61,
-"pnl": 39.39,
-"pos": 1000.0
-},
-{
-"sym": "DE",
-"sig": "2026-10-19",
-"entry_d": "2026-10-20",
-"exit_d": "2026-10-22",
-"days": 3,
-"entry": 626.8,
-"stop": 582.92,
-"exit": 643.62,
-"why": "çıkış",
-"pct": 2.68,
-"r": 0.38,
-"pnl": 23.83,
-"pos": 1000.0
-},
-{
-"sym": "CRWD",
-"sig": "2026-10-20",
-"entry_d": "2026-10-21",
-"exit_d": "2026-10-21",
-"days": 1,
-"entry": 230.89,
-"stop": 214.73,
-"exit": 239.34,
-"why": "çıkış",
-"pct": 3.66,
-"r": 0.52,
-"pnl": 33.6,
-"pos": 1000.0
-},
-{
-"sym": "DVA",
-"sig": "2026-10-20",
-"entry_d": "2026-10-21",
-"exit_d": "2026-10-22",
-"days": 2,
-"entry": 171.78,
-"stop": 159.76,
-"exit": 186.1,
-"why": "çıkış",
-"pct": 8.34,
-"r": 1.19,
-"pnl": 80.36,
-"pos": 1000.0
-},
-{
-"sym": "GPC",
-"sig": "2026-10-20",
-"entry_d": "2026-10-21",
-"exit_d": "2026-10-29",
-"days": 7,
-"entry": 120.58,
-"stop": 112.14,
-"exit": 122.39,
-"why": "çıkış",
-"pct": 1.5,
-"r": 0.21,
-"pnl": 12.01,
-"pos": 1000.0
-},
-{
-"sym": "DXCM",
-"sig": "2026-10-21",
-"entry_d": "2026-10-22",
-"exit_d": "2026-10-28",
-"days": 5,
-"entry": 79.9,
-"stop": 74.31,
-"exit": 78.62,
-"why": "çıkış",
-"pct": -1.6,
-"r": -0.23,
-"pnl": -19.02,
-"pos": 1000.0
-},
-{
-"sym": "EMBJ",
-"sig": "2026-10-22",
-"entry_d": "2026-10-23",
-"exit_d": "2026-10-27",
-"days": 3,
-"entry": 68.63,
-"stop": 63.83,
-"exit": 72.73,
-"why": "çıkış",
-"pct": 5.97,
-"r": 0.85,
-"pnl": 56.74,
-"pos": 1000.0
-},
-{
-"sym": "AFRM",
-"sig": "2026-10-23",
-"entry_d": "2026-10-26",
-"exit_d": "2026-10-27",
-"days": 2,
-"entry": 70.08,
-"stop": 65.17,
-"exit": 72.68,
-"why": "çıkış",
-"pct": 3.71,
-"r": 0.53,
-"pnl": 34.1,
-"pos": 1000.0
-},
-{
-"sym": "AMZN",
-"sig": "2026-10-23",
-"entry_d": "2026-10-26",
-"exit_d": "2026-10-27",
-"days": 2,
-"entry": 249.47,
-"stop": 232.01,
-"exit": 253.1,
-"why": "çıkış",
-"pct": 1.46,
-"r": 0.21,
-"pnl": 11.55,
-"pos": 1000.0
-},
-{
-"sym": "SNDK",
-"sig": "2026-10-23",
-"entry_d": "2026-10-26",
-"exit_d": "2026-10-27",
-"days": 2,
-"entry": 156.49,
-"stop": 145.53,
-"exit": 163.1,
-"why": "çıkış",
-"pct": 4.23,
-"r": 0.6,
-"pnl": 39.3,
-"pos": 1000.0
-},
-{
-"sym": "CHYM",
-"sig": "2026-10-26",
-"entry_d": "2026-10-27",
-"exit_d": "2026-10-29",
-"days": 3,
-"entry": 28.66,
-"stop": 26.65,
-"exit": 28.87,
-"why": "çıkış",
-"pct": 0.73,
-"r": 0.1,
-"pnl": 4.33,
-"pos": 1000.0
-},
-{
-"sym": "MRK",
-"sig": "2026-10-26",
-"entry_d": "2026-10-27",
-"exit_d": "2026-10-29",
-"days": 3,
-"entry": 140.22,
-"stop": 130.4,
-"exit": 146.33,
-"why": "çıkış",
-"pct": 4.36,
-"r": 0.62,
-"pnl": 40.57,
-"pos": 1000.0
-},
-{
-"sym": "XYZ",
-"sig": "2026-10-26",
-"entry_d": "2026-10-27",
-"exit_d": "2026-10-29",
-"days": 3,
-"entry": 74.82,
-"stop": 69.58,
-"exit": 76.95,
-"why": "çıkış",
-"pct": 2.85,
-"r": 0.41,
-"pnl": 25.47,
-"pos": 1000.0
-},
-{
-"sym": "ADM",
-"sig": "2026-10-27",
-"entry_d": "2026-10-28",
-"exit_d": "2026-11-03",
-"days": 5,
-"entry": 77.96,
-"stop": 72.5,
-"exit": 72.5,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "SOLV",
-"sig": "2026-10-27",
-"entry_d": "2026-10-28",
-"exit_d": "2026-11-02",
-"days": 4,
-"entry": 83.08,
-"stop": 77.26,
-"exit": 84.75,
-"why": "çıkış",
-"pct": 2.01,
-"r": 0.29,
-"pnl": 17.1,
-"pos": 1000.0
-},
-{
-"sym": "FFIV",
-"sig": "2026-10-28",
-"entry_d": "2026-10-29",
-"exit_d": "2026-10-30",
-"days": 2,
-"entry": 360.01,
-"stop": 334.81,
-"exit": 334.81,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "GRMN",
-"sig": "2026-10-28",
-"entry_d": "2026-10-29",
-"exit_d": "2026-11-04",
-"days": 5,
-"entry": 274.22,
-"stop": 255.02,
-"exit": 289.15,
-"why": "çıkış",
-"pct": 5.44,
-"r": 0.78,
-"pnl": 51.45,
-"pos": 1000.0
-},
-{
-"sym": "CRM",
-"sig": "2026-10-29",
-"entry_d": "2026-10-30",
-"exit_d": "2026-11-03",
-"days": 3,
-"entry": 231.34,
-"stop": 215.15,
-"exit": 215.15,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "CTSH",
-"sig": "2026-10-29",
-"entry_d": "2026-10-30",
-"exit_d": "2026-11-02",
-"days": 2,
-"entry": 63.7,
-"stop": 59.24,
-"exit": 65.09,
-"why": "çıkış",
-"pct": 2.18,
-"r": 0.31,
-"pnl": 18.82,
-"pos": 1000.0
-},
-{
-"sym": "FTNT",
-"sig": "2026-10-29",
-"entry_d": "2026-10-30",
-"exit_d": "2026-11-02",
-"days": 2,
-"entry": 137.09,
-"stop": 127.49,
-"exit": 127.49,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "TEAM",
-"sig": "2026-10-29",
-"entry_d": "2026-10-30",
-"exit_d": "2026-11-02",
-"days": 2,
-"entry": 202.5,
-"stop": 188.33,
-"exit": 188.33,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "TWLO",
-"sig": "2026-10-29",
-"entry_d": "2026-10-30",
-"exit_d": "2026-11-10",
-"days": 8,
-"entry": 186.59,
-"stop": 173.53,
-"exit": 214.21,
-"why": "çıkış",
-"pct": 14.8,
-"r": 2.11,
-"pnl": 145.03,
-"pos": 1000.0
-},
-{
-"sym": "U",
-"sig": "2026-10-29",
-"entry_d": "2026-10-30",
-"exit_d": "2026-11-03",
-"days": 3,
-"entry": 37.76,
-"stop": 35.12,
-"exit": 40.48,
-"why": "çıkış",
-"pct": 7.2,
-"r": 1.03,
-"pnl": 69.03,
-"pos": 1000.0
-},
-{
-"sym": "VLO",
-"sig": "2026-10-29",
-"entry_d": "2026-10-30",
-"exit_d": "2026-10-30",
-"days": 1,
-"entry": 387.1,
-"stop": 360.0,
-"exit": 399.66,
-"why": "çıkış",
-"pct": 3.24,
-"r": 0.46,
-"pnl": 29.45,
-"pos": 1000.0
-},
-{
-"sym": "ANET",
-"sig": "2026-10-30",
-"entry_d": "2026-11-02",
-"exit_d": "2026-11-04",
-"days": 3,
-"entry": 170.6,
-"stop": 158.66,
-"exit": 178.48,
-"why": "çıkış",
-"pct": 4.62,
-"r": 0.66,
-"pnl": 43.19,
-"pos": 1000.0
-},
-{
-"sym": "BAX",
-"sig": "2026-10-30",
-"entry_d": "2026-11-02",
-"exit_d": "2026-11-03",
-"days": 2,
-"entry": 23.34,
-"stop": 21.71,
-"exit": 25.49,
-"why": "çıkış",
-"pct": 9.21,
-"r": 1.32,
-"pnl": 89.12,
-"pos": 1000.0
-},
-{
-"sym": "BB",
-"sig": "2026-10-30",
-"entry_d": "2026-11-02",
-"exit_d": "2026-11-04",
-"days": 3,
-"entry": 8.45,
-"stop": 7.86,
-"exit": 8.76,
-"why": "çıkış",
-"pct": 3.67,
-"r": 0.52,
-"pnl": 33.69,
-"pos": 1000.0
-},
-{
-"sym": "CSCO",
-"sig": "2026-10-30",
-"entry_d": "2026-11-02",
-"exit_d": "2026-11-05",
-"days": 4,
-"entry": 105.42,
-"stop": 98.04,
-"exit": 98.04,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "DDOG",
-"sig": "2026-10-30",
-"entry_d": "2026-11-02",
-"exit_d": "2026-11-02",
-"days": 1,
-"entry": 235.51,
-"stop": 219.02,
-"exit": 219.02,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "DELL",
-"sig": "2026-10-30",
-"entry_d": "2026-11-02",
-"exit_d": "2026-11-02",
-"days": 1,
-"entry": 423.0,
-"stop": 393.39,
-"exit": 393.39,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "HPE",
-"sig": "2026-10-30",
-"entry_d": "2026-11-02",
-"exit_d": "2026-11-02",
-"days": 1,
-"entry": 55.5,
-"stop": 51.62,
-"exit": 51.62,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "ILMN",
-"sig": "2026-10-30",
-"entry_d": "2026-11-02",
-"exit_d": "2026-11-05",
-"days": 4,
-"entry": 236.01,
-"stop": 219.49,
-"exit": 219.49,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "MDB",
-"sig": "2026-10-30",
-"entry_d": "2026-11-02",
-"exit_d": "2026-11-03",
-"days": 2,
-"entry": 351.55,
-"stop": 326.94,
-"exit": 326.94,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "MRVL",
-"sig": "2026-10-30",
-"entry_d": "2026-11-02",
-"exit_d": "2026-11-02",
-"days": 1,
-"entry": 191.56,
-"stop": 178.15,
-"exit": 178.15,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "NET",
-"sig": "2026-10-30",
-"entry_d": "2026-11-02",
-"exit_d": "2026-11-04",
-"days": 3,
-"entry": 282.27,
-"stop": 262.51,
-"exit": 262.51,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "NTAP",
-"sig": "2026-10-30",
-"entry_d": "2026-11-02",
-"exit_d": "2026-11-02",
-"days": 1,
-"entry": 200.45,
-"stop": 186.42,
-"exit": 186.42,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "NVDA",
-"sig": "2026-10-30",
-"entry_d": "2026-11-02",
-"exit_d": "2026-11-05",
-"days": 4,
-"entry": 207.53,
-"stop": 193.0,
-"exit": 193.0,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "PLTR",
-"sig": "2026-10-30",
-"entry_d": "2026-11-02",
-"exit_d": "2026-11-03",
-"days": 2,
-"entry": 186.52,
-"stop": 173.46,
-"exit": 168.18,
-"why": "stop",
-"pct": -9.83,
-"r": -1.4,
-"pnl": -101.33,
-"pos": 1000.0
-},
-{
-"sym": "RMD",
-"sig": "2026-10-30",
-"entry_d": "2026-11-02",
-"exit_d": "2026-11-04",
-"days": 3,
-"entry": 231.27,
-"stop": 215.08,
-"exit": 240.51,
-"why": "çıkış",
-"pct": 4.0,
-"r": 0.57,
-"pnl": 36.95,
-"pos": 1000.0
-},
-{
-"sym": "SHOP",
-"sig": "2026-10-30",
-"entry_d": "2026-11-02",
-"exit_d": "2026-11-03",
-"days": 2,
-"entry": 158.29,
-"stop": 147.21,
-"exit": 136.43,
-"why": "stop",
-"pct": -13.81,
-"r": -1.97,
-"pnl": -141.07,
-"pos": 1000.0
-},
-{
-"sym": "SLS",
-"sig": "2026-10-30",
-"entry_d": "2026-11-02",
-"exit_d": "2026-11-02",
-"days": 1,
-"entry": 9.71,
-"stop": 9.03,
-"exit": 9.03,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "SNOW",
-"sig": "2026-10-30",
-"entry_d": "2026-11-02",
-"exit_d": "2026-11-03",
-"days": 2,
-"entry": 306.0,
-"stop": 284.58,
-"exit": 284.58,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "SONO",
-"sig": "2026-10-30",
-"entry_d": "2026-11-02",
-"exit_d": "2026-11-04",
-"days": 3,
-"entry": 16.39,
-"stop": 15.24,
-"exit": 16.77,
-"why": "çıkış",
-"pct": 2.32,
-"r": 0.33,
-"pnl": 20.18,
-"pos": 1000.0
-},
-{
-"sym": "TSM",
-"sig": "2026-10-30",
-"entry_d": "2026-11-02",
-"exit_d": "2026-11-05",
-"days": 4,
-"entry": 412.52,
-"stop": 383.64,
-"exit": 379.75,
-"why": "stop",
-"pct": -7.94,
-"r": -1.13,
-"pnl": -82.44,
-"pos": 1000.0
-},
-{
-"sym": "ZBRA",
-"sig": "2026-10-30",
-"entry_d": "2026-11-02",
-"exit_d": "2026-11-03",
-"days": 2,
-"entry": 363.12,
-"stop": 337.7,
-"exit": 311.62,
-"why": "stop",
-"pct": -14.18,
-"r": -2.03,
-"pnl": -144.83,
-"pos": 1000.0
-},
-{
-"sym": "ZETA",
-"sig": "2026-10-30",
-"entry_d": "2026-11-02",
-"exit_d": "2026-11-04",
-"days": 3,
-"entry": 31.17,
-"stop": 28.99,
-"exit": 31.78,
-"why": "çıkış",
-"pct": 1.96,
-"r": 0.28,
-"pnl": 16.57,
-"pos": 1000.0
-},
-{
-"sym": "ABCL",
-"sig": "2026-11-02",
-"entry_d": "2026-11-03",
-"exit_d": "2026-11-04",
-"days": 2,
-"entry": 11.32,
-"stop": 10.53,
-"exit": 12.28,
-"why": "çıkış",
-"pct": 8.48,
-"r": 1.21,
-"pnl": 81.81,
-"pos": 1000.0
-},
-{
-"sym": "AMD",
-"sig": "2026-11-02",
-"entry_d": "2026-11-03",
-"exit_d": "2026-11-05",
-"days": 3,
-"entry": 479.99,
-"stop": 446.39,
-"exit": 446.39,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "AZTA",
-"sig": "2026-11-02",
-"entry_d": "2026-11-03",
-"exit_d": "2026-11-04",
-"days": 2,
-"entry": 35.66,
-"stop": 33.16,
-"exit": 39.14,
-"why": "çıkış",
-"pct": 9.76,
-"r": 1.39,
-"pnl": 94.59,
-"pos": 1000.0
-},
-{
-"sym": "BRKR",
-"sig": "2026-11-02",
-"entry_d": "2026-11-03",
-"exit_d": "2026-11-04",
-"days": 2,
-"entry": 57.07,
-"stop": 53.08,
-"exit": 63.79,
-"why": "çıkış",
-"pct": 11.78,
-"r": 1.68,
-"pnl": 114.75,
-"pos": 1000.0
-},
-{
-"sym": "CHKP",
-"sig": "2026-11-02",
-"entry_d": "2026-11-03",
-"exit_d": "2026-11-04",
-"days": 2,
-"entry": 141.28,
-"stop": 131.39,
-"exit": 147.41,
-"why": "çıkış",
-"pct": 4.34,
-"r": 0.62,
-"pnl": 40.39,
-"pos": 1000.0
-},
-{
-"sym": "CRWD",
-"sig": "2026-11-02",
-"entry_d": "2026-11-03",
-"exit_d": "2026-11-05",
-"days": 3,
-"entry": 244.18,
-"stop": 227.08,
-"exit": 227.08,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "IQV",
-"sig": "2026-11-02",
-"entry_d": "2026-11-03",
-"exit_d": "2026-11-05",
-"days": 3,
-"entry": 255.65,
-"stop": 237.75,
-"exit": 264.88,
-"why": "çıkış",
-"pct": 3.61,
-"r": 0.52,
-"pnl": 33.1,
-"pos": 1000.0
-},
-{
-"sym": "MU",
-"sig": "2026-11-02",
-"entry_d": "2026-11-03",
-"exit_d": "2026-11-04",
-"days": 2,
-"entry": 859.93,
-"stop": 799.73,
-"exit": 799.73,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "OKTA",
-"sig": "2026-11-02",
-"entry_d": "2026-11-03",
-"exit_d": "2026-11-05",
-"days": 3,
-"entry": 183.75,
-"stop": 170.89,
-"exit": 170.89,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "P",
-"sig": "2026-11-02",
-"entry_d": "2026-11-03",
-"exit_d": "2026-11-05",
-"days": 3,
-"entry": 117.33,
-"stop": 109.12,
-"exit": 104.81,
-"why": "stop",
-"pct": -10.67,
-"r": -1.52,
-"pnl": -109.71,
-"pos": 1000.0
-},
-{
-"sym": "PANW",
-"sig": "2026-11-02",
-"entry_d": "2026-11-03",
-"exit_d": "2026-11-05",
-"days": 3,
-"entry": 351.37,
-"stop": 326.77,
-"exit": 326.77,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "RVTY",
-"sig": "2026-11-02",
-"entry_d": "2026-11-03",
-"exit_d": "2026-11-03",
-"days": 1,
-"entry": 163.01,
-"stop": 151.6,
-"exit": 163.48,
-"why": "çıkış",
-"pct": 0.29,
-"r": 0.04,
-"pnl": -0.12,
-"pos": 1000.0
-},
-{
-"sym": "S",
-"sig": "2026-11-02",
-"entry_d": "2026-11-03",
-"exit_d": "2026-11-05",
-"days": 3,
-"entry": 23.14,
-"stop": 21.52,
-"exit": 21.52,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "SAIL",
-"sig": "2026-11-02",
-"entry_d": "2026-11-03",
-"exit_d": "2026-11-06",
-"days": 4,
-"entry": 18.81,
-"stop": 17.49,
-"exit": 19.21,
-"why": "çıkış",
-"pct": 2.15,
-"r": 0.31,
-"pnl": 18.54,
-"pos": 1000.0
-},
-{
-"sym": "VG",
-"sig": "2026-11-02",
-"entry_d": "2026-11-03",
-"exit_d": "2026-11-04",
-"days": 2,
-"entry": 12.75,
-"stop": 11.86,
-"exit": 11.86,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "ADPT",
-"sig": "2026-11-02",
-"entry_d": "2026-11-03",
-"exit_d": "2026-11-04",
-"days": 2,
-"entry": 25.46,
-"stop": 23.68,
-"exit": 26.71,
-"why": "çıkış",
-"pct": 4.91,
-"r": 0.7,
-"pnl": 46.1,
-"pos": 1000.0
-},
-{
-"sym": "AAPL",
-"sig": "2026-11-03",
-"entry_d": "2026-11-04",
-"exit_d": "2026-11-04",
-"days": 1,
-"entry": 341.57,
-"stop": 317.66,
-"exit": 349.51,
-"why": "çıkış",
-"pct": 2.32,
-"r": 0.33,
-"pnl": 20.25,
-"pos": 1000.0
-},
-{
-"sym": "DVN",
-"sig": "2026-11-03",
-"entry_d": "2026-11-04",
-"exit_d": "2026-11-05",
-"days": 2,
-"entry": 46.8,
-"stop": 43.52,
-"exit": 43.52,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "EWTX",
-"sig": "2026-11-03",
-"entry_d": "2026-11-04",
-"exit_d": "2026-11-05",
-"days": 2,
-"entry": 38.96,
-"stop": 36.23,
-"exit": 38.87,
-"why": "çıkış",
-"pct": -0.23,
-"r": -0.03,
-"pnl": -5.31,
-"pos": 1000.0
-},
-{
-"sym": "APA",
-"sig": "2026-11-04",
-"entry_d": "2026-11-05",
-"exit_d": "2026-11-10",
-"days": 4,
-"entry": 45.31,
-"stop": 42.14,
-"exit": 45.12,
-"why": "çıkış",
-"pct": -0.42,
-"r": -0.06,
-"pnl": -7.19,
-"pos": 1000.0
-},
-{
-"sym": "CLF",
-"sig": "2026-11-04",
-"entry_d": "2026-11-05",
-"exit_d": "2026-11-05",
-"days": 1,
-"entry": 12.64,
-"stop": 11.76,
-"exit": 11.76,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "COP",
-"sig": "2026-11-04",
-"entry_d": "2026-11-05",
-"exit_d": "2026-11-11",
-"days": 5,
-"entry": 139.72,
-"stop": 129.94,
-"exit": 137.86,
-"why": "çıkış",
-"pct": -1.33,
-"r": -0.19,
-"pnl": -16.31,
-"pos": 1000.0
-},
-{
-"sym": "CVX",
-"sig": "2026-11-04",
-"entry_d": "2026-11-05",
-"exit_d": "2026-11-11",
-"days": 5,
-"entry": 220.01,
-"stop": 204.61,
-"exit": 213.28,
-"why": "çıkış",
-"pct": -3.06,
-"r": -0.44,
-"pnl": -33.59,
-"pos": 1000.0
-},
-{
-"sym": "EOG",
-"sig": "2026-11-04",
-"entry_d": "2026-11-05",
-"exit_d": "2026-11-10",
-"days": 4,
-"entry": 148.31,
-"stop": 137.93,
-"exit": 151.51,
-"why": "çıkış",
-"pct": 2.16,
-"r": 0.31,
-"pnl": 18.58,
-"pos": 1000.0
-},
-{
-"sym": "MPC",
-"sig": "2026-11-04",
-"entry_d": "2026-11-05",
-"exit_d": "2026-11-10",
-"days": 4,
-"entry": 393.16,
-"stop": 365.64,
-"exit": 389.55,
-"why": "çıkış",
-"pct": -0.92,
-"r": -0.13,
-"pnl": -12.18,
-"pos": 1000.0
-},
-{
-"sym": "OXY",
-"sig": "2026-11-04",
-"entry_d": "2026-11-05",
-"exit_d": "2026-11-10",
-"days": 4,
-"entry": 58.12,
-"stop": 54.05,
-"exit": 54.05,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "PSX",
-"sig": "2026-11-04",
-"entry_d": "2026-11-05",
-"exit_d": "2026-11-06",
-"days": 2,
-"entry": 261.5,
-"stop": 243.2,
-"exit": 243.2,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "XOM",
-"sig": "2026-11-04",
-"entry_d": "2026-11-05",
-"exit_d": "2026-11-11",
-"days": 5,
-"entry": 171.06,
-"stop": 159.09,
-"exit": 166.71,
-"why": "çıkış",
-"pct": -2.54,
-"r": -0.36,
-"pnl": -28.43,
-"pos": 1000.0
-},
-{
-"sym": "EXPD",
-"sig": "2026-11-05",
-"entry_d": "2026-11-06",
-"exit_d": "2026-11-11",
-"days": 4,
-"entry": 188.66,
-"stop": 175.45,
-"exit": 194.59,
-"why": "çıkış",
-"pct": 3.14,
-"r": 0.45,
-"pnl": 28.43,
-"pos": 1000.0
-},
-{
-"sym": "FROG",
-"sig": "2026-11-05",
-"entry_d": "2026-11-06",
-"exit_d": "2026-11-06",
-"days": 1,
-"entry": 94.99,
-"stop": 88.34,
-"exit": 100.98,
-"why": "çıkış",
-"pct": 6.31,
-"r": 0.9,
-"pnl": 60.06,
-"pos": 1000.0
-},
-{
-"sym": "HPE",
-"sig": "2026-11-05",
-"entry_d": "2026-11-06",
-"exit_d": "2026-11-06",
-"days": 1,
-"entry": 47.34,
-"stop": 44.03,
-"exit": 44.03,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "IEX",
-"sig": "2026-11-05",
-"entry_d": "2026-11-06",
-"exit_d": "2026-11-09",
-"days": 2,
-"entry": 223.82,
-"stop": 208.15,
-"exit": 235.93,
-"why": "çıkış",
-"pct": 5.41,
-"r": 0.77,
-"pnl": 51.11,
-"pos": 1000.0
-},
-{
-"sym": "IFF",
-"sig": "2026-11-05",
-"entry_d": "2026-11-06",
-"exit_d": "2026-11-19",
-"days": 10,
-"entry": 83.83,
-"stop": 77.96,
-"exit": 78.61,
-"why": "süre",
-"pct": -6.23,
-"r": -0.89,
-"pnl": -65.27,
-"pos": 1000.0
-},
-{
-"sym": "KNTK",
-"sig": "2026-11-05",
-"entry_d": "2026-11-06",
-"exit_d": "2026-11-10",
-"days": 3,
-"entry": 48.83,
-"stop": 45.41,
-"exit": 52.08,
-"why": "çıkış",
-"pct": 6.66,
-"r": 0.95,
-"pnl": 63.56,
-"pos": 1000.0
-},
-{
-"sym": "LNG",
-"sig": "2026-11-05",
-"entry_d": "2026-11-06",
-"exit_d": "2026-11-10",
-"days": 3,
-"entry": 278.3,
-"stop": 258.82,
-"exit": 293.49,
-"why": "çıkış",
-"pct": 5.46,
-"r": 0.78,
-"pnl": 51.58,
-"pos": 1000.0
-},
-{
-"sym": "NDSN",
-"sig": "2026-11-05",
-"entry_d": "2026-11-06",
-"exit_d": "2026-11-09",
-"days": 2,
-"entry": 311.5,
-"stop": 289.69,
-"exit": 323.84,
-"why": "çıkış",
-"pct": 3.96,
-"r": 0.57,
-"pnl": 36.61,
-"pos": 1000.0
-},
-{
-"sym": "NTAP",
-"sig": "2026-11-05",
-"entry_d": "2026-11-06",
-"exit_d": "2026-11-10",
-"days": 3,
-"entry": 174.99,
-"stop": 162.74,
-"exit": 175.99,
-"why": "çıkış",
-"pct": 0.57,
-"r": 0.08,
-"pnl": 2.71,
-"pos": 1000.0
-},
-{
-"sym": "NUE",
-"sig": "2026-11-05",
-"entry_d": "2026-11-06",
-"exit_d": "2026-11-10",
-"days": 3,
-"entry": 248.69,
-"stop": 231.28,
-"exit": 256.47,
-"why": "çıkış",
-"pct": 3.13,
-"r": 0.45,
-"pnl": 28.28,
-"pos": 1000.0
-},
-{
-"sym": "PLTR",
-"sig": "2026-11-05",
-"entry_d": "2026-11-06",
-"exit_d": "2026-11-09",
-"days": 2,
-"entry": 158.68,
-"stop": 147.57,
-"exit": 169.2,
-"why": "çıkış",
-"pct": 6.63,
-"r": 0.95,
-"pnl": 63.3,
-"pos": 1000.0
-},
-{
-"sym": "SNOW",
-"sig": "2026-11-05",
-"entry_d": "2026-11-06",
-"exit_d": "2026-11-09",
-"days": 2,
-"entry": 280.0,
-"stop": 260.4,
-"exit": 291.14,
-"why": "çıkış",
-"pct": 3.98,
-"r": 0.57,
-"pnl": 36.79,
-"pos": 1000.0
-},
-{
-"sym": "TRGP",
-"sig": "2026-11-05",
-"entry_d": "2026-11-06",
-"exit_d": "2026-11-10",
-"days": 3,
-"entry": 273.06,
-"stop": 253.95,
-"exit": 281.32,
-"why": "çıkış",
-"pct": 3.02,
-"r": 0.43,
-"pnl": 27.25,
-"pos": 1000.0
-},
-{
-"sym": "TXN",
-"sig": "2026-11-05",
-"entry_d": "2026-11-06",
-"exit_d": "2026-11-09",
-"days": 2,
-"entry": 282.78,
-"stop": 262.99,
-"exit": 295.73,
-"why": "çıkış",
-"pct": 4.58,
-"r": 0.65,
-"pnl": 42.8,
-"pos": 1000.0
-},
-{
-"sym": "VLO",
-"sig": "2026-11-05",
-"entry_d": "2026-11-06",
-"exit_d": "2026-11-11",
-"days": 4,
-"entry": 353.23,
-"stop": 328.5,
-"exit": 363.71,
-"why": "çıkış",
-"pct": 2.97,
-"r": 0.42,
-"pnl": 26.67,
-"pos": 1000.0
-},
-{
-"sym": "ZBRA",
-"sig": "2026-11-05",
-"entry_d": "2026-11-06",
-"exit_d": "2026-11-09",
-"days": 2,
-"entry": 324.08,
-"stop": 301.39,
-"exit": 326.71,
-"why": "çıkış",
-"pct": 0.81,
-"r": 0.12,
-"pnl": 5.12,
-"pos": 1000.0
-},
-{
-"sym": "ZS",
-"sig": "2026-11-05",
-"entry_d": "2026-11-06",
-"exit_d": "2026-11-10",
-"days": 3,
-"entry": 209.53,
-"stop": 194.86,
-"exit": 194.86,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "AIG",
-"sig": "2026-11-06",
-"entry_d": "2026-11-09",
-"exit_d": "2026-11-10",
-"days": 2,
-"entry": 77.99,
-"stop": 72.53,
-"exit": 82.32,
-"why": "çıkış",
-"pct": 5.55,
-"r": 0.79,
-"pnl": 52.52,
-"pos": 1000.0
-},
-{
-"sym": "CRM",
-"sig": "2026-11-06",
-"entry_d": "2026-11-09",
-"exit_d": "2026-11-11",
-"days": 3,
-"entry": 214.75,
-"stop": 199.72,
-"exit": 218.01,
-"why": "çıkış",
-"pct": 1.52,
-"r": 0.22,
-"pnl": 12.18,
-"pos": 1000.0
-},
-{
-"sym": "IT",
-"sig": "2026-11-06",
-"entry_d": "2026-11-09",
-"exit_d": "2026-11-11",
-"days": 3,
-"entry": 190.11,
-"stop": 176.8,
-"exit": 193.0,
-"why": "çıkış",
-"pct": 1.52,
-"r": 0.22,
-"pnl": 12.2,
-"pos": 1000.0
-},
-{
-"sym": "NSC",
-"sig": "2026-11-06",
-"entry_d": "2026-11-09",
-"exit_d": "2026-11-11",
-"days": 3,
-"entry": 322.8,
-"stop": 300.2,
-"exit": 330.59,
-"why": "çıkış",
-"pct": 2.41,
-"r": 0.34,
-"pnl": 21.13,
-"pos": 1000.0
-},
-{
-"sym": "TEAM",
-"sig": "2026-11-06",
-"entry_d": "2026-11-09",
-"exit_d": "2026-11-17",
-"days": 7,
-"entry": 151.65,
-"stop": 141.03,
-"exit": 141.03,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "WDAY",
-"sig": "2026-11-09",
-"entry_d": "2026-11-10",
-"exit_d": "2026-11-13",
-"days": 4,
-"entry": 189.08,
-"stop": 175.84,
-"exit": 196.45,
-"why": "çıkış",
-"pct": 3.9,
-"r": 0.56,
-"pnl": 35.98,
-"pos": 1000.0
-},
-{
-"sym": "PATH",
-"sig": "2026-11-10",
-"entry_d": "2026-11-11",
-"exit_d": "2026-11-11",
-"days": 1,
-"entry": 12.95,
-"stop": 12.04,
-"exit": 13.14,
-"why": "çıkış",
-"pct": 1.47,
-"r": 0.21,
-"pnl": 11.67,
-"pos": 1000.0
-},
-{
-"sym": "AMCR",
-"sig": "2026-11-12",
-"entry_d": "2026-11-13",
-"exit_d": "2026-11-23",
-"days": 7,
-"entry": 44.24,
-"stop": 41.14,
-"exit": 43.46,
-"why": "çıkış",
-"pct": -1.76,
-"r": -0.25,
-"pnl": -20.63,
-"pos": 1000.0
-},
-{
-"sym": "GPN",
-"sig": "2026-11-12",
-"entry_d": "2026-11-13",
-"exit_d": "2026-11-20",
-"days": 6,
-"entry": 88.41,
-"stop": 82.22,
-"exit": 91.83,
-"why": "çıkış",
-"pct": 3.87,
-"r": 0.55,
-"pnl": 35.68,
-"pos": 1000.0
-},
-{
-"sym": "NEM",
-"sig": "2026-11-12",
-"entry_d": "2026-11-13",
-"exit_d": "2026-11-18",
-"days": 4,
-"entry": 112.88,
-"stop": 104.98,
-"exit": 104.98,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "ZS",
-"sig": "2026-11-12",
-"entry_d": "2026-11-13",
-"exit_d": "2026-11-17",
-"days": 3,
-"entry": 197.24,
-"stop": 183.43,
-"exit": 183.43,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "BHVN",
-"sig": "2026-11-13",
-"entry_d": "2026-11-16",
-"exit_d": "2026-11-19",
-"days": 4,
-"entry": 13.7,
-"stop": 12.74,
-"exit": 13.65,
-"why": "çıkış",
-"pct": -0.36,
-"r": -0.05,
-"pnl": -6.65,
-"pos": 1000.0
-},
-{
-"sym": "DNA",
-"sig": "2026-11-13",
-"entry_d": "2026-11-16",
-"exit_d": "2026-11-16",
-"days": 1,
-"entry": 9.3,
-"stop": 8.65,
-"exit": 8.65,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "MRNA",
-"sig": "2026-11-13",
-"entry_d": "2026-11-16",
-"exit_d": "2026-11-18",
-"days": 3,
-"entry": 216.74,
-"stop": 201.57,
-"exit": 201.57,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "TEM",
-"sig": "2026-11-13",
-"entry_d": "2026-11-16",
-"exit_d": "2026-11-17",
-"days": 2,
-"entry": 69.05,
-"stop": 64.22,
-"exit": 64.22,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "VIR",
-"sig": "2026-11-13",
-"entry_d": "2026-11-16",
-"exit_d": "2026-11-17",
-"days": 2,
-"entry": 9.85,
-"stop": 9.16,
-"exit": 9.16,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "ABCL",
-"sig": "2026-11-16",
-"entry_d": "2026-11-17",
-"exit_d": "2026-11-19",
-"days": 3,
-"entry": 11.26,
-"stop": 10.47,
-"exit": 10.47,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "ANF",
-"sig": "2026-11-16",
-"entry_d": "2026-11-17",
-"exit_d": "2026-11-18",
-"days": 2,
-"entry": 146.15,
-"stop": 135.92,
-"exit": 147.01,
-"why": "çıkış",
-"pct": 0.59,
-"r": 0.08,
-"pnl": 2.88,
-"pos": 1000.0
-},
-{
-"sym": "CDNA",
-"sig": "2026-11-16",
-"entry_d": "2026-11-17",
-"exit_d": "2026-11-23",
-"days": 5,
-"entry": 74.26,
-"stop": 69.06,
-"exit": 75.75,
-"why": "çıkış",
-"pct": 2.01,
-"r": 0.29,
-"pnl": 17.06,
-"pos": 1000.0
-},
-{
-"sym": "CTSH",
-"sig": "2026-11-16",
-"entry_d": "2026-11-17",
-"exit_d": "2026-11-19",
-"days": 3,
-"entry": 61.91,
-"stop": 57.58,
-"exit": 57.4,
-"why": "stop",
-"pct": -7.28,
-"r": -1.04,
-"pnl": -75.85,
-"pos": 1000.0
-},
-{
-"sym": "GO",
-"sig": "2026-11-16",
-"entry_d": "2026-11-17",
-"exit_d": "2026-11-19",
-"days": 3,
-"entry": 12.35,
-"stop": 11.49,
-"exit": 11.49,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "ILMN",
-"sig": "2026-11-16",
-"entry_d": "2026-11-17",
-"exit_d": "2026-11-18",
-"days": 2,
-"entry": 199.73,
-"stop": 185.75,
-"exit": 210.01,
-"why": "çıkış",
-"pct": 5.15,
-"r": 0.74,
-"pnl": 48.47,
-"pos": 1000.0
-},
-{
-"sym": "PLTR",
-"sig": "2026-11-16",
-"entry_d": "2026-11-17",
-"exit_d": "2026-11-20",
-"days": 4,
-"entry": 160.15,
-"stop": 148.94,
-"exit": 148.94,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "RBRK",
-"sig": "2026-11-16",
-"entry_d": "2026-11-17",
-"exit_d": "2026-11-17",
-"days": 1,
-"entry": 107.09,
-"stop": 99.59,
-"exit": 99.59,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "RVTY",
-"sig": "2026-11-16",
-"entry_d": "2026-11-17",
-"exit_d": "2026-11-18",
-"days": 2,
-"entry": 149.22,
-"stop": 138.77,
-"exit": 152.43,
-"why": "çıkış",
-"pct": 2.15,
-"r": 0.31,
-"pnl": 18.51,
-"pos": 1000.0
-},
-{
-"sym": "SDGR",
-"sig": "2026-11-16",
-"entry_d": "2026-11-17",
-"exit_d": "2026-11-17",
-"days": 1,
-"entry": 27.52,
-"stop": 25.59,
-"exit": 25.59,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "SNOW",
-"sig": "2026-11-16",
-"entry_d": "2026-11-17",
-"exit_d": "2026-11-20",
-"days": 4,
-"entry": 279.3,
-"stop": 259.75,
-"exit": 259.75,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "SNPS",
-"sig": "2026-11-16",
-"entry_d": "2026-11-17",
-"exit_d": "2026-11-20",
-"days": 4,
-"entry": 441.31,
-"stop": 410.42,
-"exit": 410.42,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "TWLO",
-"sig": "2026-11-16",
-"entry_d": "2026-11-17",
-"exit_d": "2026-11-19",
-"days": 3,
-"entry": 200.55,
-"stop": 186.51,
-"exit": 186.51,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "ACN",
-"sig": "2026-11-17",
-"entry_d": "2026-11-18",
-"exit_d": "2026-11-19",
-"days": 2,
-"entry": 236.83,
-"stop": 220.25,
-"exit": 220.25,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "AVPT",
-"sig": "2026-11-17",
-"entry_d": "2026-11-18",
-"exit_d": "2026-11-18",
-"days": 1,
-"entry": 15.84,
-"stop": 14.73,
-"exit": 16.39,
-"why": "çıkış",
-"pct": 3.47,
-"r": 0.5,
-"pnl": 31.72,
-"pos": 1000.0
-},
-{
-"sym": "BB",
-"sig": "2026-11-17",
-"entry_d": "2026-11-18",
-"exit_d": "2026-11-23",
-"days": 4,
-"entry": 8.19,
-"stop": 7.62,
-"exit": 8.37,
-"why": "çıkış",
-"pct": 2.2,
-"r": 0.31,
-"pnl": 18.98,
-"pos": 1000.0
-},
-{
-"sym": "CCI",
-"sig": "2026-11-17",
-"entry_d": "2026-11-18",
-"exit_d": "2026-11-24",
-"days": 5,
-"entry": 83.49,
-"stop": 77.65,
-"exit": 82.71,
-"why": "çıkış",
-"pct": -0.93,
-"r": -0.13,
-"pnl": -12.34,
-"pos": 1000.0
-},
-{
-"sym": "CLF",
-"sig": "2026-11-17",
-"entry_d": "2026-11-18",
-"exit_d": "2026-11-20",
-"days": 3,
-"entry": 11.76,
-"stop": 10.94,
-"exit": 10.94,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "CRWD",
-"sig": "2026-11-17",
-"entry_d": "2026-11-18",
-"exit_d": "2026-11-18",
-"days": 1,
-"entry": 223.8,
-"stop": 208.13,
-"exit": 237.03,
-"why": "çıkış",
-"pct": 5.91,
-"r": 0.84,
-"pnl": 56.12,
-"pos": 1000.0
-},
-{
-"sym": "EL",
-"sig": "2026-11-17",
-"entry_d": "2026-11-18",
-"exit_d": "2026-11-23",
-"days": 4,
-"entry": 104.12,
-"stop": 96.83,
-"exit": 103.75,
-"why": "çıkış",
-"pct": -0.36,
-"r": -0.05,
-"pnl": -6.55,
-"pos": 1000.0
-},
-{
-"sym": "GDDY",
-"sig": "2026-11-17",
-"entry_d": "2026-11-18",
-"exit_d": "2026-11-24",
-"days": 5,
-"entry": 106.21,
-"stop": 98.78,
-"exit": 102.28,
-"why": "çıkış",
-"pct": -3.7,
-"r": -0.53,
-"pnl": -40.0,
-"pos": 1000.0
-},
-{
-"sym": "GPC",
-"sig": "2026-11-17",
-"entry_d": "2026-11-18",
-"exit_d": "2026-11-18",
-"days": 1,
-"entry": 120.12,
-"stop": 111.71,
-"exit": 123.64,
-"why": "çıkış",
-"pct": 2.93,
-"r": 0.42,
-"pnl": 26.3,
-"pos": 1000.0
-},
-{
-"sym": "ISRG",
-"sig": "2026-11-17",
-"entry_d": "2026-11-18",
-"exit_d": "2026-11-20",
-"days": 3,
-"entry": 430.2,
-"stop": 400.09,
-"exit": 400.09,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "IT",
-"sig": "2026-11-17",
-"entry_d": "2026-11-18",
-"exit_d": "2026-11-24",
-"days": 5,
-"entry": 182.16,
-"stop": 169.41,
-"exit": 180.08,
-"why": "çıkış",
-"pct": -1.14,
-"r": -0.16,
-"pnl": -14.42,
-"pos": 1000.0
-},
-{
-"sym": "JHX",
-"sig": "2026-11-17",
-"entry_d": "2026-11-18",
-"exit_d": "2026-11-23",
-"days": 4,
-"entry": 26.87,
-"stop": 24.99,
-"exit": 27.84,
-"why": "çıkış",
-"pct": 3.61,
-"r": 0.52,
-"pnl": 33.1,
-"pos": 1000.0
-},
-{
-"sym": "JPM",
-"sig": "2026-11-17",
-"entry_d": "2026-11-18",
-"exit_d": "2026-11-25",
-"days": 6,
-"entry": 327.52,
-"stop": 304.59,
-"exit": 316.74,
-"why": "çıkış",
-"pct": -3.29,
-"r": -0.47,
-"pnl": -35.91,
-"pos": 1000.0
-},
-{
-"sym": "MCO",
-"sig": "2026-11-17",
-"entry_d": "2026-11-18",
-"exit_d": "2026-11-23",
-"days": 4,
-"entry": 480.84,
-"stop": 447.18,
-"exit": 480.59,
-"why": "çıkış",
-"pct": -0.05,
-"r": -0.01,
-"pnl": -3.52,
-"pos": 1000.0
-},
-{
-"sym": "MSFT",
-"sig": "2026-11-17",
-"entry_d": "2026-11-18",
-"exit_d": "2026-11-24",
-"days": 5,
-"entry": 505.5,
-"stop": 470.12,
-"exit": 496.13,
-"why": "çıkış",
-"pct": -1.85,
-"r": -0.26,
-"pnl": -21.54,
-"pos": 1000.0
-},
-{
-"sym": "NET",
-"sig": "2026-11-17",
-"entry_d": "2026-11-18",
-"exit_d": "2026-11-18",
-"days": 1,
-"entry": 290.05,
-"stop": 269.75,
-"exit": 300.91,
-"why": "çıkış",
-"pct": 3.74,
-"r": 0.53,
-"pnl": 34.44,
-"pos": 1000.0
-},
-{
-"sym": "OKTA",
-"sig": "2026-11-17",
-"entry_d": "2026-11-18",
-"exit_d": "2026-11-18",
-"days": 1,
-"entry": 177.92,
-"stop": 165.47,
-"exit": 195.61,
-"why": "çıkış",
-"pct": 9.94,
-"r": 1.42,
-"pnl": 96.43,
-"pos": 1000.0
-},
-{
-"sym": "PANW",
-"sig": "2026-11-17",
-"entry_d": "2026-11-18",
-"exit_d": "2026-11-18",
-"days": 1,
-"entry": 313.75,
-"stop": 291.79,
-"exit": 339.92,
-"why": "çıkış",
-"pct": 8.34,
-"r": 1.19,
-"pnl": 80.41,
-"pos": 1000.0
-},
-{
-"sym": "PATH",
-"sig": "2026-11-17",
-"entry_d": "2026-11-18",
-"exit_d": "2026-11-19",
-"days": 2,
-"entry": 12.32,
-"stop": 11.46,
-"exit": 11.46,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "PFE",
-"sig": "2026-11-17",
-"entry_d": "2026-11-18",
-"exit_d": "2026-11-24",
-"days": 5,
-"entry": 28.06,
-"stop": 26.1,
-"exit": 28.46,
-"why": "çıkış",
-"pct": 1.43,
-"r": 0.2,
-"pnl": 11.26,
-"pos": 1000.0
-},
-{
-"sym": "S",
-"sig": "2026-11-17",
-"entry_d": "2026-11-18",
-"exit_d": "2026-11-18",
-"days": 1,
-"entry": 21.73,
-"stop": 20.21,
-"exit": 23.34,
-"why": "çıkış",
-"pct": 7.41,
-"r": 1.06,
-"pnl": 71.09,
-"pos": 1000.0
-},
-{
-"sym": "SHOP",
-"sig": "2026-11-17",
-"entry_d": "2026-11-18",
-"exit_d": "2026-11-19",
-"days": 2,
-"entry": 142.32,
-"stop": 132.36,
-"exit": 132.36,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "SYRE",
-"sig": "2026-11-17",
-"entry_d": "2026-11-18",
-"exit_d": "2026-11-18",
-"days": 1,
-"entry": 93.61,
-"stop": 87.06,
-"exit": 101.46,
-"why": "çıkış",
-"pct": 8.39,
-"r": 1.2,
-"pnl": 80.86,
-"pos": 1000.0
-},
-{
-"sym": "TENB",
-"sig": "2026-11-17",
-"entry_d": "2026-11-18",
-"exit_d": "2026-11-18",
-"days": 1,
-"entry": 39.05,
-"stop": 36.32,
-"exit": 44.68,
-"why": "çıkış",
-"pct": 14.42,
-"r": 2.06,
-"pnl": 141.17,
-"pos": 1000.0
-},
-{
-"sym": "W",
-"sig": "2026-11-17",
-"entry_d": "2026-11-18",
-"exit_d": "2026-11-20",
-"days": 3,
-"entry": 105.58,
-"stop": 98.19,
-"exit": 98.19,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "CI",
-"sig": "2026-11-18",
-"entry_d": "2026-11-19",
-"exit_d": "2026-11-24",
-"days": 4,
-"entry": 284.22,
-"stop": 264.32,
-"exit": 275.0,
-"why": "çıkış",
-"pct": -3.24,
-"r": -0.46,
-"pnl": -35.44,
-"pos": 1000.0
-},
-{
-"sym": "COP",
-"sig": "2026-11-18",
-"entry_d": "2026-11-19",
-"exit_d": "2026-11-24",
-"days": 4,
-"entry": 135.25,
-"stop": 125.78,
-"exit": 134.64,
-"why": "çıkış",
-"pct": -0.45,
-"r": -0.06,
-"pnl": -7.51,
-"pos": 1000.0
-},
-{
-"sym": "CVX",
-"sig": "2026-11-18",
-"entry_d": "2026-11-19",
-"exit_d": "2026-11-24",
-"days": 4,
-"entry": 207.48,
-"stop": 192.96,
-"exit": 208.73,
-"why": "çıkış",
-"pct": 0.6,
-"r": 0.09,
-"pnl": 3.02,
-"pos": 1000.0
-},
-{
-"sym": "ELV",
-"sig": "2026-11-18",
-"entry_d": "2026-11-19",
-"exit_d": "2026-11-25",
-"days": 5,
-"entry": 402.23,
-"stop": 374.07,
-"exit": 389.7,
-"why": "çıkış",
-"pct": -3.12,
-"r": -0.45,
-"pnl": -34.15,
-"pos": 1000.0
-},
-{
-"sym": "ELVN",
-"sig": "2026-11-18",
-"entry_d": "2026-11-19",
-"exit_d": "2026-11-20",
-"days": 2,
-"entry": 45.17,
-"stop": 42.01,
-"exit": 46.53,
-"why": "çıkış",
-"pct": 3.01,
-"r": 0.43,
-"pnl": 27.11,
-"pos": 1000.0
-},
-{
-"sym": "EOG",
-"sig": "2026-11-18",
-"entry_d": "2026-11-19",
-"exit_d": "2026-11-25",
-"days": 5,
-"entry": 152.15,
-"stop": 141.5,
-"exit": 148.31,
-"why": "çıkış",
-"pct": -2.52,
-"r": -0.36,
-"pnl": -28.24,
-"pos": 1000.0
-},
-{
-"sym": "HPE",
-"sig": "2026-11-18",
-"entry_d": "2026-11-19",
-"exit_d": "2026-11-20",
-"days": 2,
-"entry": 47.03,
-"stop": 43.74,
-"exit": 43.74,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "HUM",
-"sig": "2026-11-18",
-"entry_d": "2026-11-19",
-"exit_d": "2026-11-24",
-"days": 4,
-"entry": 392.72,
-"stop": 365.23,
-"exit": 402.72,
-"why": "çıkış",
-"pct": 2.55,
-"r": 0.36,
-"pnl": 22.46,
-"pos": 1000.0
-},
-{
-"sym": "MPC",
-"sig": "2026-11-18",
-"entry_d": "2026-11-19",
-"exit_d": "2026-11-24",
-"days": 4,
-"entry": 377.33,
-"stop": 350.92,
-"exit": 350.92,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "NTAP",
-"sig": "2026-11-18",
-"entry_d": "2026-11-19",
-"exit_d": "2026-11-20",
-"days": 2,
-"entry": 175.8,
-"stop": 163.49,
-"exit": 163.49,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "PSX",
-"sig": "2026-11-18",
-"entry_d": "2026-11-19",
-"exit_d": "2026-11-27",
-"days": 6,
-"entry": 246.11,
-"stop": 228.88,
-"exit": 242.12,
-"why": "çıkış",
-"pct": -1.62,
-"r": -0.23,
-"pnl": -19.21,
-"pos": 1000.0
-},
-{
-"sym": "RAL",
-"sig": "2026-11-18",
-"entry_d": "2026-11-19",
-"exit_d": "2026-11-20",
-"days": 2,
-"entry": 67.68,
-"stop": 62.94,
-"exit": 62.94,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "SWKS",
-"sig": "2026-11-18",
-"entry_d": "2026-11-19",
-"exit_d": "2026-11-20",
-"days": 2,
-"entry": 83.07,
-"stop": 77.26,
-"exit": 77.26,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "VLO",
-"sig": "2026-11-18",
-"entry_d": "2026-11-19",
-"exit_d": "2026-11-25",
-"days": 5,
-"entry": 342.09,
-"stop": 318.14,
-"exit": 317.76,
-"why": "stop",
-"pct": -7.11,
-"r": -1.02,
-"pnl": -74.12,
-"pos": 1000.0
-},
-{
-"sym": "WDAY",
-"sig": "2026-11-18",
-"entry_d": "2026-11-19",
-"exit_d": "2026-11-24",
-"days": 4,
-"entry": 176.78,
-"stop": 164.41,
-"exit": 179.23,
-"why": "çıkış",
-"pct": 1.39,
-"r": 0.2,
-"pnl": 10.86,
-"pos": 1000.0
-},
-{
-"sym": "XOM",
-"sig": "2026-11-18",
-"entry_d": "2026-11-19",
-"exit_d": "2026-11-27",
-"days": 6,
-"entry": 161.33,
-"stop": 150.04,
-"exit": 160.18,
-"why": "çıkış",
-"pct": -0.71,
-"r": -0.1,
-"pnl": -10.13,
-"pos": 1000.0
-},
-{
-"sym": "ABNB",
-"sig": "2026-11-19",
-"entry_d": "2026-11-20",
-"exit_d": "2026-11-27",
-"days": 5,
-"entry": 173.71,
-"stop": 161.55,
-"exit": 179.16,
-"why": "çıkış",
-"pct": 3.14,
-"r": 0.45,
-"pnl": 28.4,
-"pos": 1000.0
-},
-{
-"sym": "ADSK",
-"sig": "2026-11-19",
-"entry_d": "2026-11-20",
-"exit_d": "2026-11-23",
-"days": 2,
-"entry": 243.9,
-"stop": 226.83,
-"exit": 255.33,
-"why": "çıkış",
-"pct": 4.69,
-"r": 0.67,
-"pnl": 43.86,
-"pos": 1000.0
-},
-{
-"sym": "APA",
-"sig": "2026-11-19",
-"entry_d": "2026-11-20",
-"exit_d": "2026-11-24",
-"days": 3,
-"entry": 44.51,
-"stop": 41.39,
-"exit": 44.91,
-"why": "çıkış",
-"pct": 0.9,
-"r": 0.13,
-"pnl": 5.99,
-"pos": 1000.0
-},
-{
-"sym": "CNC",
-"sig": "2026-11-19",
-"entry_d": "2026-11-20",
-"exit_d": "2026-11-23",
-"days": 2,
-"entry": 67.0,
-"stop": 62.31,
-"exit": 62.31,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "FOX",
-"sig": "2026-11-19",
-"entry_d": "2026-11-20",
-"exit_d": "2026-11-24",
-"days": 3,
-"entry": 56.91,
-"stop": 52.93,
-"exit": 58.48,
-"why": "çıkış",
-"pct": 2.76,
-"r": 0.39,
-"pnl": 24.59,
-"pos": 1000.0
-},
-{
-"sym": "FOXA",
-"sig": "2026-11-19",
-"entry_d": "2026-11-20",
-"exit_d": "2026-11-24",
-"days": 3,
-"entry": 64.3,
-"stop": 59.8,
-"exit": 65.22,
-"why": "çıkış",
-"pct": 1.43,
-"r": 0.2,
-"pnl": 11.31,
-"pos": 1000.0
-},
-{
-"sym": "HNGE",
-"sig": "2026-11-19",
-"entry_d": "2026-11-20",
-"exit_d": "2026-11-25",
-"days": 4,
-"entry": 107.05,
-"stop": 99.56,
-"exit": 109.06,
-"why": "çıkış",
-"pct": 1.88,
-"r": 0.27,
-"pnl": 15.78,
-"pos": 1000.0
-},
-{
-"sym": "HPQ",
-"sig": "2026-11-19",
-"entry_d": "2026-11-20",
-"exit_d": "2026-11-23",
-"days": 2,
-"entry": 27.94,
-"stop": 25.98,
-"exit": 28.9,
-"why": "çıkış",
-"pct": 3.44,
-"r": 0.49,
-"pnl": 31.36,
-"pos": 1000.0
-},
-{
-"sym": "IEX",
-"sig": "2026-11-19",
-"entry_d": "2026-11-20",
-"exit_d": "2026-11-25",
-"days": 4,
-"entry": 226.89,
-"stop": 211.01,
-"exit": 225.25,
-"why": "çıkış",
-"pct": -0.72,
-"r": -0.1,
-"pnl": -10.23,
-"pos": 1000.0
-},
-{
-"sym": "LMT",
-"sig": "2026-11-19",
-"entry_d": "2026-11-20",
-"exit_d": "2026-11-24",
-"days": 3,
-"entry": 574.43,
-"stop": 534.22,
-"exit": 586.63,
-"why": "çıkış",
-"pct": 2.12,
-"r": 0.3,
-"pnl": 18.24,
-"pos": 1000.0
-},
-{
-"sym": "NUE",
-"sig": "2026-11-19",
-"entry_d": "2026-11-20",
-"exit_d": "2026-11-23",
-"days": 2,
-"entry": 245.0,
-"stop": 227.85,
-"exit": 248.15,
-"why": "çıkış",
-"pct": 1.29,
-"r": 0.18,
-"pnl": 9.86,
-"pos": 1000.0
-},
-{
-"sym": "PM",
-"sig": "2026-11-19",
-"entry_d": "2026-11-20",
-"exit_d": "2026-11-25",
-"days": 4,
-"entry": 190.73,
-"stop": 177.38,
-"exit": 184.32,
-"why": "çıkış",
-"pct": -3.36,
-"r": -0.48,
-"pnl": -36.61,
-"pos": 1000.0
-},
-{
-"sym": "PYPL",
-"sig": "2026-11-19",
-"entry_d": "2026-11-20",
-"exit_d": "2026-11-24",
-"days": 3,
-"entry": 53.49,
-"stop": 49.75,
-"exit": 56.17,
-"why": "çıkış",
-"pct": 5.01,
-"r": 0.72,
-"pnl": 47.1,
-"pos": 1000.0
-},
-{
-"sym": "TEAM",
-"sig": "2026-11-19",
-"entry_d": "2026-11-20",
-"exit_d": "2026-11-23",
-"days": 2,
-"entry": 131.08,
-"stop": 121.9,
-"exit": 139.58,
-"why": "çıkış",
-"pct": 6.48,
-"r": 0.93,
-"pnl": 61.85,
-"pos": 1000.0
-},
-{
-"sym": "TEM",
-"sig": "2026-11-19",
-"entry_d": "2026-11-20",
-"exit_d": "2026-11-20",
-"days": 1,
-"entry": 57.78,
-"stop": 53.74,
-"exit": 53.74,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "TXN",
-"sig": "2026-11-19",
-"entry_d": "2026-11-20",
-"exit_d": "2026-11-23",
-"days": 2,
-"entry": 281.12,
-"stop": 261.44,
-"exit": 291.19,
-"why": "çıkış",
-"pct": 3.58,
-"r": 0.51,
-"pnl": 32.82,
-"pos": 1000.0
-},
-{
-"sym": "URI",
-"sig": "2026-11-19",
-"entry_d": "2026-11-20",
-"exit_d": "2026-11-20",
-"days": 1,
-"entry": 1052.79,
-"stop": 979.09,
-"exit": 979.09,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "V",
-"sig": "2026-11-19",
-"entry_d": "2026-11-20",
-"exit_d": "2026-11-23",
-"days": 2,
-"entry": 403.56,
-"stop": 375.31,
-"exit": 409.4,
-"why": "çıkış",
-"pct": 1.45,
-"r": 0.21,
-"pnl": 11.47,
-"pos": 1000.0
-},
-{
-"sym": "XYZ",
-"sig": "2026-11-19",
-"entry_d": "2026-11-20",
-"exit_d": "2026-11-24",
-"days": 3,
-"entry": 73.84,
-"stop": 68.67,
-"exit": 74.15,
-"why": "çıkış",
-"pct": 0.42,
-"r": 0.06,
-"pnl": 1.2,
-"pos": 1000.0
-},
-{
-"sym": "BRKR",
-"sig": "2026-11-20",
-"entry_d": "2026-11-23",
-"exit_d": "2026-11-25",
-"days": 3,
-"entry": 61.08,
-"stop": 56.8,
-"exit": 56.8,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "ELF",
-"sig": "2026-11-20",
-"entry_d": "2026-11-23",
-"exit_d": "2026-11-25",
-"days": 3,
-"entry": 107.87,
-"stop": 100.32,
-"exit": 100.32,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "RRC",
-"sig": "2026-11-20",
-"entry_d": "2026-11-23",
-"exit_d": "2026-11-25",
-"days": 3,
-"entry": 47.73,
-"stop": 44.39,
-"exit": 50.63,
-"why": "çıkış",
-"pct": 6.08,
-"r": 0.87,
-"pnl": 57.76,
-"pos": 1000.0
-},
-{
-"sym": "SDGR",
-"sig": "2026-11-20",
-"entry_d": "2026-11-23",
-"exit_d": "2026-11-24",
-"days": 2,
-"entry": 25.33,
-"stop": 23.56,
-"exit": 23.56,
-"why": "stop",
-"pct": -7.0,
-"r": -1.0,
-"pnl": -73.0,
-"pos": 1000.0
-},
-{
-"sym": "TOST",
-"sig": "2026-11-20",
-"entry_d": "2026-11-23",
-"exit_d": "2026-11-24",
-"days": 2,
-"entry": 32.2,
-"stop": 29.95,
-"exit": 33.69,
-"why": "çıkış",
-"pct": 4.63,
-"r": 0.66,
-"pnl": 43.27,
-"pos": 1000.0
-},
-{
-"sym": "ULTA",
-"sig": "2026-11-20",
-"entry_d": "2026-11-23",
-"exit_d": "2026-11-24",
-"days": 2,
-"entry": 629.66,
-"stop": 585.58,
-"exit": 641.0,
-"why": "çıkış",
-"pct": 1.8,
-"r": 0.26,
-"pnl": 15.01,
-"pos": 1000.0
-},
-{
-"sym": "AMPL",
-"sig": "2026-11-20",
-"entry_d": "2026-11-23",
-"exit_d": "2026-11-23",
-"days": 1,
-"entry": 16.67,
-"stop": 15.5,
-"exit": 17.09,
-"why": "çıkış",
-"pct": 2.52,
-"r": 0.36,
-"pnl": 22.19,
-"pos": 1000.0
-},
-{
-"sym": "BF-B",
-"sig": "2026-11-23",
-"entry_d": "2026-11-24",
-"exit_d": "2026-12-02",
-"days": 6,
-"entry": 29.06,
-"stop": 27.03,
-"exit": 29.11,
-"why": "çıkış",
-"pct": 0.17,
-"r": 0.02,
-"pnl": -1.28,
-"pos": 1000.0
-},
-{
-"sym": "GO",
-"sig": "2026-11-23",
-"entry_d": "2026-11-24",
-"exit_d": "2026-11-24",
-"days": 1,
-"entry": 11.31,
-"stop": 10.52,
-"exit": 11.84,
-"why": "çıkış",
-"pct": 4.69,
-"r": 0.67,
-"pnl": 43.86,
-"pos": 1000.0
-},
-{
-"sym": "HRB",
-"sig": "2026-11-23",
-"entry_d": "2026-11-24",
-"exit_d": "2026-11-25",
-"days": 2,
-"entry": 46.02,
-"stop": 42.8,
-"exit": 47.33,
-"why": "çıkış",
-"pct": 2.85,
-"r": 0.41,
-"pnl": 25.47,
-"pos": 1000.0
-},
-{
-"sym": "KSS",
-"sig": "2026-11-23",
-"entry_d": "2026-11-24",
-"exit_d": "2026-11-24",
-"days": 1,
-"entry": 22.17,
-"stop": 20.62,
-"exit": 25.33,
-"why": "çıkış",
-"pct": 14.25,
-"r": 2.04,
-"pnl": 139.53,
-"pos": 1000.0
-},
-{
-"sym": "OLLI",
-"sig": "2026-11-23",
-"entry_d": "2026-11-24",
-"exit_d": "2026-11-24",
-"days": 1,
-"entry": 89.45,
-"stop": 83.19,
-"exit": 94.33,
-"why": "çıkış",
-"pct": 5.46,
-"r": 0.78,
-"pnl": 51.56,
-"pos": 1000.0
-},
-{
-"sym": "SG",
-"sig": "2026-11-25",
-"entry_d": "2026-11-27",
-"exit_d": "2026-11-30",
-"days": 2,
-"entry": 11.43,
-"stop": 10.63,
-"exit": 12.54,
-"why": "çıkış",
-"pct": 9.71,
-"r": 1.39,
-"pnl": 94.11,
-"pos": 1000.0
-},
-{
-"sym": "SJM",
-"sig": "2026-11-27",
-"entry_d": "2026-11-30",
-"exit_d": "2026-11-30",
-"days": 1,
-"entry": 126.9,
-"stop": 118.02,
-"exit": 130.46,
-"why": "çıkış",
-"pct": 2.81,
-"r": 0.4,
-"pnl": 25.05,
-"pos": 1000.0
-},
-{
-"sym": "EBAY",
-"sig": "2026-11-30",
-"entry_d": "2026-12-01",
-"exit_d": null,
-"entry": 108.53,
-"stop": 100.93,
-"status": "açık"
-},
-{
-"sym": "KDP",
-"sig": "2026-11-30",
-"entry_d": "2026-12-01",
-"exit_d": "2026-12-02",
-"days": 2,
-"entry": 34.3,
-"stop": 31.9,
-"exit": 35.12,
-"why": "çıkış",
-"pct": 2.39,
-"r": 0.34,
-"pnl": 20.91,
-"pos": 1000.0
-},
-{
-"sym": "EFX",
-"sig": "2026-12-01",
-"entry_d": "2026-12-02",
-"exit_d": null,
-"entry": 178.3,
-"stop": 165.82,
-"status": "açık"
-},
-{
-"sym": "GO",
-"sig": "2026-12-01",
-"entry_d": "2026-12-02",
-"exit_d": null,
-"entry": 10.42,
-"stop": 9.69,
-"status": "açık"
-},
-{
-"sym": "MSFT",
-"sig": "2026-12-01",
-"entry_d": "2026-12-02",
-"exit_d": null,
-"entry": 475.95,
-"stop": 442.63,
-"status": "açık"
-},
-{
-"sym": "PRGO",
-"sig": "2026-12-01",
-"entry_d": "2026-12-02",
-"exit_d": "2026-12-02",
-"days": 1,
-"entry": 15.52,
-"stop": 14.43,
-"exit": 16.06,
-"why": "çıkış",
-"pct": 3.48,
-"r": 0.5,
-"pnl": 31.79,
-"pos": 1000.0
-},
-{
-"sym": "ARHS",
-"sig": "2026-12-02",
-"entry_d": "2026-12-03",
-"exit_d": null,
-"entry": 11.6,
-"stop": 10.79,
-"status": "açık"
-},
-{
-"sym": "HCA",
-"sig": "2026-12-02",
-"entry_d": "2026-12-03",
-"exit_d": null,
-"entry": 453.87,
-"stop": 422.1,
-"status": "açık"
-},
-{
-"sym": "LFST",
-"sig": "2026-12-02",
-"entry_d": "2026-12-03",
-"exit_d": null,
-"entry": 12.63,
-"stop": 11.75,
-"status": "açık"
-},
-{
-"sym": "SBH",
-"sig": "2026-12-02",
-"entry_d": "2026-12-03",
-"exit_d": null,
-"entry": 17.23,
-"stop": 16.02,
-"status": "açık"
-},
-{
-"sym": "SWKS",
-"sig": "2026-12-02",
-"entry_d": "2026-12-03",
-"exit_d": null,
-"entry": 77.3,
-"stop": 71.89,
-"status": "açık"
-},
-{
-"sym": "UHS",
-"sig": "2026-12-02",
-"entry_d": "2026-12-03",
-"exit_d": null,
-"entry": 172.37,
-"stop": 160.3,
-"status": "açık"
-},
-{
-"sym": "FISV",
-"sig": "2026-12-03",
-"entry_d": null,
-"exit_d": null,
-"status": "bekliyor",
-"plan": "açılışta",
-"entry": 55.14,
-"stop": 51.28
-},
-{
-"sym": "VFC",
-"sig": "2026-12-03",
-"entry_d": null,
-"exit_d": null,
-"status": "bekliyor",
-"plan": "açılışta",
-"entry": 19.49,
-"stop": 18.13
-},
-{
-"sym": "VYX",
-"sig": "2026-12-03",
-"entry_d": null,
-"exit_d": null,
-"status": "bekliyor",
-"plan": "açılışta",
-"entry": 9.5,
-"stop": 8.84
-}
-],
-"live": {
-"n": 266,
-"win": 51.9,
-"avg_win": 39.24,
-"avg_loss": -58.78,
-"pf": 0.72,
-"exp": -7.93,
-"se": 3.53,
-"net": -2109.0,
-"fees": 798.0,
-"fee_share": null,
-"dd": 2921.0,
-"days": 3.0,
-"avg_r": -0.07,
-"max_ls": 10,
-"cur_ls": 0
-},
-"open": [
-{
-"sym": "EBAY",
-"sig": "2026-11-30",
-"entry_d": "2026-12-01",
-"exit_d": null,
-"entry": 108.53,
-"stop": 100.93,
-"status": "açık"
-},
-{
-"sym": "EFX",
-"sig": "2026-12-01",
-"entry_d": "2026-12-02",
-"exit_d": null,
-"entry": 178.3,
-"stop": 165.82,
-"status": "açık"
-},
-{
-"sym": "GO",
-"sig": "2026-12-01",
-"entry_d": "2026-12-02",
-"exit_d": null,
-"entry": 10.42,
-"stop": 9.69,
-"status": "açık"
-},
-{
-"sym": "MSFT",
-"sig": "2026-12-01",
-"entry_d": "2026-12-02",
-"exit_d": null,
-"entry": 475.95,
-"stop": 442.63,
-"status": "açık"
-},
-{
-"sym": "ARHS",
-"sig": "2026-12-02",
-"entry_d": "2026-12-03",
-"exit_d": null,
-"entry": 11.6,
-"stop": 10.79,
-"status": "açık"
-},
-{
-"sym": "HCA",
-"sig": "2026-12-02",
-"entry_d": "2026-12-03",
-"exit_d": null,
-"entry": 453.87,
-"stop": 422.1,
-"status": "açık"
-},
-{
-"sym": "LFST",
-"sig": "2026-12-02",
-"entry_d": "2026-12-03",
-"exit_d": null,
-"entry": 12.63,
-"stop": 11.75,
-"status": "açık"
-},
-{
-"sym": "SBH",
-"sig": "2026-12-02",
-"entry_d": "2026-12-03",
-"exit_d": null,
-"entry": 17.23,
-"stop": 16.02,
-"status": "açık"
-},
-{
-"sym": "SWKS",
-"sig": "2026-12-02",
-"entry_d": "2026-12-03",
-"exit_d": null,
-"entry": 77.3,
-"stop": 71.89,
-"status": "açık"
-},
-{
-"sym": "UHS",
-"sig": "2026-12-02",
-"entry_d": "2026-12-03",
-"exit_d": null,
-"entry": 172.37,
-"stop": 160.3,
-"status": "açık"
-},
-{
-"sym": "FISV",
-"sig": "2026-12-03",
-"entry_d": null,
-"exit_d": null,
-"status": "bekliyor",
-"plan": "açılışta",
-"entry": 55.14,
-"stop": 51.28
-},
-{
-"sym": "VFC",
-"sig": "2026-12-03",
-"entry_d": null,
-"exit_d": null,
-"status": "bekliyor",
-"plan": "açılışta",
-"entry": 19.49,
-"stop": 18.13
-},
-{
-"sym": "VYX",
-"sig": "2026-12-03",
-"entry_d": null,
-"exit_d": null,
-"status": "bekliyor",
-"plan": "açılışta",
-"entry": 9.5,
-"stop": 8.84
-}
-],
-"status": "deneniyor",
-"status_why": "Canlı denemede 266 işlem: %52 kazanma, net -2109 $ — mezuniyet şartı (%60 + artı net) henüz yok.",
-"pending": [
-{
-"sym": "FISV",
-"sig": "2026-12-03",
-"entry_d": null,
-"exit_d": null,
-"status": "bekliyor",
-"plan": "açılışta",
-"entry": 55.14,
-"stop": 51.28
-},
-{
-"sym": "VFC",
-"sig": "2026-12-03",
-"entry_d": null,
-"exit_d": null,
-"status": "bekliyor",
-"plan": "açılışta",
-"entry": 19.49,
-"stop": 18.13
-},
-{
-"sym": "VYX",
-"sig": "2026-12-03",
-"entry_d": null,
-"exit_d": null,
-"status": "bekliyor",
-"plan": "açılışta",
-"entry": 9.5,
-"stop": 8.84
-}
-],
-"tools": {
-"mc": {
-"m20_median": 30.0,
-"m20_p05": -324.0,
-"m20_p95": 382.0,
-"m20_pos": 56.0,
-"dd20_60": 45.6,
-"runs": 3000,
-"ls_p50": 4,
-"ls_p95": 7
-},
-"vix": {
-"n": 1808,
-"base_exp": 1.64,
-"vix_exp": 1.01,
-"base_dd": 2563.0,
-"vix_dd": 2524.0,
-"base_q": 0.034,
-"vix_q": 0.022,
-"better": false
-}
-},
-"streak": {
-"level": "normal",
-"text": "Kayıp serisi beklentisi: 100 işlemde genelde 4, kötü durumda 7 kayıp üst üste normal. Şu an 0."
-},
-"sig_text": "İstatistik: işlem başı +1.6 $ (90% aralık -0.4 / +4.0), t = 1.18, 38 strateji için düzeltilmiş p = 1.0. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
+"sig_text": "İstatistik: işlem başı -0.8 $ (90% aralık -2.7 / +1.1), t = -0.61, 37 strateji için düzeltilmiş p = 1.0. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
 },
 {
 "id": "pead",
@@ -151950,29 +147524,29 @@
 "kind": "swing",
 "rules": "Bilanço gibi büyük bir haberle %4+ boşluk, hacim 3 kat, gün güçlü kapanış; hisse zaten 50 günlük ortalamanın üstünde ve ortalama yükseliyor. Ertesi açılışta al; stop boşluk günü dibi (≤ %8); 20 günlük ortalamanın altında kapanınca çık, en fazla 40 gün. Bilanço takvimi yerine hacimli boşluk vekil olarak kullanılır.",
 "backtest": {
-"n": 109,
-"win": 26.6,
-"avg_win": 101.79,
+"n": 108,
+"win": 25.9,
+"avg_win": 104.79,
 "avg_loss": -59.91,
-"pf": 0.62,
-"exp": -16.89,
-"se": 9.32,
-"net": -1841.0,
-"fees": 327.0,
+"pf": 0.61,
+"exp": -17.21,
+"se": 9.4,
+"net": -1858.0,
+"fees": 324.0,
 "fee_share": null,
-"dd": 1857.0,
-"days": 12.8,
-"avg_r": -0.23,
+"dd": 1875.0,
+"days": 12.6,
+"avg_r": -0.25,
 "max_ls": 10,
 "cur_ls": 1,
-"t": -2.47,
-"p": 0.0134,
+"t": -2.45,
+"p": 0.0141,
 "ci": [
--27.55,
--6.02
+-28.42,
+-6.2
 ],
 "months": 13,
-"p_holm": 0.335,
+"p_holm": 0.3384,
 "significant": false
 },
 "learn": {
@@ -152000,29 +147574,29 @@
 "months": 8
 },
 "test": {
-"n": 38,
-"win": 23.7,
-"avg_win": 84.1,
+"n": 37,
+"win": 21.6,
+"avg_win": 92.4,
 "avg_loss": -61.38,
-"pf": 0.43,
-"exp": -26.92,
-"se": 12.11,
-"net": -1023.0,
-"fees": 114.0,
+"pf": 0.42,
+"exp": -28.13,
+"se": 12.37,
+"net": -1041.0,
+"fees": 111.0,
 "fee_share": null,
 "dd": 1108.0,
-"days": 12.6,
-"avg_r": -0.32,
-"max_ls": 7,
+"days": 11.8,
+"avg_r": -0.38,
+"max_ls": 8,
 "cur_ls": 1,
-"t": -3.82,
-"p": 0.0001,
+"t": -3.37,
+"p": 0.0007,
 "ci": [
--41.93,
--16.97
+-47.18,
+-17.49
 ],
 "months": 6,
-"p_holm": 0.0027,
+"p_holm": 0.0182,
 "significant": false
 },
 "lesson": {
@@ -152035,10 +147609,10 @@
 "learn_n": 50,
 "learn_all": 71,
 "test": {
-"base": -26.92,
+"base": -28.13,
 "filt": -35.3,
 "n": 20,
-"n_all": 38
+"n_all": 37
 },
 "works": false
 },
@@ -152524,6 +148098,16 @@
 "plan": "açılışta",
 "entry": 37.03,
 "stop": 34.07
+},
+{
+"sym": "IBM",
+"sig": "2026-12-03",
+"entry_d": null,
+"exit_d": null,
+"status": "bekliyor",
+"plan": "açılışta",
+"entry": 274.67,
+"stop": 261.16
 }
 ],
 "live": {
@@ -152689,6 +148273,16 @@
 "plan": "açılışta",
 "entry": 37.03,
 "stop": 34.07
+},
+{
+"sym": "IBM",
+"sig": "2026-12-03",
+"entry_d": null,
+"exit_d": null,
+"status": "bekliyor",
+"plan": "açılışta",
+"entry": 274.67,
+"stop": 261.16
 }
 ],
 "status": "zayıf",
@@ -152705,6 +148299,16 @@
 "stop": 283.59
 },
 {
+"sym": "IBM",
+"sig": "2026-12-03",
+"entry_d": null,
+"exit_d": null,
+"status": "bekliyor",
+"plan": "açılışta",
+"entry": 274.67,
+"stop": 261.16
+},
+{
 "sym": "NTSK",
 "sig": "2026-12-03",
 "entry_d": null,
@@ -152717,31 +148321,31 @@
 ],
 "tools": {
 "mc": {
-"m20_median": -390.0,
+"m20_median": -396.0,
 "m20_p05": -934.0,
-"m20_p95": 430.0,
+"m20_p95": 466.0,
 "m20_pos": 20.0,
-"dd20_60": 96.4,
+"dd20_60": 97.1,
 "runs": 3000,
 "ls_p50": 11,
-"ls_p95": 19
+"ls_p95": 20
 },
 "vix": {
-"n": 109,
-"base_exp": -16.89,
-"vix_exp": -16.99,
-"base_dd": 1857.0,
-"vix_dd": 1869.0,
-"base_q": -0.174,
-"vix_q": -0.177,
+"n": 108,
+"base_exp": -17.21,
+"vix_exp": -17.31,
+"base_dd": 1875.0,
+"vix_dd": 1886.0,
+"base_q": -0.177,
+"vix_q": -0.18,
 "better": false
 }
 },
 "streak": {
 "level": "normal",
-"text": "Kayıp serisi beklentisi: 100 işlemde genelde 11, kötü durumda 19 kayıp üst üste normal. Şu an 1."
+"text": "Kayıp serisi beklentisi: 100 işlemde genelde 11, kötü durumda 20 kayıp üst üste normal. Şu an 1."
 },
-"sig_text": "İstatistik: işlem başı -16.9 $ (90% aralık -27.6 / -6.0), t = -2.47, 38 strateji için düzeltilmiş p = 0.335. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
+"sig_text": "İstatistik: işlem başı -17.2 $ (90% aralık -28.4 / -6.2), t = -2.45, 37 strateji için düzeltilmiş p = 0.3384. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
 },
 {
 "id": "pead_real",
@@ -153480,7 +149084,7 @@
 -1.48
 ],
 "months": 4,
-"p_holm": 0.0032,
+"p_holm": 0.0031,
 "significant": false
 },
 "learn": {
@@ -156183,7 +151787,7 @@
 "level": "normal",
 "text": "Kayıp serisi beklentisi: 100 işlemde genelde 7, kötü durumda 12 kayıp üst üste normal. Şu an 6."
 },
-"sig_text": "İstatistik: işlem başı -2.9 $ (90% aralık -4.3 / -1.5), t = -3.84, 38 strateji için düzeltilmiş p = 0.0032. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
+"sig_text": "İstatistik: işlem başı -2.9 $ (90% aralık -4.3 / -1.5), t = -3.84, 37 strateji için düzeltilmiş p = 0.0031. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
 },
 {
 "id": "aziz_orb_ders",
@@ -157654,7 +153258,7 @@
 "level": "normal",
 "text": "Kayıp serisi beklentisi: 100 işlemde genelde 6, kötü durumda 9 kayıp üst üste normal. Şu an 2."
 },
-"sig_text": "İstatistik: işlem başı +0.9 $ (90% aralık -0.9 / +4.2), t = 0.47, 38 strateji için düzeltilmiş p = 1.0. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
+"sig_text": "İstatistik: işlem başı +0.9 $ (90% aralık -0.9 / +4.2), t = 0.47, 37 strateji için düzeltilmiş p = 1.0. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
 },
 {
 "id": "diogenes_plan",
@@ -160163,76 +155767,76 @@
 "kind": "swing",
 "rules": "20 günlük zirve kırılımı, hacim 1,5 kat, 20 > 50 günlük ortalama, RS ≥ 80. Ertesi açılışta al; stop 1,5 ATR (≤ %8); 10 günlük ortalamanın altında kapanınca çık; en fazla 20 gün.",
 "backtest": {
-"n": 725,
-"win": 34.6,
-"avg_win": 98.18,
-"avg_loss": -49.85,
+"n": 723,
+"win": 34.4,
+"avg_win": 98.81,
+"avg_loss": -49.88,
 "pf": 1.04,
-"exp": 1.4,
-"se": 3.88,
-"net": 1015.0,
-"fees": 2175.0,
-"fee_share": 68.0,
+"exp": 1.33,
+"se": 3.89,
+"net": 961.0,
+"fees": 2169.0,
+"fee_share": 69.0,
 "dd": 1802.0,
 "days": 8.5,
 "avg_r": 0.08,
 "max_ls": 23,
 "cur_ls": 2,
-"t": 0.21,
-"p": 0.8367,
+"t": 0.19,
+"p": 0.8456,
 "ci": [
--8.47,
-12.93
+-8.57,
+12.94
 ],
 "months": 13,
 "p_holm": 1.0,
 "significant": false
 },
 "learn": {
-"n": 431,
-"win": 37.8,
-"avg_win": 92.66,
-"avg_loss": -45.53,
-"pf": 1.24,
-"exp": 6.73,
-"se": 5.25,
-"net": 2902.0,
-"fees": 1293.0,
+"n": 430,
+"win": 37.7,
+"avg_win": 93.04,
+"avg_loss": -45.58,
+"pf": 1.23,
+"exp": 6.64,
+"se": 5.26,
+"net": 2856.0,
+"fees": 1290.0,
 "fee_share": 31.0,
 "dd": 1107.0,
 "days": 9.0,
 "avg_r": 0.17,
 "max_ls": 23,
 "cur_ls": 0,
-"t": 0.63,
-"p": 0.5281,
+"t": 0.62,
+"p": 0.5358,
 "ci": [
--7.59,
-24.88
+-7.78,
+24.79
 ],
 "months": 8
 },
 "test": {
-"n": 294,
-"win": 29.9,
-"avg_win": 108.4,
+"n": 293,
+"win": 29.7,
+"avg_win": 109.55,
 "avg_loss": -55.46,
 "pf": 0.83,
-"exp": -6.42,
-"se": 5.66,
-"net": -1887.0,
-"fees": 882.0,
+"exp": -6.46,
+"se": 5.68,
+"net": -1894.0,
+"fees": 879.0,
 "fee_share": null,
 "dd": 3223.0,
-"days": 7.9,
+"days": 7.8,
 "avg_r": -0.06,
 "max_ls": 28,
 "cur_ls": 2,
 "t": -1.14,
-"p": 0.2561,
+"p": 0.2549,
 "ci": [
--15.25,
-1.22
+-15.32,
+1.19
 ],
 "months": 6,
 "p_holm": 1.0,
@@ -160241,17 +155845,17 @@
 "lesson": {
 "feature": "rv",
 "op": "<=",
-"value": 2.0736751472088533,
+"value": 2.078302510234298,
 "text": "Yalnız sinyal günü hacmi (normalin katı) ≤ 2.1 iken işlem aç",
-"learn_base": 6.73,
-"learn_filt": 16.93,
-"learn_n": 216,
-"learn_all": 431,
+"learn_base": 6.64,
+"learn_filt": 16.86,
+"learn_n": 215,
+"learn_all": 430,
 "test": {
-"base": -6.42,
-"filt": -5.18,
-"n": 166,
-"n_all": 294
+"base": -6.46,
+"filt": -3.97,
+"n": 167,
+"n_all": 293
 },
 "works": false
 },
@@ -163569,8 +159173,8 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 98.08,
-"stop": 93.29
+"entry": 98.06,
+"stop": 93.27
 },
 {
 "sym": "BIIB",
@@ -163580,7 +159184,7 @@
 "status": "bekliyor",
 "plan": "açılışta",
 "entry": 308.25,
-"stop": 291.85
+"stop": 291.84
 },
 {
 "sym": "CHKP",
@@ -163590,7 +159194,7 @@
 "status": "bekliyor",
 "plan": "açılışta",
 "entry": 176.28,
-"stop": 167.05
+"stop": 167.04
 },
 {
 "sym": "IBM",
@@ -163599,8 +159203,8 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 274.86,
-"stop": 262.13
+"entry": 274.67,
+"stop": 261.93
 },
 {
 "sym": "NET",
@@ -163609,8 +159213,8 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 373.66,
-"stop": 343.77
+"entry": 373.65,
+"stop": 343.76
 },
 {
 "sym": "PANW",
@@ -163938,8 +159542,8 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 98.08,
-"stop": 93.29
+"entry": 98.06,
+"stop": 93.27
 },
 {
 "sym": "BIIB",
@@ -163949,7 +159553,7 @@
 "status": "bekliyor",
 "plan": "açılışta",
 "entry": 308.25,
-"stop": 291.85
+"stop": 291.84
 },
 {
 "sym": "CHKP",
@@ -163959,7 +159563,7 @@
 "status": "bekliyor",
 "plan": "açılışta",
 "entry": 176.28,
-"stop": 167.05
+"stop": 167.04
 },
 {
 "sym": "IBM",
@@ -163968,8 +159572,8 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 274.86,
-"stop": 262.13
+"entry": 274.67,
+"stop": 261.93
 },
 {
 "sym": "NET",
@@ -163978,8 +159582,8 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 373.66,
-"stop": 343.77
+"entry": 373.65,
+"stop": 343.76
 },
 {
 "sym": "PANW",
@@ -164022,8 +159626,8 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 98.08,
-"stop": 93.29
+"entry": 98.06,
+"stop": 93.27
 },
 {
 "sym": "BIIB",
@@ -164033,7 +159637,7 @@
 "status": "bekliyor",
 "plan": "açılışta",
 "entry": 308.25,
-"stop": 291.85
+"stop": 291.84
 },
 {
 "sym": "CHKP",
@@ -164043,7 +159647,7 @@
 "status": "bekliyor",
 "plan": "açılışta",
 "entry": 176.28,
-"stop": 167.05
+"stop": 167.04
 },
 {
 "sym": "IBM",
@@ -164052,8 +159656,8 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 274.86,
-"stop": 262.13
+"entry": 274.67,
+"stop": 261.93
 },
 {
 "sym": "NET",
@@ -164062,8 +159666,8 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 373.66,
-"stop": 343.77
+"entry": 373.65,
+"stop": 343.76
 },
 {
 "sym": "PANW",
@@ -164098,31 +159702,31 @@
 ],
 "tools": {
 "mc": {
-"m20_median": -24.0,
-"m20_p05": -633.0,
-"m20_p95": 877.0,
+"m20_median": -27.0,
+"m20_p05": -640.0,
+"m20_p95": 888.0,
 "m20_pos": 48.0,
-"dd20_60": 73.9,
+"dd20_60": 72.7,
 "runs": 3000,
 "ls_p50": 9,
-"ls_p95": 15
+"ls_p95": 14
 },
 "vix": {
-"n": 725,
-"base_exp": 1.4,
-"vix_exp": 0.87,
+"n": 723,
+"base_exp": 1.33,
+"vix_exp": 0.8,
 "base_dd": 1802.0,
 "vix_dd": 2004.0,
 "base_q": 0.013,
-"vix_q": 0.009,
+"vix_q": 0.008,
 "better": false
 }
 },
 "streak": {
 "level": "normal",
-"text": "Kayıp serisi beklentisi: 100 işlemde genelde 9, kötü durumda 15 kayıp üst üste normal. Şu an 0."
+"text": "Kayıp serisi beklentisi: 100 işlemde genelde 9, kötü durumda 14 kayıp üst üste normal. Şu an 0."
 },
-"sig_text": "İstatistik: işlem başı +1.4 $ (90% aralık -8.5 / +12.9), t = 0.21, 38 strateji için düzeltilmiş p = 1.0. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
+"sig_text": "İstatistik: işlem başı +1.3 $ (90% aralık -8.6 / +12.9), t = 0.19, 37 strateji için düzeltilmiş p = 1.0. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
 },
 {
 "id": "rejim",
@@ -164131,15 +159735,15 @@
 "kind": "swing",
 "rules": "S&P 500'ün 20 günlük ortalaması yükselirken Diogenes trend kırılımı, yükselmiyorken BNF sapma alımı. Piyasa güçlüyken kazananı izle, zayıfken aşırı satılanı al.",
 "backtest": {
-"n": 857,
+"n": 856,
 "win": 45.2,
 "avg_win": 106.16,
-"avg_loss": -59.17,
+"avg_loss": -59.27,
 "pf": 1.48,
-"exp": 15.49,
-"se": 3.74,
-"net": 13275.0,
-"fees": 2571.0,
+"exp": 15.52,
+"se": 3.75,
+"net": 13287.0,
+"fees": 2568.0,
 "fee_share": 16.0,
 "dd": 2853.0,
 "days": 8.2,
@@ -164147,25 +159751,25 @@
 "max_ls": 20,
 "cur_ls": 0,
 "t": 2.61,
-"p": 0.0092,
+"p": 0.0091,
 "ci": [
-6.36,
-24.99
+6.38,
+25.03
 ],
 "months": 13,
-"p_holm": 0.2484,
+"p_holm": 0.2366,
 "significant": false
 },
 "learn": {
-"n": 574,
-"win": 48.8,
+"n": 573,
+"win": 48.9,
 "avg_win": 99.07,
-"avg_loss": -58.7,
+"avg_loss": -58.86,
 "pf": 1.61,
-"exp": 18.26,
-"se": 4.58,
-"net": 10480.0,
-"fees": 1722.0,
+"exp": 18.31,
+"se": 4.59,
+"net": 10493.0,
+"fees": 1719.0,
 "fee_share": 14.0,
 "dd": 965.0,
 "days": 8.5,
@@ -164173,10 +159777,10 @@
 "max_ls": 20,
 "cur_ls": 0,
 "t": 2.41,
-"p": 0.0162,
+"p": 0.0159,
 "ci": [
-6.08,
-29.61
+6.12,
+29.66
 ],
 "months": 8
 },
@@ -164209,7 +159813,7 @@
 "lesson": null,
 "mistakes": [
 "Kayıpların %23'i ilk 2 günde stopla kapandı.",
-"Kaybedenler 20 günlük ortalamadan daha uzaktı (%5.2 / %1.8) — fazla yükselmişken alım."
+"Kaybedenler 20 günlük ortalamadan daha uzaktı (%5.2 / %1.7) — fazla yükselmişken alım."
 ],
 "recent": [
 {
@@ -168527,8 +164131,8 @@
 "sig": "2026-12-02",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 268.44,
-"stop": 241.6,
+"entry": 268.51,
+"stop": 241.66,
 "status": "açık"
 },
 {
@@ -168538,8 +164142,8 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 69.3,
-"stop": 62.37
+"entry": 69.26,
+"stop": 62.33
 }
 ],
 "live": {
@@ -169078,8 +164682,8 @@
 "sig": "2026-12-02",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 268.44,
-"stop": 241.6,
+"entry": 268.51,
+"stop": 241.66,
 "status": "açık"
 },
 {
@@ -169089,8 +164693,8 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 69.3,
-"stop": 62.37
+"entry": 69.26,
+"stop": 62.33
 }
 ],
 "status": "deneniyor",
@@ -169103,37 +164707,37 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 69.3,
-"stop": 62.37
+"entry": 69.26,
+"stop": 62.33
 }
 ],
 "tools": {
 "mc": {
-"m20_median": 277.0,
-"m20_p05": -437.0,
-"m20_p95": 1212.0,
-"m20_pos": 73.0,
-"dd20_60": 43.6,
+"m20_median": 279.0,
+"m20_p05": -410.0,
+"m20_p95": 1202.0,
+"m20_pos": 74.0,
+"dd20_60": 44.0,
 "runs": 3000,
 "ls_p50": 6,
-"ls_p95": 11
+"ls_p95": 10
 },
 "vix": {
-"n": 857,
-"base_exp": 15.49,
-"vix_exp": 13.61,
+"n": 856,
+"base_exp": 15.52,
+"vix_exp": 13.64,
 "base_dd": 2853.0,
 "vix_dd": 2851.0,
-"base_q": 0.141,
+"base_q": 0.142,
 "vix_q": 0.13,
 "better": false
 }
 },
 "streak": {
 "level": "normal",
-"text": "Kayıp serisi beklentisi: 100 işlemde genelde 6, kötü durumda 11 kayıp üst üste normal. Şu an 1."
+"text": "Kayıp serisi beklentisi: 100 işlemde genelde 6, kötü durumda 10 kayıp üst üste normal. Şu an 1."
 },
-"sig_text": "İstatistik: işlem başı +15.5 $ (90% aralık +6.4 / +25.0), t = 2.61, 38 strateji için düzeltilmiş p = 0.2484. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
+"sig_text": "İstatistik: işlem başı +15.5 $ (90% aralık +6.4 / +25.0), t = 2.61, 37 strateji için düzeltilmiş p = 0.2366. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
 },
 {
 "id": "thranduil_ekle",
@@ -169142,25 +164746,25 @@
 "kind": "swing",
 "rules": "Diogenes trend kırılımı sinyali; bütçenin yarısıyla girilir. Kapanış 1R kârdayken ertesi açılışta diğer yarısı eklenir ve ortak stop, toplam kayıp ilk 1R'yi aşmayacak yere taşınır. 10 günlük ortalamanın altında kapanınca ikisi birlikte satılır.",
 "backtest": {
-"n": 725,
-"win": 20.8,
-"avg_win": 95.55,
-"avg_loss": -27.89,
+"n": 723,
+"win": 20.7,
+"avg_win": 96.17,
+"avg_loss": -27.95,
 "pf": 0.9,
-"exp": -2.18,
-"se": 2.89,
-"net": -1581.0,
-"fees": 2175.0,
-"fee_share": 366.0,
-"dd": 2293.0,
+"exp": -2.2,
+"se": 2.9,
+"net": -1590.0,
+"fees": 2169.0,
+"fee_share": 375.0,
+"dd": 2308.0,
 "days": 8.2,
 "avg_r": 0.08,
-"max_ls": 36,
+"max_ls": 37,
 "cur_ls": 2,
 "t": -0.42,
-"p": 0.6757,
+"p": 0.6741,
 "ci": [
--8.97,
+-9.0,
 6.44
 ],
 "months": 13,
@@ -169168,15 +164772,15 @@
 "significant": false
 },
 "learn": {
-"n": 431,
-"win": 22.7,
+"n": 430,
+"win": 22.8,
 "avg_win": 91.48,
-"avg_loss": -25.7,
+"avg_loss": -25.8,
 "pf": 1.05,
-"exp": 0.94,
-"se": 4.1,
-"net": 407.0,
-"fees": 1293.0,
+"exp": 0.93,
+"se": 4.11,
+"net": 400.0,
+"fees": 1290.0,
 "fee_share": 76.0,
 "dd": 1360.0,
 "days": 8.6,
@@ -169184,33 +164788,33 @@
 "max_ls": 25,
 "cur_ls": 0,
 "t": 0.11,
-"p": 0.912,
+"p": 0.9135,
 "ci": [
--9.55,
-15.55
+-9.59,
+15.57
 ],
 "months": 8
 },
 "test": {
-"n": 294,
-"win": 18.0,
-"avg_win": 103.09,
+"n": 293,
+"win": 17.7,
+"avg_win": 105.02,
 "avg_loss": -30.92,
 "pf": 0.73,
-"exp": -6.76,
-"se": 3.82,
-"net": -1988.0,
-"fees": 882.0,
+"exp": -6.79,
+"se": 3.84,
+"net": -1990.0,
+"fees": 879.0,
 "fee_share": null,
 "dd": 2210.0,
 "days": 7.6,
-"avg_r": -0.03,
-"max_ls": 36,
+"avg_r": -0.04,
+"max_ls": 37,
 "cur_ls": 2,
 "t": -1.76,
-"p": 0.0779,
+"p": 0.0782,
 "ci": [
--11.56,
+-11.63,
 -0.92
 ],
 "months": 6,
@@ -173021,23 +168625,23 @@
 "pending": [],
 "tools": {
 "mc": {
-"m20_median": -116.0,
-"m20_p05": -481.0,
-"m20_p95": 642.0,
-"m20_pos": 36.0,
-"dd20_60": 76.8,
+"m20_median": -112.0,
+"m20_p05": -477.0,
+"m20_p95": 597.0,
+"m20_pos": 37.0,
+"dd20_60": 76.5,
 "runs": 3000,
 "ls_p50": 14,
 "ls_p95": 24
 },
 "vix": {
-"n": 725,
-"base_exp": -2.18,
-"vix_exp": -2.49,
-"base_dd": 2293.0,
-"vix_dd": 2415.0,
+"n": 723,
+"base_exp": -2.2,
+"vix_exp": -2.51,
+"base_dd": 2308.0,
+"vix_dd": 2429.0,
 "base_q": -0.028,
-"vix_q": -0.033,
+"vix_q": -0.034,
 "better": false
 }
 },
@@ -173045,7 +168649,7 @@
 "level": "normal",
 "text": "Kayıp serisi beklentisi: 100 işlemde genelde 14, kötü durumda 24 kayıp üst üste normal. Şu an 0."
 },
-"sig_text": "İstatistik: işlem başı -2.2 $ (90% aralık -9.0 / +6.4), t = -0.42, 38 strateji için düzeltilmiş p = 1.0. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
+"sig_text": "İstatistik: işlem başı -2.2 $ (90% aralık -9.0 / +6.4), t = -0.42, 37 strateji için düzeltilmiş p = 1.0. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
 },
 {
 "id": "sektor1",
@@ -173076,7 +168680,7 @@
 13.98
 ],
 "months": 233,
-"p_holm": 0.2484,
+"p_holm": 0.2366,
 "significant": false
 },
 "learn": {
@@ -173317,7 +168921,7 @@
 "level": "normal",
 "text": "Kayıp serisi beklentisi: 100 işlemde genelde 4, kötü durumda 7 kayıp üst üste normal. Şu an 1."
 },
-"sig_text": "İstatistik: işlem başı +8.6 $ (90% aralık +3.0 / +14.0), t = 2.6, 38 strateji için düzeltilmiş p = 0.2484. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
+"sig_text": "İstatistik: işlem başı +8.6 $ (90% aralık +3.0 / +14.0), t = 2.6, 37 strateji için düzeltilmiş p = 0.2366. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
 },
 {
 "id": "sektor3",
@@ -173348,7 +168952,7 @@
 3.57
 ],
 "months": 233,
-"p_holm": 0.1653,
+"p_holm": 0.1596,
 "significant": false
 },
 "learn": {
@@ -173628,7 +169232,7 @@
 "level": "normal",
 "text": "Kayıp serisi beklentisi: 100 işlemde genelde 5, kötü durumda 8 kayıp üst üste normal. Şu an 3."
 },
-"sig_text": "İstatistik: işlem başı +2.2 $ (90% aralık +0.9 / +3.6), t = 2.76, 38 strateji için düzeltilmiş p = 0.1653. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
+"sig_text": "İstatistik: işlem başı +2.2 $ (90% aralık +0.9 / +3.6), t = 2.76, 37 strateji için düzeltilmiş p = 0.1596. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
 },
 {
 "id": "birlesim",
@@ -173637,76 +169241,76 @@
 "kind": "swing",
 "rules": "Aynı hisseye 3 işlem günü içinde en az iki farklı şampiyon sistemi sinyal verirse, ilk sinyalin kurallarıyla işleme girilir.",
 "backtest": {
-"n": 7024,
+"n": 7010,
 "win": 49.7,
-"avg_win": 42.35,
-"avg_loss": -43.56,
+"avg_win": 42.36,
+"avg_loss": -43.55,
 "pf": 0.96,
-"exp": -0.86,
+"exp": -0.84,
 "se": 0.77,
-"net": -6050.0,
-"fees": 21072.0,
-"fee_share": 140.0,
+"net": -5886.0,
+"fees": 21030.0,
+"fee_share": 139.0,
 "dd": 8780.0,
 "days": 5.3,
 "avg_r": 0.01,
 "max_ls": 25,
 "cur_ls": 0,
-"t": -0.58,
-"p": 0.5628,
+"t": -0.56,
+"p": 0.5737,
 "ci": [
--3.03,
-1.69
+-3.02,
+1.7
 ],
 "months": 13,
 "p_holm": 1.0,
 "significant": false
 },
 "learn": {
-"n": 4114,
+"n": 4105,
 "win": 49.5,
-"avg_win": 42.37,
-"avg_loss": -44.48,
+"avg_win": 42.41,
+"avg_loss": -44.44,
 "pf": 0.93,
-"exp": -1.52,
+"exp": -1.49,
 "se": 1.03,
-"net": -6240.0,
-"fees": 12342.0,
-"fee_share": 202.0,
-"dd": 7425.0,
+"net": -6124.0,
+"fees": 12315.0,
+"fee_share": 199.0,
+"dd": 7417.0,
 "days": 5.5,
 "avg_r": 0.02,
 "max_ls": 25,
 "cur_ls": 0,
-"t": -0.67,
-"p": 0.5035,
+"t": -0.66,
+"p": 0.5118,
 "ci": [
--4.7,
-2.56
+-4.65,
+2.58
 ],
 "months": 8
 },
 "test": {
-"n": 2910,
-"win": 50.0,
-"avg_win": 42.31,
-"avg_loss": -42.24,
+"n": 2905,
+"win": 50.1,
+"avg_win": 42.28,
+"avg_loss": -42.26,
 "pf": 1.0,
-"exp": 0.07,
+"exp": 0.08,
 "se": 1.14,
-"net": 189.0,
-"fees": 8730.0,
-"fee_share": 98.0,
-"dd": 3559.0,
+"net": 237.0,
+"fees": 8715.0,
+"fee_share": 97.0,
+"dd": 3519.0,
 "days": 5.2,
 "avg_r": 0.01,
-"max_ls": 23,
+"max_ls": 24,
 "cur_ls": 0,
-"t": 0.03,
-"p": 0.9755,
+"t": 0.04,
+"p": 0.9693,
 "ci": [
 -2.67,
-3.89
+3.92
 ],
 "months": 6,
 "p_holm": 1.0,
@@ -173715,7 +169319,7 @@
 "lesson": null,
 "mistakes": [
 "Kayıpların %14'i ilk 2 günde stopla kapandı.",
-"Kayıpların %57'i stopa değmeden küçük zararla kapandı: komisyon (işlem başı 3 $) bu işlemleri eksiye çeviriyor."
+"Kayıpların %58'i stopa değmeden küçük zararla kapandı: komisyon (işlem başı 3 $) bu işlemleri eksiye çeviriyor."
 ],
 "recent": [
 {
@@ -190900,8 +186504,7 @@
 "pos": 1000.0,
 "confl": [
 "kell",
-"kullamagi_ep",
-"pead_real"
+"kullamagi_ep"
 ]
 },
 {
@@ -195973,11 +191576,11 @@
 "days": 13,
 "entry": 435.75,
 "stop": 407.18,
-"exit": 417.14,
+"exit": 417.15,
 "why": "çıkış",
 "pct": -4.27,
 "r": -0.65,
-"pnl": -45.71,
+"pnl": -45.69,
 "pos": 1000.0,
 "confl": [
 "haftalik_zirve",
@@ -202514,11 +198117,11 @@
 "days": 8,
 "entry": 43.68,
 "stop": 42.5,
-"exit": 42.75,
+"exit": 42.74,
 "why": "çıkış",
-"pct": -2.13,
-"r": -0.79,
-"pnl": -24.29,
+"pct": -2.15,
+"r": -0.8,
+"pnl": -24.52,
 "pos": 1000.0,
 "confl": [
 "kell",
@@ -203673,11 +199276,11 @@
 "days": 6,
 "entry": 9.78,
 "stop": 9.14,
-"exit": 9.5,
+"exit": 9.51,
 "why": "çıkış",
-"pct": -2.86,
-"r": -0.44,
-"pnl": -31.63,
+"pct": -2.76,
+"r": -0.42,
+"pnl": -30.61,
 "pos": 1000.0,
 "confl": [
 "ibs_trend",
@@ -203710,7 +199313,7 @@
 "why": "hedef",
 "pct": 23.02,
 "r": 2.3,
-"pnl": 227.21,
+"pnl": 227.22,
 "pos": 1000.0,
 "confl": [
 "bnf",
@@ -204466,11 +200069,11 @@
 "days": 4,
 "entry": 245.35,
 "stop": 230.63,
-"exit": 250.51,
+"exit": 250.74,
 "why": "çıkış",
-"pct": 2.1,
-"r": 0.35,
-"pnl": 18.03,
+"pct": 2.2,
+"r": 0.37,
+"pnl": 18.97,
 "pos": 1000.0,
 "confl": [
 "ibs_trend",
@@ -205354,8 +200957,8 @@
 "sig": "2026-12-02",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 268.44,
-"stop": 241.6,
+"entry": 268.51,
+"stop": 241.66,
 "status": "açık",
 "confl": [
 "bnf",
@@ -205442,7 +201045,7 @@
 "status": "bekliyor",
 "plan": "açılışta",
 "entry": 308.25,
-"stop": 291.85,
+"stop": 291.84,
 "confl": [
 "diogenes_trend",
 "ibs_trend",
@@ -205514,11 +201117,12 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 274.86,
-"stop": 262.13,
+"entry": 274.67,
+"stop": 261.16,
 "confl": [
 "diogenes_trend",
-"ibs_trend"
+"ibs_trend",
+"pead"
 ]
 },
 {
@@ -205528,7 +201132,7 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 28.42,
+"entry": 28.43,
 "stop": 27.92,
 "confl": [
 "ibs_trend",
@@ -205540,8 +201144,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 99.49,
-"stop": 92.53,
+"entry": 99.48,
+"stop": 92.52,
 "status": "açık",
 "confl": [
 "connors",
@@ -205556,8 +201160,8 @@
 "entry_d": null,
 "exit_d": null,
 "status": "bekliyor",
-"plan": "486.95 $ üstüne çıkarsa (alış-stop emri)",
-"entry": 486.95,
+"plan": "486.96 $ üstüne çıkarsa (alış-stop emri)",
+"entry": 486.96,
 "stop": 471.37,
 "confl": [
 "minervini",
@@ -205612,7 +201216,7 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 216.46,
+"entry": 216.41,
 "stop": 211.24,
 "confl": [
 "ibs_trend",
@@ -205684,8 +201288,8 @@
 "entry_d": null,
 "exit_d": null,
 "status": "bekliyor",
-"plan": "27.27 $ üstüne çıkarsa (alış-stop emri)",
-"entry": 27.27,
+"plan": "27.28 $ üstüne çıkarsa (alış-stop emri)",
+"entry": 27.28,
 "stop": 26.31,
 "confl": [
 "ibs_trend",
@@ -205712,8 +201316,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 45.97,
-"stop": 42.75,
+"entry": 45.93,
+"stop": 42.71,
 "status": "açık",
 "confl": [
 "connors",
@@ -205742,8 +201346,8 @@
 "entry_d": null,
 "exit_d": null,
 "status": "bekliyor",
-"plan": "66.57 $ üstüne çıkarsa (alış-stop emri)",
-"entry": 66.57,
+"plan": "66.59 $ üstüne çıkarsa (alış-stop emri)",
+"entry": 66.59,
 "stop": 64.33,
 "confl": [
 "ibs_trend",
@@ -205757,8 +201361,8 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 98.08,
-"stop": 93.29,
+"entry": 98.06,
+"stop": 93.27,
 "confl": [
 "diogenes_trend",
 "ibs_trend"
@@ -205798,8 +201402,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 147.14,
-"stop": 136.84,
+"entry": 147.1,
+"stop": 136.8,
 "status": "açık",
 "confl": [
 "connors",
@@ -205814,8 +201418,8 @@
 "entry_d": null,
 "exit_d": null,
 "status": "bekliyor",
-"plan": "249.05 $ üstüne çıkarsa (alış-stop emri)",
-"entry": 249.05,
+"plan": "249.06 $ üstüne çıkarsa (alış-stop emri)",
+"entry": 249.06,
 "stop": 244.78,
 "confl": [
 "connors",
@@ -205831,8 +201435,8 @@
 "entry_d": null,
 "exit_d": null,
 "status": "bekliyor",
-"plan": "462.52 $ üstüne çıkarsa (alış-stop emri)",
-"entry": 462.52,
+"plan": "462.54 $ üstüne çıkarsa (alış-stop emri)",
+"entry": 462.54,
 "stop": 454.91,
 "confl": [
 "ibs_trend",
@@ -205862,7 +201466,7 @@
 "pf": 0.56,
 "exp": -15.72,
 "se": 1.87,
-"net": -22388.0,
+"net": -22386.0,
 "fees": 4272.0,
 "fee_share": null,
 "dd": 24939.0,
@@ -208885,8 +204489,8 @@
 "sig": "2026-12-02",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 268.44,
-"stop": 241.6,
+"entry": 268.51,
+"stop": 241.66,
 "status": "açık",
 "confl": [
 "bnf",
@@ -208973,7 +204577,7 @@
 "status": "bekliyor",
 "plan": "açılışta",
 "entry": 308.25,
-"stop": 291.85,
+"stop": 291.84,
 "confl": [
 "diogenes_trend",
 "ibs_trend",
@@ -209045,11 +204649,12 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 274.86,
-"stop": 262.13,
+"entry": 274.67,
+"stop": 261.16,
 "confl": [
 "diogenes_trend",
-"ibs_trend"
+"ibs_trend",
+"pead"
 ]
 },
 {
@@ -209059,7 +204664,7 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 28.42,
+"entry": 28.43,
 "stop": 27.92,
 "confl": [
 "ibs_trend",
@@ -209071,8 +204676,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 99.49,
-"stop": 92.53,
+"entry": 99.48,
+"stop": 92.52,
 "status": "açık",
 "confl": [
 "connors",
@@ -209087,8 +204692,8 @@
 "entry_d": null,
 "exit_d": null,
 "status": "bekliyor",
-"plan": "486.95 $ üstüne çıkarsa (alış-stop emri)",
-"entry": 486.95,
+"plan": "486.96 $ üstüne çıkarsa (alış-stop emri)",
+"entry": 486.96,
 "stop": 471.37,
 "confl": [
 "minervini",
@@ -209143,7 +204748,7 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 216.46,
+"entry": 216.41,
 "stop": 211.24,
 "confl": [
 "ibs_trend",
@@ -209215,8 +204820,8 @@
 "entry_d": null,
 "exit_d": null,
 "status": "bekliyor",
-"plan": "27.27 $ üstüne çıkarsa (alış-stop emri)",
-"entry": 27.27,
+"plan": "27.28 $ üstüne çıkarsa (alış-stop emri)",
+"entry": 27.28,
 "stop": 26.31,
 "confl": [
 "ibs_trend",
@@ -209243,8 +204848,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 45.97,
-"stop": 42.75,
+"entry": 45.93,
+"stop": 42.71,
 "status": "açık",
 "confl": [
 "connors",
@@ -209273,8 +204878,8 @@
 "entry_d": null,
 "exit_d": null,
 "status": "bekliyor",
-"plan": "66.57 $ üstüne çıkarsa (alış-stop emri)",
-"entry": 66.57,
+"plan": "66.59 $ üstüne çıkarsa (alış-stop emri)",
+"entry": 66.59,
 "stop": 64.33,
 "confl": [
 "ibs_trend",
@@ -209288,8 +204893,8 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 98.08,
-"stop": 93.29,
+"entry": 98.06,
+"stop": 93.27,
 "confl": [
 "diogenes_trend",
 "ibs_trend"
@@ -209329,8 +204934,8 @@
 "sig": "2026-12-03",
 "entry_d": "2026-12-03",
 "exit_d": null,
-"entry": 147.14,
-"stop": 136.84,
+"entry": 147.1,
+"stop": 136.8,
 "status": "açık",
 "confl": [
 "connors",
@@ -209345,8 +204950,8 @@
 "entry_d": null,
 "exit_d": null,
 "status": "bekliyor",
-"plan": "249.05 $ üstüne çıkarsa (alış-stop emri)",
-"entry": 249.05,
+"plan": "249.06 $ üstüne çıkarsa (alış-stop emri)",
+"entry": 249.06,
 "stop": 244.78,
 "confl": [
 "connors",
@@ -209362,8 +204967,8 @@
 "entry_d": null,
 "exit_d": null,
 "status": "bekliyor",
-"plan": "462.52 $ üstüne çıkarsa (alış-stop emri)",
-"entry": 462.52,
+"plan": "462.54 $ üstüne çıkarsa (alış-stop emri)",
+"entry": 462.54,
 "stop": 454.91,
 "confl": [
 "ibs_trend",
@@ -209386,7 +204991,7 @@
 }
 ],
 "status": "deneniyor",
-"status_why": "Canlı denemede 1424 işlem: %40 kazanma, net -22388 $ — mezuniyet şartı (%60 + artı net) henüz yok.",
+"status_why": "Canlı denemede 1424 işlem: %40 kazanma, net -22386 $ — mezuniyet şartı (%60 + artı net) henüz yok.",
 "pending": [
 {
 "sym": "BIIB",
@@ -209396,7 +205001,7 @@
 "status": "bekliyor",
 "plan": "açılışta",
 "entry": 308.25,
-"stop": 291.85,
+"stop": 291.84,
 "confl": [
 "diogenes_trend",
 "ibs_trend",
@@ -209453,11 +205058,12 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 274.86,
-"stop": 262.13,
+"entry": 274.67,
+"stop": 261.16,
 "confl": [
 "diogenes_trend",
-"ibs_trend"
+"ibs_trend",
+"pead"
 ]
 },
 {
@@ -209467,7 +205073,7 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 28.42,
+"entry": 28.43,
 "stop": 27.92,
 "confl": [
 "ibs_trend",
@@ -209480,8 +205086,8 @@
 "entry_d": null,
 "exit_d": null,
 "status": "bekliyor",
-"plan": "486.95 $ üstüne çıkarsa (alış-stop emri)",
-"entry": 486.95,
+"plan": "486.96 $ üstüne çıkarsa (alış-stop emri)",
+"entry": 486.96,
 "stop": 471.37,
 "confl": [
 "minervini",
@@ -209523,7 +205129,7 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 216.46,
+"entry": 216.41,
 "stop": 211.24,
 "confl": [
 "ibs_trend",
@@ -209595,8 +205201,8 @@
 "entry_d": null,
 "exit_d": null,
 "status": "bekliyor",
-"plan": "27.27 $ üstüne çıkarsa (alış-stop emri)",
-"entry": 27.27,
+"plan": "27.28 $ üstüne çıkarsa (alış-stop emri)",
+"entry": 27.28,
 "stop": 26.31,
 "confl": [
 "ibs_trend",
@@ -209623,8 +205229,8 @@
 "entry_d": null,
 "exit_d": null,
 "status": "bekliyor",
-"plan": "66.57 $ üstüne çıkarsa (alış-stop emri)",
-"entry": 66.57,
+"plan": "66.59 $ üstüne çıkarsa (alış-stop emri)",
+"entry": 66.59,
 "stop": 64.33,
 "confl": [
 "ibs_trend",
@@ -209638,8 +205244,8 @@
 "exit_d": null,
 "status": "bekliyor",
 "plan": "açılışta",
-"entry": 98.08,
-"stop": 93.29,
+"entry": 98.06,
+"stop": 93.27,
 "confl": [
 "diogenes_trend",
 "ibs_trend"
@@ -209665,8 +205271,8 @@
 "entry_d": null,
 "exit_d": null,
 "status": "bekliyor",
-"plan": "249.05 $ üstüne çıkarsa (alış-stop emri)",
-"entry": 249.05,
+"plan": "249.06 $ üstüne çıkarsa (alış-stop emri)",
+"entry": 249.06,
 "stop": 244.78,
 "confl": [
 "connors",
@@ -209682,8 +205288,8 @@
 "entry_d": null,
 "exit_d": null,
 "status": "bekliyor",
-"plan": "462.52 $ üstüne çıkarsa (alış-stop emri)",
-"entry": 462.52,
+"plan": "462.54 $ üstüne çıkarsa (alış-stop emri)",
+"entry": 462.54,
 "stop": 454.91,
 "confl": [
 "ibs_trend",
@@ -209707,23 +205313,23 @@
 ],
 "tools": {
 "mc": {
-"m20_median": -41.0,
-"m20_p05": -436.0,
-"m20_p95": 453.0,
-"m20_pos": 45.0,
-"dd20_60": 67.4,
+"m20_median": -39.0,
+"m20_p05": -453.0,
+"m20_p95": 464.0,
+"m20_pos": 44.0,
+"dd20_60": 66.3,
 "runs": 3000,
 "ls_p50": 6,
 "ls_p95": 9
 },
 "vix": {
-"n": 7024,
-"base_exp": -0.86,
-"vix_exp": -1.17,
+"n": 7010,
+"base_exp": -0.84,
+"vix_exp": -1.14,
 "base_dd": 8780.0,
-"vix_dd": 10157.0,
+"vix_dd": 10081.0,
 "base_q": -0.013,
-"vix_q": -0.019,
+"vix_q": -0.018,
 "better": false
 }
 },
@@ -209731,7 +205337,7 @@
 "level": "normal",
 "text": "Kayıp serisi beklentisi: 100 işlemde genelde 6, kötü durumda 9 kayıp üst üste normal. Şu an 1."
 },
-"sig_text": "İstatistik: işlem başı -0.9 $ (90% aralık -3.0 / +1.7), t = -0.58, 38 strateji için düzeltilmiş p = 1.0. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
+"sig_text": "İstatistik: işlem başı -0.8 $ (90% aralık -3.0 / +1.7), t = -0.56, 37 strateji için düzeltilmiş p = 1.0. Şansla ayırt edilemiyor; daha çok veri gerekiyor."
 }
 ],
 "graduated": [
