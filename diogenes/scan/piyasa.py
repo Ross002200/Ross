@@ -14,6 +14,7 @@ import requests
 
 HERE = Path(__file__).parent
 NOT = HERE.parent / "data" / "gunluk_not.json"
+PLAN = HERE.parent / "data" / "aylik_plan.json"
 KAYNAK = json.loads((HERE / "piyasa_kaynak.json").read_text(encoding="utf-8"))
 TABAN = os.environ.get("DIOGENES_URL", "https://diogenes.diyarross.com")
 ONS_GRAM = 31.1034768
@@ -187,6 +188,15 @@ def gunluk_not(bugun):
     return metin[:600] if j.get("date") == bugun and metin else None
 
 
+def aylik_plan(bugun):
+    """Rutinin aylık plan dosyası; geçmiş aya aitse gönderilmez. İçeriği worker denetler."""
+    try:
+        j = json.loads(PLAN.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+    return j if isinstance(j, dict) and str(j.get("ay", "")) >= bugun[:7] else None
+
+
 def main():
     anahtar = os.environ["PIYASA_KEY"]
     bugun = dt.datetime.now(dt.timezone(dt.timedelta(hours=3))).date().isoformat()
@@ -194,10 +204,13 @@ def main():
     izleme = requests.get(f"{TABAN}/api/izleme-listesi", headers=h, timeout=20).json().get("izleme", [])
     govde = topla(izleme, os.environ.get("EVDS_KEY"), bugun)
     govde["not"] = gunluk_not(bugun)
+    plan = aylik_plan(bugun)
+    if plan is not None:
+        govde["aylik_plan"] = plan
     r = requests.post(f"{TABAN}/api/piyasa", headers={**h, "Content-Type": "application/json"}, data=json.dumps(govde, allow_nan=False), timeout=60)
     # Depo herkese açık: günlüğe özet (bütçe) yazılmaz, yalnız sayılar.
     j = r.json() if r.headers.get("content-type", "").startswith("application/json") else {}
-    print("piyasa:", r.status_code, "yazılan", j.get("yazilan"), "şüpheli", j.get("supheli"), j.get("error") or "")
+    print("piyasa:", r.status_code, "yazılan", j.get("yazilan"), "şüpheli", j.get("supheli"), j.get("error") or "", "aylık plan", j.get("aylik_plan"))
     r.raise_for_status()
     ozet = j.get("ozet") or {}
     if ozet.get("bildirim"):

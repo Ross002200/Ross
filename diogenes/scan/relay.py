@@ -1,7 +1,7 @@
 """Claude rutinlerinden gelen dosyaları repoya taşır.
 
 Zamanlanmış Claude oturumları bu repoya push edemiyor. Onun yerine çıktılarını (night.json, brief.json,
-macro.json) ntfy'deki veri konusuna dosya eki olarak yüklüyorlar; bu betik son 12 saatin eklerini
+macro.json, aylik_plan.json ...) ntfy'deki veri konusuna dosya eki olarak yüklüyorlar; bu betik son 12 saatin eklerini
 indirip doğrular ve yerine yazar. GitHub Actions her taramadan önce çalıştırır.
 """
 import json
@@ -15,10 +15,11 @@ DATA = HERE.parent / "data"
 CFG = json.loads((HERE / "config.json").read_text())
 TARGETS = {"night.json": DATA / "night.json", "brief.json": DATA / "brief.json", "macro.json": HERE / "macro.json",
            "research_in.json": DATA / "research_in.json", "week_plan.json": DATA / "week_plan.json", "review.json": DATA / "reviews.json",
-           "gunluk_not.json": DATA / "gunluk_not.json"}
+           "gunluk_not.json": DATA / "gunluk_not.json", "aylik_plan.json": DATA / "aylik_plan.json"}
 REQUIRED = {"night.json": ("date", "risk_flag", "stocks"), "brief.json": ("generated", "text"), "macro.json": ("events",),
             "research_in.json": ("generated", "week", "ideas"), "week_plan.json": ("generated", "week", "days"),
-            "review.json": ("generated", "date", "trades"), "gunluk_not.json": ("date", "text")}
+            "review.json": ("generated", "date", "trades"), "gunluk_not.json": ("date", "text"),
+            "aylik_plan.json": ("ay", "kaynak", "ust", "fon_ici", "hisseler")}
 
 
 def main():

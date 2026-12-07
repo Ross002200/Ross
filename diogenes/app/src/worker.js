@@ -7,6 +7,7 @@ import {karneHesapla,dokum,sikHarcamalar,gecmisTahmin,uyariKontrol,karneBildirim
 import {degerle,politikaKontrol,tufeYillik} from "./varlik.js";
 import {taksitOnerileri,otomatikAylik,taksitEslesme,BORC_DUS,taksitGeriAlSql} from "./borc.js";
 import {planDurumu,yatirimOnerisi,payKontrol,alimSql,hatirlatma} from "./yatirim.js";
+import {aylikPlanDogrula,aylikPaylar,planKarsilastir,planKaydetSql,aylikUygulaSql,aylikGecSql,planYokHatirlatma,planHataBildirimi} from "./aylikplan.js";
 import Anthropic from "@anthropic-ai/sdk";
 import {aracGirdisi,harcamaSuz,taslakOzeti,asistanDongusu,sohbetDolu,GUNLUK_SORU,SOHBET_TUR,MESAJ_MAX} from "./asistan.js";
 
@@ -71,9 +72,10 @@ async function durumYaniti(env,ay,bugun){
   const bekleyen=await hepsi(env,"SELECT * FROM oneriler WHERE durum='bekliyor' ORDER BY id");
   const esleme=(await hepsi(env,"SELECT kelime,zarf_id FROM zarf_eslemeleri")).map(r=>[r.kelime,r.zarf_id]);
   const vd=await varlikDurumu(env,v,bugun);
+  const ap=await env.DB.prepare("SELECT govde FROM aylik_plan WHERE durum='bekliyor' ORDER BY ay DESC LIMIT 1").first();
   return {bugun,ay,kurulum:v.ayarlar.kurulum==="1",getiri:Number(v.ayarlar.getiri||"0"),durum:v.durum(ay),
     oneriler:bekleyen.map(r=>oneriGorunum({id:r.id,tur:r.tur,detay:JSON.parse(r.detay_json)},{durum:v.durum,zarfAd,merdiven:v.merdiven,mctx:v.mctx,yatirim:v.yatirim})),
-    merdiven:merdivenDurumu(v.merdiven,v.mctx),zarflar:v.zarflar,gelirPlani:v.gelirPlani,abonelikler:v.abonelikler,borclar:v.borclar,birikimler:v.birikimler,aylikToplam:v.mctx.aylikToplam,izleme:v.izleme,serit:seritOlustur(await hepsi(env,"SELECT * FROM piyasa WHERE kod IN ('USDTRY','GRAM','XU100') AND gun>=?",gunEkle(bugun,-10)),bugun),sik:sikHarcamalar(v.harcamalar,bugun),tahmin:{esleme,gecmis:gecmisTahmin(v.harcamalar,bugun)},varlik:vd.varlik,varliklar:v.varliklar,politika:v.politika,yatirim:planYaniti(v),piyasaVarsayim:vd.piyasaVarsayim};
+    merdiven:merdivenDurumu(v.merdiven,v.mctx),zarflar:v.zarflar,gelirPlani:v.gelirPlani,abonelikler:v.abonelikler,borclar:v.borclar,birikimler:v.birikimler,aylikToplam:v.mctx.aylikToplam,izleme:v.izleme,serit:seritOlustur(await hepsi(env,"SELECT * FROM piyasa WHERE kod IN ('USDTRY','GRAM','XU100') AND gun>=?",gunEkle(bugun,-10)),bugun),sik:sikHarcamalar(v.harcamalar,bugun),tahmin:{esleme,gecmis:gecmisTahmin(v.harcamalar,bugun)},varlik:vd.varlik,varliklar:v.varliklar,politika:v.politika,yatirim:planYaniti(v),aylikPlan:ap?planKarsilastir(JSON.parse(ap.govde),v.yatirimPay,v.varliklar):null,piyasaVarsayim:vd.piyasaVarsayim};
 }
 async function zarfKontrol(env,zarfId){
   if(zarfId==null)return;
@@ -328,6 +330,20 @@ async function piyasaGorunumu(env,bugun){
   for(const g of pano.gruplar)for(const k of g.kartlar)k.uzun=uzunDegisim(aylik,k.kod);
   return {pano,karne:karne(aylik,kalemler)};
 }
+// Aylık plan piyasa gövdesiyle gelir; geçersizse piyasa yazımı bozulmaz, kullanıcıya (ay+neden başına bir kez) bildirim gider.
+async function aylikPlanAl(env,ham,bugun){
+  let p;
+  try{p=aylikPlanDogrula(ham,bugun);}
+  catch(e){
+    if(!(e instanceof Hata))throw e;
+    const gon=new Set((await hepsi(env,"SELECT anahtar FROM uyarilar WHERE anahtar LIKE 'aylikplan:hata:%'")).map(r=>r.anahtar));
+    const u=planHataBildirimi(bugun,e.message,gon);
+    if(u&&await bildirimGonder(env,u,"aylikplan").catch(x=>{console.error("aylık plan bildirimi",x&&x.message);return false;}))await uyariYaz(env,u.anahtar,bugun);
+    return "ret: "+e.message;
+  }
+  const r=await env.DB.batch(planKaydetSql(p,nowIso()).map(([s,...a])=>env.DB.prepare(s).bind(...a)));
+  return r[1].meta.changes?"bekliyor":"yok sayıldı";
+}
 async function piyasaYaz(env,b,bugun){
   const g=piyasaGovdeDogrula(b),st=[];
   for(const r of g.satirlar)st.push(env.DB.prepare("INSERT INTO piyasa(gun,kod,grup,tip,ad,deger,birim,kaynak,durum) VALUES(?,?,?,?,?,?,?,?,?) ON CONFLICT(gun,kod) DO UPDATE SET grup=excluded.grup,tip=excluded.tip,ad=excluded.ad,deger=excluded.deger,birim=excluded.birim,kaynak=excluded.kaynak,durum=excluded.durum").bind(r.gun,r.kod,r.grup,r.tip,r.ad,r.deger,r.birim,r.kaynak,r.durum));
@@ -338,7 +354,8 @@ async function piyasaYaz(env,b,bugun){
   const v=await veriYukle(env),{pano}=await piyasaGorunumu(env,bugun);
   const ozet=ozetMetni({pano,durum:v.ayarlar.kurulum==="1"?v.durum(bugun.slice(0,7)):null,bugun,not:g.not});
   await env.DB.prepare("INSERT INTO ozetler(gun,metin,bildirim,olusturma) VALUES(?,?,?,?) ON CONFLICT(gun) DO UPDATE SET metin=excluded.metin,bildirim=excluded.bildirim,olusturma=excluded.olusturma").bind(g.gun,ozet.metin,ozet.bildirim,nowIso()).run();
-  return {ok:true,yazilan:g.satirlar.length,supheli:g.satirlar.filter(r=>r.durum==="supheli").length,ozet};
+  const aylik_plan=b.aylik_plan!=null?await aylikPlanAl(env,b.aylik_plan,bugun):null;
+  return {ok:true,yazilan:g.satirlar.length,supheli:g.satirlar.filter(r=>r.durum==="supheli").length,ozet,aylik_plan};
 }
 async function piyasaApi(req,env,url,bugun){
   if(!(await piyasaYetkili(req,env)))return json({error:"Yetkisiz."},401);
@@ -454,6 +471,21 @@ async function yatirimAlim(env,b,bugun){
   catch(e){if(await kayitli())return zaten;if(/NOT NULL/.test(String(e&&e.message)))throw new Hata("Plan bu arada değişti; sayfayı yenile.");throw e;}
   return {ok:true};
 }
+async function aylikPlanKarar(env,b){
+  const ay=String(b.ay||""),row=await env.DB.prepare("SELECT govde,durum FROM aylik_plan WHERE ay=?").bind(ay).first();
+  if(!row)throw new Hata("Plan bulunamadı.");
+  if(row.durum!=="bekliyor")throw new Hata("Bu plan zaten karara bağlandı.");
+  const zaten=()=>{throw new Hata("Bu plan zaten karara bağlandı.");};
+  if(b.karar==="gec"){const [s,...a]=aylikGecSql(ay,nowIso());if(!(await env.DB.prepare(s).bind(...a).run()).meta.changes)zaten();return {ok:true};}
+  if(b.karar!=="uygula")throw new Hata("Geçersiz karar.");
+  const plan=JSON.parse(row.govde),v=await veriYukle(env),k=planKarsilastir(plan,v.yatirimPay,v.varliklar);
+  if(k.engel)throw new Hata(k.engel);
+  let r;
+  try{r=await env.DB.batch(aylikUygulaSql(ay,v.yatirimPay,aylikPaylar(plan),nowIso()).map(([s,...a])=>env.DB.prepare(s).bind(...a)));}
+  catch(e){if(/NOT NULL/.test(String(e&&e.message)))throw new Hata("Paylar bu arada değişti; sayfayı yenile.");throw e;}
+  if(!r.at(-1).meta.changes)zaten();
+  return {ok:true};
+}
 async function yatirimIptal(env,b){
   const r=await env.DB.prepare("UPDATE yatirim_pay SET bekleyen_kurus=0 WHERE id=?").bind(Number(b.pay_id)||0).run();
   if(!r.meta.changes)throw new Hata("Pay bulunamadı.");
@@ -513,6 +545,7 @@ async function api(req,env,url,ctx){
     if(p==="/api/liste"&&m==="PUT")return json(await listeKaydet(env,b,bugun));
     if(p==="/api/yatirim/alim"&&m==="POST")return json(await yatirimAlim(env,b,bugun));
     if(p==="/api/yatirim/iptal"&&m==="POST")return json(await yatirimIptal(env,b));
+    if(p==="/api/aylik-plan"&&m==="POST")return json(await aylikPlanKarar(env,b));
     if(p==="/api/ayar"&&m==="POST")return json(await ayarKaydet(env,b,bugun));
   }catch(e){if(e instanceof Hata)return json({error:e.message},400);throw e;}
   return json({error:"Bulunamadı."},404);
@@ -638,6 +671,10 @@ async function zamanli(env,cron,simdi){
     if(kb&&await bildirimGonder(env,kb,"karne").catch(e=>{console.error("karne bildirimi",e&&e.message);return false;}))await uyariYaz(env,kb.anahtar,gun);
     const ya=`yatirim:${gun.slice(0,7)}`,hb=hatirlatma(gun,planYaniti(v).bekleyen,new Set((await hepsi(env,"SELECT anahtar FROM uyarilar WHERE anahtar=?",ya)).map(r=>r.anahtar)),tl);
     if(hb&&await bildirimGonder(env,hb,"yatirim").catch(e=>{console.error("yatırım bildirimi",e&&e.message);return false;}))await uyariYaz(env,hb.anahtar,gun);
+    const ayk=gun.slice(0,7),[buAy,herhangi,yokG]=await Promise.all([env.DB.prepare("SELECT 1 AS x FROM aylik_plan WHERE ay=?").bind(ayk).first(),
+      env.DB.prepare("SELECT 1 AS x FROM aylik_plan LIMIT 1").first(),hepsi(env,"SELECT anahtar FROM uyarilar WHERE anahtar=?",`aylikplan:yok:${ayk}`)]);
+    const py=planYokHatirlatma(gun,{buAyVar:!!buAy,herhangiVar:!!herhangi},new Set(yokG.map(r=>r.anahtar)));
+    if(py&&await bildirimGonder(env,py,"aylikplan").catch(e=>{console.error("aylık plan bildirimi",e&&e.message);return false;}))await uyariYaz(env,py.anahtar,gun);
   }
   console.log(gun,cron,"öneri",yeni.length);
 }

@@ -119,3 +119,22 @@ def test_inceleme_tam_izleme_listesi_govdesi_sinirin_altinda():
     boyut = len(json.dumps(g, allow_nan=False).encode("utf-8"))
     assert boyut < 400 * 1024, boyut
     assert sum(1 for a in g["aylik"] if a["kod"] == "MEVDUAT") <= 15, "haftalık/günlük seri aya indirgenir"
+
+
+def test_aylik_plan(tmp_path, monkeypatch):
+    monkeypatch.setattr(P, "PLAN", tmp_path / "aylik_plan.json")
+    assert P.aylik_plan("2027-01-04") is None
+    (tmp_path / "aylik_plan.json").write_text("bozuk", encoding="utf-8")
+    assert P.aylik_plan("2027-01-04") is None
+    (tmp_path / "aylik_plan.json").write_text(json.dumps({"ay": "2026-12", "hisseler": []}), encoding="utf-8")
+    assert P.aylik_plan("2027-01-04") is None, "geçen ayın planı gönderilmez"
+    govde = {"ay": "2027-01", "hisseler": []}
+    (tmp_path / "aylik_plan.json").write_text(json.dumps(govde), encoding="utf-8")
+    assert P.aylik_plan("2027-01-04") == govde
+    assert P.aylik_plan("2026-12-30") == govde, "gelecek ayın planı da gider (worker denetler)"
+
+
+def test_relay_aylik_plan():
+    import relay
+    assert relay.TARGETS["aylik_plan.json"].name == "aylik_plan.json"
+    assert relay.REQUIRED["aylik_plan.json"] == ("ay", "kaynak", "ust", "fon_ici", "hisseler")

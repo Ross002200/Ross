@@ -292,6 +292,23 @@ function hesapMakineleri(V){
     h("details",{},h("summary",{},"Mevduat hesabı"),alan("Anapara (₺)",mAna),alan("Yıllık faiz (%)",mFaiz),alan("Vade (gün)",mGun),alan("Stopaj (%)",mSto),mSon),
     h("details",{},h("summary",{},"Hedefe aylık ne gerekir?"),alan("Hedef (₺)",hHed),alan("Süre (ay)",hSure),alan("Beklenen yıllık getiri (%)",hGet),hSon),not);
 }
+function aylikPlanKarti(){
+  const P=D.aylikPlan;if(!P)return null;
+  const yz=x=>x==null?"—":"%"+String(x).replace(".",",");
+  const karar=k=>is(()=>api("/api/aylik-plan",{method:"POST",govde:{ay:P.ay,karar:k}}),k==="uygula"?"Paylar güncellendi.":"Bu ay geçildi.");
+  const bag=(href,metin)=>h("a",{href,target:"_blank",rel:"noopener noreferrer"},metin);
+  return h("section",{class:"kart"},h("h2",{},P.baslik),
+    h("ul",{class:"gecmis"},
+      P.satirlar.map(s=>h("li",{},h("span",{},s.ad,h("small",{},s.eski==null?`yeni · ${yz(s.yeni)}`:s.eski===s.yeni?yz(s.yeni):`${yz(s.eski)} → ${yz(s.yeni)}`)))),
+      P.cikan.map(c=>h("li",{},h("span",{},c.ad,h("small",{},`çıkıyor · ${yz(c.oran)}`))))),
+    P.aktarim.map(a=>h("p",{class:"uyari"},`${a.ad} payında biriken ${tl(a.tutar)} ${P.hedef} payına aktarılacak.`)),
+    P.engel&&h("p",{class:"uyari"},P.engel),
+    h("p",{},bag(P.kaynak.bulten_url,"Bülten")," · ",bag(P.kaynak.agirlik_url,"Endeks ağırlıkları")),
+    h("div",{class:"dugmeler"},
+      h("button",{class:"ana",disabled:!!P.engel,onclick:()=>karar("uygula")},"Uygula"),
+      h("button",{onclick:()=>{if(confirm("Bu ayın planı geçilsin mi? Paylar değişmez."))karar("gec");}},"Bu ay geç")),
+    h("small",{},"Kaynağı sen seçtin; Diogenes yalnız takip eder. Tavsiye değil."));
+}
 function yatirimKarti(){
   const Y=D.yatirim,ed=listeEditoru("yatirim_pay");
   const sec=h("select",{"aria-label":"Yatırım basamağı",onchange:e=>e.target.value&&is(()=>api("/api/ayar",{method:"POST",govde:{anahtar:"yatirim_basamak",deger:e.target.value}}),"Kaydedildi.").then(()=>{e.target.value=String(D.yatirim.basamak_id??"");})},
@@ -346,6 +363,7 @@ function hedeflerEkrani(){
         :h("p",{},"Henüz kural koymadın. Örnek kural türleri: sınıf bandı, tek varlık sınırı, acil durum fonu."),
       h("details",{},h("summary",{},"Kuralları düzenle"),polEd.el,h("div",{class:"dugmeler"},h("button",{class:"ana",onclick:()=>is(polEd.kaydet,"Kaydedildi.")},"Kaydet"))),
       h("small",{},"Kuralları sen koyarsın; Diogenes yalnız uyup uymadığını gösterir.")),
+    aylikPlanKarti(),
     yatirimKarti(),
     h("section",{class:"kart"},h("h2",{},"Finansal özgürlük"),h("div",{class:"buyuk"},`%${oran}`),h("div",{class:"cubuk"},h("i",{style:`width:${oran}%`})),
       h("small",{},`Birikim ${tl(birikim)} · Hedef ${tl(hedef)} (yıllık zarf giderinin 25 katı, %4 kuralı)`),alan("Aylık ek birikim (₺)",ekG),sonuc),
