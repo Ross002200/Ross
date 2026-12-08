@@ -287,8 +287,10 @@ export function alimDogrula(b,pay,bugun){
   b=b||{};
   const istek=metinDogrula(b.istek_id,"İstek kimliği",80),tutar=tutarDogrula(b.tutar),tarih=gunDogrula(b.tarih,bugun);
   if(tarih>bugun)throw new Hata("Tarih gelecekte olamaz.");
+  const komisyon=b.komisyon==null||String(b.komisyon).trim()===""?0:tutarDogrula(b.komisyon,{sifir:true});
+  if(komisyon>tutar)throw new Hata("Komisyon ödenen tutardan büyük olamaz.");
   const para=pay.tur==="tl"||pay.tur==="mevduat";
-  return {istek,tutar,miktar:para?tutar/100:miktarDogrula(b.miktar,ONDALIK[pay.tur],false),ondalik:ONDALIK[pay.tur],tarih,varlikId:pay.tur==="mevduat"?null:kimlik(b.varlik_id)};
+  return {istek,tutar,komisyon,miktar:para?tutar/100:miktarDogrula(b.miktar,ONDALIK[pay.tur],false),ondalik:ONDALIK[pay.tur],tarih,varlikId:pay.tur==="mevduat"?null:kimlik(b.varlik_id)};
 }
 
 // Zamanlayıcının önerileri. Kurulumdan (baslangic) önceki günler için öneri üretilmez; aynı anahtar ikinci kez üretilmez.

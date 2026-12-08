@@ -299,7 +299,7 @@ function aylikPlanKarti(){
   const bag=(href,metin)=>h("a",{href,target:"_blank",rel:"noopener noreferrer"},metin);
   return h("section",{class:"kart"},h("h2",{},P.baslik),
     h("ul",{class:"gecmis"},
-      P.satirlar.map(s=>h("li",{},h("span",{},s.ad,h("small",{},s.eski==null?`yeni · ${yz(s.yeni)}`:s.eski===s.yeni?yz(s.yeni):`${yz(s.eski)} → ${yz(s.yeni)}`)))),
+      P.satirlar.map(s=>h("li",{},h("span",{},s.ad,h("small",{},(s.eski==null?`yeni · ${yz(s.yeni)}`:s.eski===s.yeni?yz(s.yeni):`${yz(s.eski)} → ${yz(s.yeni)}`)+(s.tl!=null?` · ${tl(s.tl)}`:""))))),
       P.cikan.map(c=>h("li",{},h("span",{},c.ad,h("small",{},`çıkıyor · ${yz(c.oran)}`))))),
     P.aktarim.map(a=>h("p",{class:"uyari"},`${a.ad} payında biriken ${tl(a.tutar)} ${P.hedef} payına aktarılacak.`)),
     P.engel&&h("p",{class:"uyari"},P.engel),
@@ -309,6 +309,16 @@ function aylikPlanKarti(){
       h("button",{onclick:()=>{if(confirm("Bu ayın planı geçilsin mi? Paylar değişmez."))karar("gec");}},"Bu ay geç")),
     h("small",{},"Kaynağı sen seçtin; Diogenes yalnız takip eder. Tavsiye değil."));
 }
+function payNotu(p){
+  const g=(D.yatirim.gorunum||[]).find(x=>x.pay_id===p.id)||{},s=[`Bekleyen ${tl(p.bekleyen_kurus)}`];
+  if(g.aylik!=null)s.push(`ayda ≈ ${tl(g.aylik)}`);
+  if(p.bekleyen_kurus>0){if(g.fiyatYok)s.push("fiyat yok");else if(g.lot!=null)s.push(g.yeter?`1 lota yetiyor (≈ ${g.adet} lot)`:`1 lot ≈ ${tl(g.lot)}, ${tl(g.eksik)} eksik`);}
+  return s.join(" · ");
+}
+function tutarAyari(anahtar,etiket,deger){
+  const i=h("input",{inputmode:"decimal",value:tlYaz(deger),placeholder:"boş"});
+  return alan(etiket,h("span",{},i,h("button",{type:"button",onclick:()=>is(()=>api("/api/ayar",{method:"POST",govde:{anahtar,deger:i.value}}),"Kaydedildi.")},"Kaydet")));
+}
 function yatirimKarti(){
   const Y=D.yatirim,ed=listeEditoru("yatirim_pay");
   const sec=h("select",{"aria-label":"Yatırım basamağı",onchange:e=>e.target.value&&is(()=>api("/api/ayar",{method:"POST",govde:{anahtar:"yatirim_basamak",deger:e.target.value}}),"Kaydedildi.").then(()=>{e.target.value=String(D.yatirim.basamak_id??"");})},
@@ -317,11 +327,14 @@ function yatirimKarti(){
     !Y.paylar.length&&h("p",{},"Henüz pay girmedin. Payları sen belirlersin; Diogenes yalnız hesaplar."),
     Y.basamak_id!=null&&!Y.havuz&&Y.onceki&&h("p",{},`Plan henüz başlamadı. Önündeki basamak: ${Y.onceki.ad}${Y.onceki.kalan==null?".":`, kalan ${tl(Y.onceki.kalan)}.`}`),
     Y.fazla&&h("p",{class:"uyari"},"Bekleyenler basamaktaki paradan fazla. Bekleyeni iptal et ya da basamağın birikenini düzelt."),
-    Y.paylar.length>0&&h("ul",{class:"gecmis"},Y.paylar.map(p=>h("li",{},h("span",{},`${p.ad} · %${String(p.oran).replace(".",",")}`,h("small",{},`Bekleyen ${tl(p.bekleyen_kurus)}`)),
+    Y.paylar.length>0&&h("ul",{class:"gecmis"},Y.paylar.map(p=>h("li",{},h("span",{},`${p.ad} · %${String(p.oran).replace(".",",")}`,h("small",{},payNotu(p))),
       p.bekleyen_kurus>0&&h("span",{class:"islemler"},h("button",{onclick:()=>alimFormu(p)},"Aldım"),
         h("button",{onclick:()=>{if(confirm(`${p.ad} için bekleyen tutar iptal edilsin mi? Para basamakta kalır.`))is(()=>api("/api/yatirim/iptal",{method:"POST",govde:{pay_id:p.id}}),"İptal edildi.");}},"İptal"))))),
     Y.paylasilmamis>0&&h("p",{},`Paylaşılmamış: ${tl(Y.paylasilmamis)}`),
     alan("Yatırım basamağı",sec),
+    h("details",{},h("summary",{},"Tutar ayarları"),
+      tutarAyari("yatirim_aylik","Aylık yatırım tutarı (₺)",Y.aylik),
+      tutarAyari("yatirim_alt_sinir","TL/mevduat alt sınırı (₺)",Y.altSinir||null)),
     h("details",{},h("summary",{},"Payları düzenle"),ed.el,h("div",{class:"dugmeler"},h("button",{class:"ana",onclick:()=>is(ed.kaydet,"Kaydedildi.")},"Kaydet"))),
     h("small",{},"Payları sen koyarsın; hesap, tavsiye değil."));
 }
@@ -329,11 +342,12 @@ function alimFormu(p){
   const para=p.tur==="tl"||p.tur==="mevduat",ayni=p.tur==="mevduat"?[]:(D.varliklar||[]).filter(v=>v.tur===p.tur&&v.kod===p.kod),istek_id=crypto.randomUUID();
   sayfa(`${p.ad}: alım kaydı`,[
     alan("Ödenen (₺)",h("input",{name:"tutar",inputmode:"decimal",required:true,value:tlYaz(p.bekleyen_kurus)})),
+    alan("Komisyon (₺, isteğe bağlı)",h("input",{name:"komisyon",inputmode:"decimal",placeholder:"0"})),
     !para&&alan(MIKTAR_ETIKET[p.tur],h("input",{name:"miktar",inputmode:"decimal",required:true,placeholder:"ör. 5,25"})),
     alan("Tarih",h("input",{name:"tarih",type:"date",required:true,value:D.bugun,max:D.bugun})),
     ayni.length>0&&alan("Eklenecek varlık",h("select",{name:"varlik_id"},ayni.map(v=>h("option",{value:v.id},v.ad)),h("option",{value:""},"Yeni varlık"))),
   ],async f=>{
-    const r=await api("/api/yatirim/alim",{method:"POST",govde:{istek_id,pay_id:p.id,tutar:f.get("tutar"),miktar:f.get("miktar"),tarih:f.get("tarih"),varlik_id:f.get("varlik_id")||null}});
+    const r=await api("/api/yatirim/alim",{method:"POST",govde:{istek_id,pay_id:p.id,tutar:f.get("tutar"),komisyon:f.get("komisyon"),miktar:f.get("miktar"),tarih:f.get("tarih"),varlik_id:f.get("varlik_id")||null}});
     bildir(r.mesaj||"Kaydedildi.");
   });
 }
@@ -436,7 +450,8 @@ function karneEkrani(){
       h("section",{class:"kart"},h("h2",{},k.kapandi?"Ay karnesi":"Şimdiye kadar"),
         h("div",{class:"kozet"},[["Gelir",tl(t.gelir)],["Harcanan",tl(t.harcanan)],["Tasarruf",t.tasarrufOrani==null?"—":`%${Math.round(t.tasarrufOrani*100)}`]]
           .map(([a,b])=>h("div",{},h("small",{},a),h("b",{},b)))),
-        t.birikime>0&&h("small",{},`Birikime aktarılan: ${tl(t.birikime)}`)),
+        t.birikime>0&&h("small",{},`Birikime aktarılan: ${tl(t.birikime)}`),
+        k.yatirim&&k.yatirim.adet>0&&h("small",{},`Yatırım: ${k.yatirim.adet} alım, ${tl(k.yatirim.tutar)} · komisyon ${tl(k.yatirim.komisyon)}${k.yatirim.tutar>0?` (%${(k.yatirim.komisyon/k.yatirim.tutar*100).toFixed(1).replace(".",",")})`:""}`)),
       h("section",{class:"kart"},h("h2",{},"Zarflar"),
         veriVar?h("table",{class:"karne"},h("tr",{},h("th",{},""),h("th",{},"Plan"),h("th",{},"Harcanan"),h("th",{},"Fark"),h("th",{},"Geçen aya göre")),
           k.zarflar.map(z=>h("tr",{},h("td",{},z.ad+(z.aktif?"":" (kapalı)")),h("td",{},tl(z.plan)),h("td",{},tl(z.harcanan)),

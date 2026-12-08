@@ -1,12 +1,12 @@
 // Diogenes sunucusu (Cloudflare Worker + D1). Tek kullanıcı: şifreli giriş, imzalı çerez.
 // Bütün hesaplar src/core.js'te (saf, testli); burası yalnız HTTP, D1 ve zamanlayıcı.
-import {Hata,ayAdi,istanbulGun,durumOlusturucu,bekleyenDus,merdivenDurumu,dagitimOner,gunlukOneriler,uygulaSql,oneriGorunum,listeDogrula,LISTE_SUTUNLARI,harcamaDogrula,gelirDogrula,alimDogrula,gecerliGun,tl,metinDogrula,gunEkle} from "./core.js";
+import {Hata,ayAdi,istanbulGun,durumOlusturucu,bekleyenDus,merdivenDurumu,dagitimOner,gunlukOneriler,uygulaSql,oneriGorunum,listeDogrula,LISTE_SUTUNLARI,harcamaDogrula,gelirDogrula,alimDogrula,gecerliGun,tl,metinDogrula,gunEkle,tutarDogrula} from "./core.js";
 import {panoGorunum,seritOlustur,karne,ozetMetni,piyasaGovdeDogrula,uzunDegisim} from "./piyasa.js";
 import {zarfAdiCoz,zarfBul,esleKelimeleri,planBul,bugunCevabi} from "./dazai.js";
 import {karneHesapla,dokum,sikHarcamalar,gecmisTahmin,uyariKontrol,karneBildirimi,harcamaHizi,zarfTahmini} from "./harcama.js";
 import {degerle,politikaKontrol,tufeYillik} from "./varlik.js";
 import {taksitOnerileri,otomatikAylik,taksitEslesme,BORC_DUS,taksitGeriAlSql} from "./borc.js";
-import {planDurumu,yatirimOnerisi,payKontrol,alimSql,hatirlatma} from "./yatirim.js";
+import {planDurumu,yatirimOnerisi,payKontrol,alimSql,hatirlatma,payGorunum,yatirimKarnesi,fiyatSql} from "./yatirim.js";
 import {aylikPlanDogrula,aylikPaylar,planKarsilastir,planKaydetSql,aylikUygulaSql,aylikGecSql,planYokHatirlatma,planHataBildirimi} from "./aylikplan.js";
 import Anthropic from "@anthropic-ai/sdk";
 import {aracGirdisi,harcamaSuz,taslakOzeti,asistanDongusu,sohbetDolu,GUNLUK_SORU,SOHBET_TUR,MESAJ_MAX} from "./asistan.js";
@@ -58,6 +58,14 @@ async function veriYukle(env){
 const oneriEkle=(env,tur,anahtar,detay)=>env.DB.prepare("INSERT INTO oneriler(tur,anahtar,detay_json,olusturma) VALUES(?,?,?,?) ON CONFLICT(anahtar) DO NOTHING").bind(tur,anahtar,JSON.stringify(detay),nowIso()).run();
 
 const planYaniti=v=>({...planDurumu(merdivenDurumu(v.merdiven,v.mctx),v.yatirimPay,v.yatirim.basamakId),paylar:v.yatirimPay});
+const payAyar=v=>({altSinir:Number(v.ayarlar.yatirim_alt_sinir||0),aylik:v.ayarlar.yatirim_aylik?Number(v.ayarlar.yatirim_aylik):null});
+// Payların son 10 gündeki geçerli fiyatı (en yenisi kazanır); bayat ya da şüpheli fiyat yok sayılır.
+async function payFiyatlari(env,paylar,bugun){
+  const q=fiyatSql(paylar.map(p=>p.kod),gunEkle(bugun,-10));if(!q)return {};
+  const r=await hepsi(env,...q);
+  return Object.fromEntries(r.map(x=>[x.kod,{deger:x.deger,gun:x.gun}]));
+}
+const yatirimKarneSatiri=async(env,a)=>yatirimKarnesi(await hepsi(env,"SELECT tarih,tutar_kurus,komisyon_kurus FROM yatirim_alim WHERE tarih LIKE ?",a+"%"),a);
 const planMetni=v=>{const y=planYaniti(v);return {basamak:y.basamak_ad,basamakta:tl(y.havuz),bekleyen:tl(y.bekleyen),paylasilmamis:tl(y.paylasilmamis),onceki_basamak:y.onceki&&{ad:y.onceki.ad,kalan:y.onceki.kalan==null?null:tl(y.onceki.kalan)},paylar:y.paylar.map(p=>({ad:p.ad,tur:p.tur,kod:p.kod,oran_yuzde:p.oran,bekleyen:tl(p.bekleyen_kurus)}))};};
 async function varlikDurumu(env,v,bugun){
   const kodlar=[...new Set(v.varliklar.map(x=>x.kod).filter(Boolean))];
@@ -73,9 +81,10 @@ async function durumYaniti(env,ay,bugun){
   const esleme=(await hepsi(env,"SELECT kelime,zarf_id FROM zarf_eslemeleri")).map(r=>[r.kelime,r.zarf_id]);
   const vd=await varlikDurumu(env,v,bugun);
   const ap=await env.DB.prepare("SELECT govde FROM aylik_plan WHERE durum='bekliyor' ORDER BY ay DESC LIMIT 1").first();
+  const pa=payAyar(v),pf=await payFiyatlari(env,v.yatirimPay,bugun);
   return {bugun,ay,kurulum:v.ayarlar.kurulum==="1",getiri:Number(v.ayarlar.getiri||"0"),durum:v.durum(ay),
     oneriler:bekleyen.map(r=>oneriGorunum({id:r.id,tur:r.tur,detay:JSON.parse(r.detay_json)},{durum:v.durum,zarfAd,merdiven:v.merdiven,mctx:v.mctx,yatirim:v.yatirim})),
-    merdiven:merdivenDurumu(v.merdiven,v.mctx),zarflar:v.zarflar,gelirPlani:v.gelirPlani,abonelikler:v.abonelikler,borclar:v.borclar,birikimler:v.birikimler,aylikToplam:v.mctx.aylikToplam,izleme:v.izleme,serit:seritOlustur(await hepsi(env,"SELECT * FROM piyasa WHERE kod IN ('USDTRY','GRAM','XU100') AND gun>=?",gunEkle(bugun,-10)),bugun),sik:sikHarcamalar(v.harcamalar,bugun),tahmin:{esleme,gecmis:gecmisTahmin(v.harcamalar,bugun)},varlik:vd.varlik,varliklar:v.varliklar,politika:v.politika,yatirim:planYaniti(v),aylikPlan:ap?planKarsilastir(JSON.parse(ap.govde),v.yatirimPay,v.varliklar):null,piyasaVarsayim:vd.piyasaVarsayim};
+    merdiven:merdivenDurumu(v.merdiven,v.mctx),zarflar:v.zarflar,gelirPlani:v.gelirPlani,abonelikler:v.abonelikler,borclar:v.borclar,birikimler:v.birikimler,aylikToplam:v.mctx.aylikToplam,izleme:v.izleme,serit:seritOlustur(await hepsi(env,"SELECT * FROM piyasa WHERE kod IN ('USDTRY','GRAM','XU100') AND gun>=?",gunEkle(bugun,-10)),bugun),sik:sikHarcamalar(v.harcamalar,bugun),tahmin:{esleme,gecmis:gecmisTahmin(v.harcamalar,bugun)},varlik:vd.varlik,varliklar:v.varliklar,politika:v.politika,yatirim:{...planYaniti(v),...pa,gorunum:payGorunum(v.yatirimPay,{fiyatlar:pf,...pa})},aylikPlan:ap?planKarsilastir(JSON.parse(ap.govde),v.yatirimPay,v.varliklar,pa.aylik):null,piyasaVarsayim:vd.piyasaVarsayim};
 }
 async function zarfKontrol(env,zarfId){
   if(zarfId==null)return;
@@ -452,6 +461,12 @@ async function ayarKaydet(env,b,bugun){
     await env.DB.prepare("INSERT INTO ayarlar(anahtar,deger) VALUES('yatirim_basamak',?) ON CONFLICT(anahtar) DO UPDATE SET deger=excluded.deger").bind(String(id)).run();
     return {ok:true};
   }
+  if(b.anahtar==="yatirim_aylik"||b.anahtar==="yatirim_alt_sinir"){
+    if(b.deger==null||String(b.deger).trim()===""){await env.DB.prepare("DELETE FROM ayarlar WHERE anahtar=?").bind(b.anahtar).run();return {ok:true};}
+    const k=tutarDogrula(b.deger);
+    await env.DB.prepare("INSERT INTO ayarlar(anahtar,deger) VALUES(?,?) ON CONFLICT(anahtar) DO UPDATE SET deger=excluded.deger").bind(b.anahtar,String(k)).run();
+    return {ok:true};
+  }
   throw new Hata("Bilinmeyen ayar.");
 }
 // ---- Yatırım planı
@@ -464,7 +479,7 @@ async function yatirimAlim(env,b,bugun){
   const plan=planYaniti(v);
   if(plan.basamak_id==null)throw new Hata("Yatırım basamağını seç.");
   if(!(pay.bekleyen_kurus>0))throw new Hata("Bu payda bekleyen para yok.");
-  if(Math.min(a.tutar,pay.bekleyen_kurus)>plan.havuz)throw new Hata("Bekleyenler basamaktaki paradan fazla. Bekleyeni iptal et ya da basamağın birikenini düzelt.");
+  if(Math.min(a.tutar+a.komisyon,pay.bekleyen_kurus)>plan.havuz)throw new Hata("Bekleyenler basamaktaki paradan fazla. Bekleyeni iptal et ya da basamağın birikenini düzelt.");
   if(a.varlikId!=null){const x=v.varliklar.find(x=>x.id===a.varlikId);if(!x||x.tur!==pay.tur||x.kod!==pay.kod)throw new Hata("Varlık bu payla aynı türde değil.");}
   else if(v.varliklar.length>=50)throw new Hata("En çok 50 varlık eklenebilir.");
   try{await env.DB.batch(alimSql({...a,pay,basamakId:plan.basamak_id}).map(([s,...p])=>env.DB.prepare(s).bind(...p)));}
@@ -514,7 +529,7 @@ async function api(req,env,url,ctx){
       if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(a)||a>bugun.slice(0,7))throw new Hata("Ay geçersiz.");
       const zq=url.searchParams.get("zarf"),zarfId=zq==null||zq===""?undefined:zq==="yok"?null:Number(zq);
       const v=await veriYukle(env);
-      return json({...karneHesapla(v,a,bugun),dokum:dokum(v.harcamalar,a,bugun,zarfId)});
+      return json({...karneHesapla(v,a,bugun),dokum:dokum(v.harcamalar,a,bugun,zarfId),yatirim:await yatirimKarneSatiri(env,a)});
     }
     if(p==="/api/asistan"&&m==="GET")return await asistanGecmis(env,url,bugun);
     if(p==="/api/gecmis"&&m==="GET"){
@@ -568,7 +583,7 @@ async function aracCalistir(env,ad,girdi,bugun,sohbet){
       let zarfId;if(g.zarf){const z=zarfAdiCoz(g.zarf,v.zarflar);if(!z)throw new Hata(`"${g.zarf}" adında zarf yok. Zarflar: ${aktif.map(z=>z.ad).join(", ")}.`);zarfId=z.id;}
       return J(harcamaSuz(v.harcamalar,{ay:g.ay,zarfId,arama:g.arama,en_cok:g.en_cok},zarfAd));
     }
-    case "karne":return J({...karneHesapla(v,g.ay,bugun),dokum:dokum(v.harcamalar,g.ay,bugun)});
+    case "karne":return J({...karneHesapla(v,g.ay,bugun),dokum:dokum(v.harcamalar,g.ay,bugun),yatirim:await yatirimKarneSatiri(env,g.ay)});
     case "varliklar":return J({...await varlikDurumu(env,v,bugun),yatirim_plani:planMetni(v)});
     case "piyasa":{const p=await piyasaGorunumu(env,bugun);return J({son_gun:p.pano.sonGun,bayat:p.pano.bayat,kartlar:p.pano.gruplar.flatMap(gr=>gr.kartlar.map(k=>({grup:gr.ad,ad:k.ad,deger:k.deger,birim:k.birim,gun:k.gun,durum:k.durum,degisim:k.degisim,uzun:k.uzun}))),reel_getiri:p.karne});}
     case "plan_bilgisi":return J({gelir_plani:v.gelirPlani.map(x=>({ad:x.ad,tutar:tl(x.tutar_kurus),gun:x.gun})),abonelikler:v.abonelikler.map(x=>({ad:x.ad,tutar:tl(x.tutar_kurus),gun:x.gun,aktif:!!x.aktif})),
@@ -669,7 +684,8 @@ async function zamanli(env,cron,simdi){
     await env.DB.batch([env.DB.prepare("DELETE FROM asistan_mesaj WHERE olusturma<?").bind(eski),env.DB.prepare("DELETE FROM asistan_taslak WHERE olusturma<?").bind(eski)]);
     const kb=karneBildirimi(gun,new Set((await hepsi(env,"SELECT anahtar FROM uyarilar WHERE anahtar LIKE 'karne:%'")).map(r=>r.anahtar)));
     if(kb&&await bildirimGonder(env,kb,"karne").catch(e=>{console.error("karne bildirimi",e&&e.message);return false;}))await uyariYaz(env,kb.anahtar,gun);
-    const ya=`yatirim:${gun.slice(0,7)}`,hb=hatirlatma(gun,planYaniti(v).bekleyen,new Set((await hepsi(env,"SELECT anahtar FROM uyarilar WHERE anahtar=?",ya)).map(r=>r.anahtar)),tl);
+    const ya=`yatirim:${gun.slice(0,7)}`,gor=payGorunum(v.yatirimPay,{fiyatlar:await payFiyatlari(env,v.yatirimPay,gun),...payAyar(v)});
+    const hb=hatirlatma(gun,v.yatirimPay.filter((p,i)=>gor[i].yeter).map(p=>p.ad),new Set((await hepsi(env,"SELECT anahtar FROM uyarilar WHERE anahtar=?",ya)).map(r=>r.anahtar)));
     if(hb&&await bildirimGonder(env,hb,"yatirim").catch(e=>{console.error("yatırım bildirimi",e&&e.message);return false;}))await uyariYaz(env,hb.anahtar,gun);
     const ayk=gun.slice(0,7),[buAy,herhangi,yokG]=await Promise.all([env.DB.prepare("SELECT 1 AS x FROM aylik_plan WHERE ay=?").bind(ayk).first(),
       env.DB.prepare("SELECT 1 AS x FROM aylik_plan LIMIT 1").first(),hepsi(env,"SELECT anahtar FROM uyarilar WHERE anahtar=?",`aylikplan:yok:${ayk}`)]);

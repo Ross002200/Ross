@@ -1,6 +1,6 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import {bol,planDurumu,yatirimOnerisi,payKontrol,alimSql,hatirlatma} from "../src/yatirim.js";
+import {bol,planDurumu,yatirimOnerisi,payKontrol,alimSql,hatirlatma,payGorunum,yatirimKarnesi,fiyatSql} from "../src/yatirim.js";
 
 // Uydurma paylar (depo herkese açık).
 const P=(id,oran,o)=>({id,ad:`Pay${id}`,tur:"fon",kod:`FON:AA${id}`,oran,bekleyen_kurus:0,sira:id,...o});
@@ -93,14 +93,39 @@ test("yatirim_pay kimliği yeniden kullanılmaz", () => {
   assert.equal(bir(db,"SELECT id FROM yatirim_pay").id,2);
 });
 
-test("hatirlatma: ayın 5'inden itibaren ayda bir, yönlendiren kelime yok", () => {
-  const yaz=k=>`${k/100} ₺`;
-  assert.equal(hatirlatma("2026-02-04",500,new Set(),yaz),null);
-  assert.equal(hatirlatma("2026-02-05",0,new Set(),yaz),null);
-  const u=hatirlatma("2026-02-09",500,new Set(),yaz);
-  assert.equal(u.anahtar,"yatirim:2026-02");assert.match(u.metin,/bekleyen 5 ₺ var/);
-  assert.doesNotMatch(u.baslik+u.metin,/\b(al|sat|alın|satın|azalt|artır)\b/i);
-  assert.equal(hatirlatma("2026-02-09",500,new Set(["yatirim:2026-02"]),yaz),null);
+test("hatirlatma: 5'inden itibaren, yalnız lota yeten pay varsa, ayda bir; yönlendiren kelime yok", () => {
+  assert.equal(hatirlatma("2026-02-04",["A"],new Set()),null);
+  assert.equal(hatirlatma("2026-02-09",[],new Set()),null);
+  const u=hatirlatma("2026-02-09",["A","B"],new Set());
+  assert.deepEqual(u,{anahtar:"yatirim:2026-02",baslik:"Yatırım planım",metin:"Bekleyeni 1 lota yeten paylar: A, B."});
+  assert.equal(hatirlatma("2026-02-09",["A","B","C","D"],new Set()).metin,"Bekleyeni 1 lota yeten paylar: A, B, C ve 1 pay daha.");
+  assert.doesNotMatch(u.baslik+u.metin,/(al|sat|alın|satın|azalt|artır)/i);
+  assert.equal(hatirlatma("2026-02-09",["A"],new Set(["yatirim:2026-02"])),null);
+});
+
+test("payGorunum: lot fiyatı, yetme, eksik, fiyat yok, alt sınır, aylık TL", () => {
+  const P=(id,tur,kod,oran,b)=>({id,ad:`P${id}`,tur,kod,oran,bekleyen_kurus:b});
+  const paylar=[P(1,"hisse","BIST:AAAAA",40,26800),P(2,"altin_gram","GRAM",30,100000),P(3,"mevduat","",20,5000),P(4,"fon","FON:BBB",10,700),P(5,"doviz","USDTRY",0.5,0)];
+  const fiyatlar={"BIST:AAAAA":{deger:312.4,gun:"2026-02-09"},"GRAM":{deger:3000,gun:"2026-02-09"},"USDTRY":{deger:42.1,gun:"2026-02-09"}};
+  const g=payGorunum(paylar,{fiyatlar,altSinir:0,aylik:null});
+  assert.deepEqual(g[0],{pay_id:1,aylik:null,lot:31240,yeter:false,adet:null,eksik:4440,fiyatYok:false});
+  assert.deepEqual(g[1],{pay_id:2,aylik:null,lot:300000,yeter:false,adet:null,eksik:200000,fiyatYok:false});
+  assert.deepEqual(g[2],{pay_id:3,aylik:null,lot:null,yeter:true,adet:null,eksik:null,fiyatYok:false},"alt sınır yok → bekleyen>0 yeter");
+  assert.deepEqual(g[3],{pay_id:4,aylik:null,lot:null,yeter:true,adet:null,eksik:null,fiyatYok:true},"fiyat yok → bekleyen>0 yeter");
+  assert.equal(g[4].yeter,false,"bekleyen 0 ve lot var");
+  const g2=payGorunum([P(1,"hisse","BIST:AAAAA",100,62500)],{fiyatlar});
+  assert.deepEqual([g2[0].yeter,g2[0].adet,g2[0].eksik],[true,2,null]);
+  const g3=payGorunum([P(3,"mevduat","",100,5000)],{altSinir:10000});
+  assert.deepEqual([g3[0].lot,g3[0].yeter,g3[0].eksik],[10000,false,5000]);
+  const g4=payGorunum(paylar.slice(0,4),{fiyatlar,aylik:1000000});
+  assert.deepEqual(g4.map(x=>x.aylik),[400000,300000,200000,100000]);
+  assert.equal(g4.reduce((t,x)=>t+x.aylik,0),1000000);
+});
+
+test("yatirimKarnesi: yalnız seçili ay", () => {
+  const a=[{tarih:"2026-02-01",tutar_kurus:10000,komisyon_kurus:150},{tarih:"2026-02-28",tutar_kurus:5000,komisyon_kurus:0},{tarih:"2026-01-31",tutar_kurus:9999,komisyon_kurus:99}];
+  assert.deepEqual(yatirimKarnesi(a,"2026-02"),{adet:2,tutar:15000,komisyon:150});
+  assert.deepEqual(yatirimKarnesi([],"2026-02"),{adet:0,tutar:0,komisyon:0});
 });
 
 import {listeDogrula,merdivenDurumu,merdivenDagit,uygulaSql,oneriGorunum,alimDogrula} from "../src/core.js";
@@ -142,11 +167,47 @@ test("uygulaSql ve kart: yatirim güncel paylarla böler, reddet yazmaz, eskidi"
 
 test("alimDogrula: tl'de miktar tutardır, mevduatta varlık seçilmez, hatalar", () => {
   const b={istek_id:"i",tutar:"6",miktar:"1,5",tarih:"2026-02-10",varlik_id:7};
-  assert.deepEqual(alimDogrula(b,P(1,100),"2026-02-10"),{istek:"i",tutar:600,miktar:1.5,ondalik:6,tarih:"2026-02-10",varlikId:7});
+  assert.deepEqual(alimDogrula(b,P(1,100),"2026-02-10"),{istek:"i",tutar:600,komisyon:0,miktar:1.5,ondalik:6,tarih:"2026-02-10",varlikId:7});
   assert.equal(alimDogrula({...b,miktar:""},P(1,100,{tur:"tl",kod:""}),"2026-02-10").miktar,6);
   assert.equal(alimDogrula(b,P(1,100,{tur:"mevduat",kod:""}),"2026-02-10").varlikId,null);
   assert.throws(()=>alimDogrula({...b,tutar:"0"},P(1,100),"2026-02-10"));
   assert.throws(()=>alimDogrula({...b,miktar:""},P(1,100),"2026-02-10"),/Miktar/);
   assert.throws(()=>alimDogrula({...b,tarih:"2026-02-11"},P(1,100),"2026-02-10"));
   assert.throws(()=>alimDogrula({...b,istek_id:""},P(1,100),"2026-02-10"));
+});
+
+test("alimSql: komisyon bekleyenden ve basamaktan düşer, maliyete eklenir, kaydedilir; bekleyeni aşamaz", () => {
+  const db=vt(500,[300]);
+  assert.equal(parti(db,alimSql(G({tutar:250,komisyon:10}))),true);
+  assert.deepEqual(bir(db,"SELECT biriken_kurus b,alinan_kurus a FROM merdiven"),{b:240,a:260});
+  assert.deepEqual(bir(db,"SELECT bekleyen_kurus k FROM yatirim_pay WHERE id=1"),{k:40});
+  assert.deepEqual(bir(db,"SELECT maliyet_kurus m FROM varliklar"),{m:260});
+  assert.deepEqual(bir(db,"SELECT tutar_kurus t,komisyon_kurus k,dusulen_kurus d FROM yatirim_alim"),{t:250,k:10,d:260});
+  const db2=vt(500,[300]);
+  assert.equal(parti(db2,alimSql(G({tutar:295,komisyon:10}))),true);
+  assert.deepEqual(bir(db2,"SELECT bekleyen_kurus k FROM yatirim_pay WHERE id=1"),{k:0},"bekleyenle sınırlı");
+  assert.deepEqual(bir(db2,"SELECT biriken_kurus b FROM merdiven"),{b:200});
+  const db3=vt(500,[300]);db3.exec("INSERT INTO varliklar(id,tur,ad,kod,miktar,maliyet_kurus) VALUES(7,'altin_gram','A','GRAM',0.1,1000)");
+  assert.equal(parti(db3,alimSql(G({varlikId:7,komisyon:5}))),true);
+  assert.deepEqual(bir(db3,"SELECT maliyet_kurus m FROM varliklar"),{m:1105});
+});
+
+test("alimDogrula: komisyon boş → 0, negatif ve ödenenden büyük reddedilir", () => {
+  const pay={id:1,tur:"altin_gram",kod:"GRAM"},b=o=>({istek_id:"i1",tutar:"100",miktar:"1",tarih:"2026-02-10",...o});
+  assert.equal(alimDogrula(b(),pay,"2026-02-10").komisyon,0);
+  assert.equal(alimDogrula(b({komisyon:""}),pay,"2026-02-10").komisyon,0);
+  assert.equal(alimDogrula(b({komisyon:"2,5"}),pay,"2026-02-10").komisyon,250);
+  assert.throws(()=>alimDogrula(b({komisyon:"-1"}),pay,"2026-02-10"),{name:"Hata"});
+  assert.throws(()=>alimDogrula(b({komisyon:"101"}),pay,"2026-02-10"),/Komisyon ödenen tutardan büyük olamaz/);
+});
+
+test("fiyatSql: yalnız son 10 gün ve durum ok; en yeni geçerli fiyat kazanır", () => {
+  const db=vt(0,[]);
+  db.exec(`INSERT INTO piyasa(gun,kod,grup,tip,ad,deger,durum) VALUES
+    ('2026-02-01','BIST:AAAAA','h','h','A',100,'ok'),('2026-02-08','BIST:AAAAA','h','h','A',110,'ok'),('2026-02-09','BIST:AAAAA','h','h','A',999,'supheli'),
+    ('2026-01-20','BIST:BBBBB','h','h','B',50,'ok'),('2026-02-09','GRAM','a','a','G',3000,'ok')`);
+  const q=fiyatSql(["BIST:AAAAA","BIST:BBBBB","GRAM",""],"2026-01-30");
+  const f=Object.fromEntries(db.prepare(q[0]).all(...q.slice(1)).map(x=>[x.kod,x.deger]));
+  assert.deepEqual(f,{"BIST:AAAAA":110,"GRAM":3000},"eski ve şüpheli yok sayılır");
+  assert.equal(fiyatSql([],"2026-01-30"),null);
 });

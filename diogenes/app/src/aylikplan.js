@@ -2,6 +2,7 @@
 // Hiçbir varlık burada seçilmez: hisseler kaynaktaki sıralamadan gelir. Tavsiye değil, hesap.
 // Spec: 2026-12-07-diogenes-aylik-plan-design.md
 import {Hata,ayAdi} from "./core.js";
+import {bol} from "./yatirim.js";
 
 const sayi=v=>typeof v==="number"&&Number.isFinite(v);
 const AY=/^\d{4}-(0[1-9]|1[0-2])$/,GUN=/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
@@ -68,11 +69,12 @@ export function eslestir(paylar,yeni){
 }
 // Çıkan payların bekleyeni buraya aktarılır: mevduat, yoksa en büyük pay.
 const aktarimHedefi=yeni=>yeni.find(y=>y.tur==="mevduat")||yeni.reduce((a,b)=>b.oran>a.oran?b:a);
-export function planKarsilastir(plan,paylar,varliklar){
+export function planKarsilastir(plan,paylar,varliklar,aylik=null){
   const yeni=aylikPaylar(plan),{eslesen,silinen}=eslestir(paylar,yeni),eski=new Map(eslesen.map(e=>[e.y,paylar.find(p=>p.id===e.id).oran]));
+  const tlMap=aylik>0?new Map(bol(aylik,yeni.map((y,i)=>({...y,id:i}))).map(x=>[x.pay_id,x.tutar])):null;
   const kodlar=new Set([...yeni,...varliklar].map(r=>r.kod).filter(k=>k.includes(":")));
   return {ay:plan.ay,baslik:`${ayAdi(plan.ay)} planı hazır (Yapı Kredi, ${plan.kaynak.bulten_tarihi} bülteni)`,kaynak:plan.kaynak,
-    satirlar:yeni.map(y=>({ad:y.ad,eski:eski.has(y)?eski.get(y):null,yeni:y.oran})),
+    satirlar:yeni.map((y,i)=>({ad:y.ad,eski:eski.has(y)?eski.get(y):null,yeni:y.oran,tl:tlMap?tlMap.get(i):null})),
     cikan:silinen.map(p=>({ad:p.ad,oran:p.oran})),
     aktarim:silinen.filter(p=>p.bekleyen_kurus>0).map(p=>({ad:p.ad,tutar:p.bekleyen_kurus})),
     hedef:aktarimHedefi(yeni).ad,

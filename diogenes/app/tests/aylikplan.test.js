@@ -113,8 +113,8 @@ test("planKarsilastir: satırlar, çıkanlar, aktarım, kod sınırı", () => {
   const k=planKarsilastir(PL,ESKI,[]);
   assert.equal(k.ay,"2027-01");
   assert.equal(k.baslik,"Ocak 2027 planı hazır (Yapı Kredi, 2027-01-03 bülteni)");
-  assert.deepEqual(k.satirlar[0],{ad:"Mevduat",eski:40,yeni:72.48});
-  assert.deepEqual(k.satirlar[3],{ad:"AAAAA",eski:null,yeni:2.5});
+  assert.deepEqual(k.satirlar[0],{ad:"Mevduat",eski:40,yeni:72.48,tl:null});
+  assert.deepEqual(k.satirlar[3],{ad:"AAAAA",eski:null,yeni:2.5,tl:null});
   assert.deepEqual(k.cikan,[{ad:"Geçici 1",oran:20},{ad:"Geçici 2",oran:20},{ad:"ZZZZZ",oran:10}]);
   assert.deepEqual(k.aktarim,[{ad:"ZZZZZ",tutar:340}]);
   assert.equal(k.hedef,"Mevduat");
@@ -177,4 +177,11 @@ test("aylikUygulaSql: arada eklenen pay toplamı bozarsa bütün parti geri alı
   const st=aylikUygulaSql("2027-01",paylarOku(db2),YENI,"t3"),son=st.at(-1);
   db2.exec("BEGIN");for(const [s,...p] of st.slice(0,-1))db2.prepare(s).run(...p);
   assert.equal(db2.prepare(son[0]).run(...son.slice(1)).changes,0);db2.exec("COMMIT");
+});
+
+test("planKarsilastir: aylık tutar verilince satırlarda TL, toplam tutara eşit; verilmezse null", () => {
+  const k=planKarsilastir(PL,ESKI,[],1000000);
+  assert.ok(k.satirlar[0].tl>=724800,"en büyük pay kuruş artığını alır");
+  assert.equal(k.satirlar.reduce((t,s)=>t+s.tl,0),1000000);
+  assert.equal(planKarsilastir(PL,ESKI,[]).satirlar[0].tl,null);
 });
