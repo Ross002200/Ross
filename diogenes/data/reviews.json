@@ -516,6 +516,27 @@
    "trades": [],
    "summary": "Bugün (NY 2026-12-04) kapanan işlem yok; paper.json'daki son kapanış 2026-11-30 (HAS, +0.13R). İncelenecek işlem olmadığı için kural önerisi üretilmedi.",
    "patterns": []
+  },
+  {
+   "generated": "2026-12-08T07:58:00Z",
+   "date": "2026-12-07",
+   "trades": [
+    {
+     "id": "ed2e38ee",
+     "symbol": "AAPL",
+     "book": "rsi2c",
+     "net_r": 0.04,
+     "error_type": "yok",
+     "what_happened": "RSI(2) 6,2 ile 4 Ara 15:44'te 345,23 girildi; plan 5G ortalama üstü kapanışta çıkış. 7 Ara kapanışı 349,46 > ortalama, çıkış 348,63 (+%1,0), net +0,04R. Stop 41,4$ (%12, ~5,7 ATR) uzak: en iyi +0,17R, en kötü -0,01R.",
+     "lesson": "RSI2 kitabında stop mesafesini ATR katıyla sınırla (örn. 2-3 ATR) ve R'yi buna göre ölç; geniş stop kazancı 0,04R'ye sıkıştırıyor. Test et.",
+     "sources": []
+    }
+   ],
+   "summary": "7 Ara (NY) tarihinde tek işlem kapandı: AAPL rsi2c, +0,04R, plan kuralıyla (5G ortalama üstü kapanış). Giriş kalkan uyarısı (SPY 50G altı) altındaydı ama sonuç küçük pozitif. Not: 4 Ara'da kapanan ACN, DUOL, BDX, HON işlemleri önceki incelemede boş geçilmişti; veri gecikmesi olabilir. 8 Ara için işlem yok.",
+   "patterns": [
+    "Kalkan kuralı çiğnenen işlemler ortalama 0,00R, uyulanlar -0,35R (learn.json): kural fırsat kaçırtıyor gibi, n=85 ile hâlâ erken",
+    "RSI2 girişlerinde geniş stop R'yi küçültüyor"
+   ]
   }
  ]
 }
