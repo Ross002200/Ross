@@ -144,7 +144,7 @@
 "day": {
 "state": "bekliyor",
 "gate": "kapalı",
-"gate_why": "SPY 50 günlük ortalamanın altında; SPY düşen 20 günlük ortalamanın altında; SPY 60 günlük zirvesinden %10.5 aşağıda",
+"gate_why": "SPY 50 günlük ortalamanın altında; SPY düşen 20 günlük ortalamanın altında; SPY 60 günlük zirvesinden %10.4 aşağıda; Genişlik çöktü (%27) ve SPY zayıflıyor",
 "active": null,
 "stops": 0,
 "wins": 0,
@@ -282,7 +282,15 @@
 ],
 "tv": "https://www.tradingview.com/symbols/FWRG/",
 "status": "sırada",
-"last": 13.74
+"last": 14.32,
+"cond": {
+"open": 13.71,
+"vwap": 14.01,
+"px": 14.32,
+"ok": true,
+"need": [],
+"at": "23:53"
+}
 },
 {
 "symbol": "EIX",
@@ -346,7 +354,18 @@
 ],
 "tv": "https://www.tradingview.com/symbols/EIX/",
 "status": "sırada",
-"last": 62.58
+"last": 62.55,
+"cond": {
+"open": 63.06,
+"vwap": 63.02,
+"px": 62.55,
+"ok": false,
+"need": [
+"fiyat VWAP'ın (63.02) altında",
+"fiyat açılışın (63.06) altında"
+],
+"at": "23:53"
+}
 },
 {
 "symbol": "LYV",
@@ -411,7 +430,17 @@
 ],
 "tv": "https://www.tradingview.com/symbols/LYV/",
 "status": "sırada",
-"last": 193.26
+"last": 192.38,
+"cond": {
+"open": 192.32,
+"vwap": 192.48,
+"px": 192.38,
+"ok": false,
+"need": [
+"fiyat VWAP'ın (192.48) altında"
+],
+"at": "23:53"
+}
 },
 {
 "symbol": "CSCO",
@@ -473,7 +502,17 @@
 ],
 "tv": "https://www.tradingview.com/symbols/CSCO/",
 "status": "sırada",
-"last": 118.5
+"last": 120.18,
+"cond": {
+"open": 120.72,
+"vwap": 119.66,
+"px": 120.18,
+"ok": false,
+"need": [
+"fiyat açılışın (120.72) altında"
+],
+"at": "23:53"
+}
 },
 {
 "symbol": "UPBD",
@@ -535,27 +574,36 @@
 ],
 "tv": "https://www.tradingview.com/symbols/UPBD/",
 "status": "sırada",
-"last": 30.98
+"last": 31.31,
+"cond": {
+"open": 30.8,
+"vwap": 31.61,
+"px": 31.31,
+"ok": false,
+"need": [
+"fiyat VWAP'ın (31.61) altında"
+],
+"at": "23:53"
+}
 }
 ],
 "sent": [],
 "market": {
 "regime": "düşüş",
-"note": "Piyasa kalkanı aktif: SPY 50 günlük ortalamanın altında; SPY düşen 20 günlük ortalamanın altında; SPY 60 günlük zirvesinden %10.5 aşağıda. Yeni işlem açılmaz.",
+"note": "Piyasa kalkanı aktif: SPY 50 günlük ortalamanın altında; SPY düşen 20 günlük ortalamanın altında; SPY 60 günlük zirvesinden %10.4 aşağıda; Genişlik çöktü (%27) ve SPY zayıflıyor. Yeni işlem açılmaz.",
 "shield": [
 "SPY 50 günlük ortalamanın altında",
 "SPY düşen 20 günlük ortalamanın altında",
-"SPY 60 günlük zirvesinden %10.5 aşağıda"
+"SPY 60 günlük zirvesinden %10.4 aşağıda",
+"Genişlik çöktü (%27) ve SPY zayıflıyor"
 ],
-"caution": [
-"Dar piyasa: hisselerin yalnız %30'i 50 günlüğün üstünde. Endeksi az sayıda lider taşıyor; yalnız RS ≥ 80 liderler alınır"
-],
-"spy": null,
+"caution": [],
+"spy": 1.33,
 "morning": null,
 "flag": null,
 "sectors": {}
 },
-"updated": "2026-12-16T06:11:48+00:00",
+"updated": "2026-12-16T20:54:34+00:00",
 "history": {
 "days": 20,
 "n": 3,

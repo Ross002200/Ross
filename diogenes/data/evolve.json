@@ -90,8 +90,8 @@
    "who": "Takashi Kotegawa",
    "horizon": "swing",
    "prior": {
-    "win": 0.484,
-    "avg": 0.39,
+    "win": 0.5,
+    "avg": 0.4,
     "n": 10
    },
    "params": {
@@ -107,7 +107,7 @@
    "who": "Larry Connors",
    "horizon": "swing",
    "prior": {
-    "win": 0.578,
+    "win": 0.579,
     "avg": 0.05,
     "n": 10
    },
@@ -158,7 +158,7 @@
    "who": "Takashi Kotegawa · gece getirisi",
    "horizon": "swing",
    "prior": {
-    "win": 0.595,
+    "win": 0.596,
     "avg": 0.33,
     "n": 10
    },
@@ -175,7 +175,7 @@
    "who": "George-Hwang 2004 + laboratuvar dersi",
    "horizon": "swing",
    "prior": {
-    "win": 0.503,
+    "win": 0.497,
     "avg": 0.08,
     "n": 10
    },
@@ -192,7 +192,7 @@
    "who": "Jegadeesh-Titman 1993, Moskowitz-Grinblatt 1999",
    "horizon": "swing",
    "prior": {
-    "win": 0.522,
+    "win": 0.519,
     "avg": 0.0,
     "n": 10
    },
@@ -219,10 +219,30 @@
  ],
  "allocation": {
   "date": "2026-12-16",
-  "order": [],
-  "books": {},
+  "order": [
+   "rsi2c",
+   "ibs"
+  ],
+  "books": {
+   "ibs": {
+    "theta": 0.316,
+    "mu": -0.186,
+    "win_post": 44.0,
+    "net_post": -0.011,
+    "n": 30,
+    "cands": 4
+   },
+   "rsi2c": {
+    "theta": 0.575,
+    "mu": 0.098,
+    "win_post": 52.3,
+    "net_post": -0.064,
+    "n": 22,
+    "cands": 8
+   }
+  },
   "regime": "düşüş"
  },
- "updated": "2026-12-16T06:11:48+00:00",
+ "updated": "2026-12-16T20:54:40+00:00",
  "tuned_on": "2026-12-09"
 }

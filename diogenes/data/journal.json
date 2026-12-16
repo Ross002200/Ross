@@ -4678,27 +4678,80 @@
 },
 {
 "date": "2026-12-16",
-"updated": "01:10 NY",
+"updated": "15:53 NY",
 "regime": "düşüş",
-"note": "Piyasa kalkanı aktif: SPY 50 günlük ortalamanın altında; SPY düşen 20 günlük ortalamanın altında; SPY 60 günlük zirvesinden %10.5 aşağıda. Yeni işlem açılmaz.",
-"spy_first30": null,
+"note": "Piyasa kalkanı aktif: SPY 50 günlük ortalamanın altında; SPY düşen 20 günlük ortalamanın altında; SPY 60 günlük zirvesinden %10.4 aşağıda; Genişlik çöktü (%27) ve SPY zayıflıyor. Yeni işlem açılmaz.",
+"spy_first30": 0.09,
 "macro": [],
-"universe": 686,
-"screened": 144,
-"candidates": 13,
+"universe": 703,
+"screened": 114,
+"candidates": 17,
 "clean": [],
 "filters": {
-"Minervini · J Law · Luk · RS": 8,
-"kodeks · Derece B": 8,
+"kodeks · Derece B": 14,
 "Thranduil · Geri çekilmede süpürüp kapatma": 6,
+"matematik · FOMO dersi · Beklenen değer -": 4,
 "kodeks · Derece A": 3,
-"matematik · FOMO dersi · Beklenen değer -": 3,
-"Dhaliwal · Sall · Taze olumsuz haber": 1
+"Aziz · Fiyat VWAP altında": 3,
+"Minervini · J Law · Luk · RS": 1,
+"Minervini · Ödül/risk": 1
 },
 "actions": [
-"Giriş penceresi dışında (09:35–15:30 NY)."
+"RSI(2) kapanışta · CHD: Piyasa fiyatından alındı 109.66 · stop 96.5 · hedef 137.06 · kural dışı: shield",
+"IBS dönüşü (kapanışta) · YUM: Piyasa fiyatından alındı 164.97 · stop 155.08 · hedef 206.19 · kural dışı: shield",
+"RSI(2) kapanışta · CME: Piyasa fiyatından alındı 307.29 · stop 270.44 · hedef 384.08 · kural dışı: shield",
+"IBS dönüşü (kapanışta) · AWK: Piyasa fiyatından alındı 152.9 · stop 143.74 · hedef 191.11 · kural dışı: shield"
 ],
-"trades": [],
+"trades": [
+{
+"symbol": "CHD",
+"status": "open",
+"entry": 109.66,
+"stop": 96.5,
+"target": 137.06,
+"exit": null,
+"net_r": null,
+"pnl": null,
+"note": "Piyasa fiyatından alındı",
+"scenario": "RSI(2) kapanışta: giriş 109.66, stop 96.5, hedef 137.06 (en fazla 5 gün)"
+},
+{
+"symbol": "YUM",
+"status": "open",
+"entry": 164.97,
+"stop": 155.08,
+"target": 206.19,
+"exit": null,
+"net_r": null,
+"pnl": null,
+"note": "Piyasa fiyatından alındı",
+"scenario": "IBS dönüşü (kapanışta): giriş 164.97, stop 155.08, hedef 206.19 (en fazla 5 gün)"
+},
+{
+"symbol": "CME",
+"status": "open",
+"entry": 307.29,
+"stop": 270.44,
+"target": 384.08,
+"exit": null,
+"net_r": null,
+"pnl": null,
+"note": "Piyasa fiyatından alındı",
+"scenario": "RSI(2) kapanışta: giriş 307.29, stop 270.44, hedef 384.08 (en fazla 5 gün)"
+},
+{
+"symbol": "AWK",
+"status": "open",
+"entry": 152.9,
+"stop": 143.74,
+"target": 191.11,
+"exit": null,
+"net_r": null,
+"pnl": null,
+"note": "Piyasa fiyatından alındı",
+"scenario": "IBS dönüşü (kapanışta): giriş 152.9, stop 143.74, hedef 191.11 (en fazla 5 gün)"
+}
+],
 "day": {
 "losses": 0,
 "wins": 0,
@@ -4713,11 +4766,12 @@
 "shield": [
 "SPY 50 günlük ortalamanın altında",
 "SPY düşen 20 günlük ortalamanın altında",
-"SPY 60 günlük zirvesinden %10.5 aşağıda"
+"SPY 60 günlük zirvesinden %10.4 aşağıda",
+"Genişlik çöktü (%27) ve SPY zayıflıyor"
 ],
-"breadth": 30,
-"fees_paid": 259.5,
-"fees_today": 0,
+"breadth": 27,
+"fees_paid": 265.5,
+"fees_today": 6.0,
 "night": null
 }
 ]
