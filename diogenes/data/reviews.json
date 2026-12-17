@@ -544,6 +544,27 @@
    "trades": [],
    "summary": "16 Ara (NY) için kapanmış işlem verisi yok: paper.json son güncellemesi 06:11 UTC, bu çalışma NY kapanışından önce (15:32 NY) tetiklendi. Tek açık işlem TSCO. Kapanışlar sonraki taramada gelirse bir sonraki incelemede ele alınır.",
    "patterns": []
+  },
+  {
+   "generated": "2026-12-17T20:33:23Z",
+   "date": "2026-12-17",
+   "trades": [
+    {
+     "id": "a1fdf624",
+     "symbol": "YUM",
+     "book": "ibs",
+     "net_r": -0.24,
+     "error_type": "dar stop",
+     "what_happened": "16 Ara kapanışında 164,97'den giriş (stop 155,08, hedef 206,19). 16:00'da stop girişe (başa baş) çekildi. 17 Ara açılışı -%1,1 boşlukla 163,18'den stoplandı: -0,24R. En iyi +0,03R, en kötü -0,19R; fiyat sonra 165,2'ye döndü.",
+     "lesson": "Test: ibs kitabında girişten hemen sonra stopu başa baş çekmeyi kapat; orijinal stop (6%) ile aynı işlemlerin R'sini karşılaştır (be_moved n=4, boşlukla stop n=2).",
+     "sources": []
+    }
+   ],
+   "summary": "Bugün kapanan tek işlem YUM (ibs): açılış boşluğunda başa baş stopa takıldı, -0,24R. Piyasa kalkanı ihlaliyle girilmişti (SPY düşüşte). Not: bu inceleme NY kapanışından önce (15:32) çalıştı; sonradan kapanan işlem olursa veri sonraki taramada gelir.",
+   "patterns": [
+    "ibs kitabında erken başa baş stopu: be_moved'lu 2 işlem boşlukla stoplandı (D 11-12 -0,20R, YUM -0,24R)",
+    "Kalkan ihlali olan girişler ortalama -0,02R, uyulanlar -0,35R (n=87, hâlâ erken)"
+   ]
   }
  ]
 }
