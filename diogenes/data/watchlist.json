@@ -142,21 +142,34 @@
 "fee": 1.5
 },
 "day": {
-"state": "işlemde",
+"state": "bitti",
 "gate": "kapalı",
 "gate_why": "SPY 50 günlük ortalamanın altında",
-"active": "CTAS",
+"active": null,
 "stops": 0,
 "wins": 0,
-"trades": [],
-"net": 0.0,
-"fees": 0.0,
+"trades": [
+{
+"symbol": "CTAS",
+"status": "gün sonu",
+"entry": 226.96,
+"exit": 224.49,
+"pct": -1.09,
+"pnl": -7.94,
+"qty": 2,
+"opened": "20:30",
+"closed": "00:21"
+}
+],
+"net": -7.94,
+"fees": 3.0,
 "events": {
 "data": false,
 "fomc": false,
 "names": []
 },
-"opened_at_open": true
+"opened_at_open": true,
+"end_why": "seans kapandı"
 },
 "items": [
 {
@@ -221,8 +234,8 @@
 }
 ],
 "tv": "https://www.tradingview.com/symbols/CTAS/",
-"status": "açık",
-"last": 225.93,
+"status": "gün sonu",
+"last": 224.49,
 "cond": {
 "open": 226.97,
 "vwap": 225.67,
@@ -244,7 +257,11 @@
 "pct": 1.21,
 "last_stop": false
 },
-"move_pct": -0.45
+"move_pct": -0.45,
+"exit": 224.49,
+"done_at": "00:21",
+"close_pct": -1.09,
+"pnl": -7.94
 },
 {
 "symbol": "CSCO",
@@ -309,17 +326,17 @@
 }
 ],
 "tv": "https://www.tradingview.com/symbols/CSCO/",
-"status": "sırada",
-"last": 131.15,
+"status": "kullanılmadı",
+"last": 130.69,
 "cond": {
 "open": 125.68,
-"vwap": 130.42,
-"px": 131.15,
+"vwap": 130.51,
+"px": 130.69,
 "ok": false,
 "need": [
 "gün içinde %4'ten fazla yükselmiş, kovalanmaz"
 ],
-"at": "22:09"
+"at": "00:21"
 }
 },
 {
@@ -383,7 +400,7 @@
 }
 ],
 "tv": "https://www.tradingview.com/symbols/SONO/",
-"status": "sırada",
+"status": "kullanılmadı",
 "last": 20.32,
 "cond": {
 "open": 19.18,
@@ -458,7 +475,7 @@
 }
 ],
 "tv": "https://www.tradingview.com/symbols/MAIR/",
-"status": "sırada",
+"status": "kullanılmadı",
 "last": 26.43,
 "cond": {
 "open": 25.16,
@@ -533,15 +550,15 @@
 }
 ],
 "tv": "https://www.tradingview.com/symbols/CCI/",
-"status": "sırada",
-"last": 90.2,
+"status": "kullanılmadı",
+"last": 90.03,
 "cond": {
 "open": 88.31,
-"vwap": 89.65,
-"px": 90.2,
+"vwap": 89.89,
+"px": 90.03,
 "ok": true,
 "need": [],
-"at": "22:09"
+"at": "00:21"
 }
 },
 {
@@ -605,20 +622,23 @@
 }
 ],
 "tv": "https://www.tradingview.com/symbols/NDAQ/",
-"status": "sırada",
-"last": 112.85,
+"status": "kullanılmadı",
+"last": 112.26,
 "cond": {
 "open": 110.95,
-"vwap": 112.35,
-"px": 112.85,
-"ok": true,
-"need": [],
-"at": "22:09"
+"vwap": 112.38,
+"px": 112.26,
+"ok": false,
+"need": [
+"fiyat VWAP'ın (112.38) altında"
+],
+"at": "00:21"
 }
 }
 ],
 "sent": [
-"night-2026-12-18T16:38:54Z"
+"night-2026-12-18T16:38:54Z",
+"eod"
 ],
 "market": {
 "regime": "düşüş",
@@ -627,7 +647,7 @@
 "SPY 50 günlük ortalamanın altında"
 ],
 "caution": [],
-"spy": 1.0,
+"spy": 1.14,
 "morning": "Gün ortası notu (~11:40 NY): Dünkü sert rallinin (Dow +1.057 puan) ardından piyasa karışık ve yatay; kaynaklara göre S&P 500 yaklaşık -%0,05 ile +%0,35, Nasdaq -%0,3 ile +%0,15, Dow +%0,3 ile +%0,75 aralığında. Micron güçlü sonuçlarına rağmen geriledi, çip hisselerinde kâr satışı var; Nike Çin zayıflığıyla düştü. Bugün dörtlü vade günü (hisse ve endeks opsiyon/vadeli vadesi): kapanışa doğru hacim ve oynaklık artabilir. Fed ya da jeopolitik yönden yeni bir şok bulunamadı. SPY hâlâ 50 günlük ortalamanın altında, genişlik zayıf. Ciddi bozulma yok, temkinli devam.",
 "flag": "dikkat",
 "sectors": {
@@ -641,7 +661,7 @@
 "note": "Gün ortası: Dow'un S&P ve Nasdaq'ı geçmesi döngüsel/finans tarafının daha dayanıklı olduğuna işaret ediyor. Teknolojide ayrışma var: yarı iletkenler (Micron öncülüğünde) geri verirken bazı yazılım/siber güvenlik hisseleri güçlü. Tüketici takdiri Nike bilançosuyla baskı altında."
 }
 },
-"updated": "2026-12-18T19:10:39+00:00",
+"updated": "2026-12-18T21:22:53+00:00",
 "history": {
 "days": 20,
 "n": 4,

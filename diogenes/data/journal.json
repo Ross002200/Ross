@@ -4850,49 +4850,85 @@
 },
 {
 "date": "2026-12-18",
-"updated": "14:09 NY",
+"updated": "16:21 NY",
 "regime": "düşüş",
 "note": "Piyasa kalkanı aktif: SPY 50 günlük ortalamanın altında. Yeni işlem açılmaz.",
 "spy_first30": -0.15,
 "macro": [
 "Dörtlü vade (opsiyon/vadeli sonu), oynaklık artabilir"
 ],
-"universe": 719,
-"screened": 176,
-"candidates": 14,
+"universe": 721,
+"screened": 173,
+"candidates": 15,
 "clean": [],
 "filters": {
-"matematik · FOMO dersi · Beklenen değer -": 14,
-"Gao · Breitstein · 14:00 saatinde backtest beklentisi negatif (15 i": 14,
-"kodeks · Derece A": 11,
-"Aziz · Fiyat VWAP altında": 5,
-"Thranduil · Geri çekilmede süpürüp kapatma": 3,
-"kodeks · Derece B": 2,
-"Minervini · J Law · Luk · RS": 1,
-"Thranduil · Raschke · Giriş ucuz yarıda değil": 1,
-"Dhaliwal · Sall · Taze olumsuz haber": 1
+"matematik · FOMO dersi · Beklenen değer -": 15,
+"kodeks · Derece A": 8,
+"Thranduil · Geri çekilmede süpürüp kapatma": 6,
+"Aziz · Fiyat VWAP altında": 6,
+"kodeks · Derece B": 6,
+"Thranduil · Raschke · Giriş ucuz yarıda değil": 2,
+"Dhaliwal · Sall · Taze olumsuz haber": 1,
+"Minervini · J Law · Luk · RS": 1
 },
 "actions": [
-"Garanti saati geçti ama sert kuralları geçen aday yok: hak boş kaldı."
+"Giriş penceresi dışında (09:35–15:30 NY)."
 ],
-"trades": [],
-"day": {
-"losses": 0,
-"wins": 0,
-"r": 0.0
+"trades": [
+{
+"symbol": "CHD",
+"status": "closed",
+"entry": 109.66,
+"stop": 96.5,
+"target": 137.06,
+"exit": 110.3548,
+"net_r": -0.03,
+"pnl": -1.02,
+"note": "Çıkış: 5 günlük ortalamanın üstünde kapanış",
+"scenario": "RSI(2) kapanışta: giriş 109.66, stop 96.5, hedef 137.06 (en fazla 5 gün)"
 },
-"equity": 9370.09,
-"drawdown": 6.97,
+{
+"symbol": "CME",
+"status": "closed",
+"entry": 307.29,
+"stop": 270.44,
+"target": 384.08,
+"exit": 312.1239,
+"net_r": 0.05,
+"pnl": 1.92,
+"note": "Çıkış: 5 günlük ortalamanın üstünde kapanış",
+"scenario": "RSI(2) kapanışta: giriş 307.29, stop 270.44, hedef 384.08 (en fazla 5 gün)"
+},
+{
+"symbol": "AWK",
+"status": "closed",
+"entry": 152.9,
+"stop": 143.74,
+"target": 191.11,
+"exit": 153.7831,
+"net_r": 0.02,
+"pnl": 0.61,
+"note": "Çıkış: önceki günün tepesinin üstünde kapanış",
+"scenario": "IBS dönüşü (kapanışta): giriş 152.9, stop 143.74, hedef 191.11 (en fazla 5 gün)"
+}
+],
+"day": {
+"losses": 1,
+"wins": 2,
+"r": 0.04
+},
+"equity": 9371.6,
+"drawdown": 6.96,
 "risk_pct": 0.5,
 "kelly_quarter": 0.0,
-"sample": 88,
+"sample": 91,
 "mgmt": "1.5R + başa baş",
 "shield": [
 "SPY 50 günlük ortalamanın altında"
 ],
 "breadth": 44,
-"fees_paid": 268.5,
-"fees_today": 0,
+"fees_paid": 273.0,
+"fees_today": 9.0,
 "night": {
 "risk_flag": "dikkat",
 "view": "Gün ortası notu (~11:40 NY): Dünkü sert rallinin (Dow +1.057 puan) ardından piyasa karışık ve yatay; kaynaklara göre S&P 500 yaklaşık -%0,05 ile +%0,35, Nasdaq -%0,3 ile +%0,15, Dow +%0,3 ile +%0,75 aralığında. Micron güçlü sonuçlarına rağmen geriledi, çip hisselerinde kâr satışı var; Nike Çin zayıflığıyla düştü. Bugün dörtlü vade günü (hisse ve endeks opsiyon/vadeli vadesi): kapanışa doğru hacim ve oynaklık artabilir. Fed ya da jeopolitik yönden yeni bir şok bulunamadı. SPY hâlâ 50 günlük ortalamanın altında, genişlik zayıf. Ciddi bozulma yok, temkinli devam.",
