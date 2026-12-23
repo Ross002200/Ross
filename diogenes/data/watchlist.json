@@ -142,21 +142,34 @@
 "fee": 1.5
 },
 "day": {
-"state": "işlemde",
+"state": "bitti",
 "gate": "kapalı",
 "gate_why": "SPY 50 günlük ortalamanın altında",
-"active": "UPBD",
+"active": null,
 "stops": 0,
-"wins": 0,
-"trades": [],
-"net": 0.0,
-"fees": 0.0,
+"wins": 1,
+"trades": [
+{
+"symbol": "UPBD",
+"status": "gün sonu",
+"entry": 31.22,
+"exit": 31.65,
+"pct": 1.38,
+"pnl": 2.16,
+"qty": 12,
+"opened": "21:56",
+"closed": "02:59"
+}
+],
+"net": 2.16,
+"fees": 3.0,
 "events": {
 "data": false,
 "fomc": false,
 "names": []
 },
-"opened_at_open": true
+"opened_at_open": true,
+"end_why": "seans kapandı"
 },
 "items": [
 {
@@ -221,8 +234,8 @@
 }
 ],
 "tv": "https://www.tradingview.com/symbols/UPBD/",
-"status": "açık",
-"last": 31.3,
+"status": "gün sonu",
+"last": 31.65,
 "cond": {
 "open": 30.13,
 "vwap": 31.07,
@@ -242,11 +255,16 @@
 "pct": 1.24,
 "last_stop": false
 },
-"move_pct": 0.26
+"move_pct": 0.26,
+"exit": 31.65,
+"done_at": "02:59",
+"close_pct": 1.38,
+"pnl": 2.16
 }
 ],
 "sent": [
-"night-2026-12-22T16:39:47Z"
+"night-2026-12-22T16:39:47Z",
+"eod"
 ],
 "market": {
 "regime": "düşüş",
@@ -255,7 +273,7 @@
 "SPY 50 günlük ortalamanın altında"
 ],
 "caution": [],
-"spy": -0.5,
+"spy": -0.38,
 "morning": "Gün ortası notu (~11:40 NY): SPY -%0,6, QQQ -%1,7; VIX 17,9 (+%5). Düşüşü çip hisseleri sürüklüyor: Temsilciler Meclisi 21 Aralık'ta çip ihracat kısıtlaması paketini 331-0 kabul etti, paket başkanın imzasını bekliyor; Çin karşılık verme uyarısı yaptı. Hürmüz Boğazı'ndaki tanker saldırılarıyla petrol ~%3 yükseldi (WTI ~84 $, Brent 91 $ üstü); 10 yıllık faiz ~%5,02. Tüketici güveni 92,2 ile beklentinin (~102) belirgin altında kaldı. Baskı teknolojide yoğun; finans, sağlık, iletişim ve temel tüketim artıda. SPY 20 günlük ortalamanın üstünde ama 50 günlüğün altında. Genele yayılan ciddi bozulma yok, bu yüzden 'dur' değil; temkinli. Not: bu sabahki analiz dosyasının süresi dolduğu için okunamadı, bu dosya baştan hazırlandı.",
 "flag": "dikkat",
 "sectors": {
@@ -268,7 +286,7 @@
 "note": "Gün ortası: Enerji (XLE +%1,7) petroldeki yükselişle önde. Teknoloji (XLK -%2,8) çip ihracat yasası nedeniyle en zayıf sektör. Yüksek petrol, yakıt maliyeti üzerinden kruvaziyer şirketlerini de baskılıyor; tüketici takdiri genelinde ise belirgin zayıflık yok (XLY +%0,1)."
 }
 },
-"updated": "2026-12-22T20:36:25+00:00",
+"updated": "2026-12-23T00:00:34+00:00",
 "history": {
 "days": 20,
 "n": 3,
