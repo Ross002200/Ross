@@ -142,21 +142,34 @@
 "fee": 1.5
 },
 "day": {
-"state": "işlemde",
+"state": "bitti",
 "gate": "kapalı",
 "gate_why": "SPY 50 günlük ortalamanın altında",
-"active": "UPBD",
+"active": null,
 "stops": 0,
 "wins": 0,
-"trades": [],
-"net": 0.0,
-"fees": 0.0,
+"trades": [
+{
+"symbol": "UPBD",
+"status": "gün sonu",
+"entry": 30.13,
+"exit": 29.8,
+"pct": -1.09,
+"pnl": -7.29,
+"qty": 13,
+"opened": "21:48",
+"closed": "02:46"
+}
+],
+"net": -7.29,
+"fees": 3.0,
 "events": {
 "data": false,
 "fomc": false,
 "names": []
 },
-"opened_at_open": true
+"opened_at_open": true,
+"end_why": "seans kapandı"
 },
 "items": [
 {
@@ -221,8 +234,8 @@
 }
 ],
 "tv": "https://www.tradingview.com/symbols/UPBD/",
-"status": "açık",
-"last": 30.07,
+"status": "gün sonu",
+"last": 29.8,
 "cond": {
 "open": 31.84,
 "vwap": 30.78,
@@ -245,7 +258,11 @@
 "pct": 1.27,
 "last_stop": false
 },
-"move_pct": -0.22
+"move_pct": -0.22,
+"exit": 29.8,
+"done_at": "02:46",
+"close_pct": -1.09,
+"pnl": -7.29
 },
 {
 "symbol": "DRI",
@@ -308,17 +325,17 @@
 }
 ],
 "tv": "https://www.tradingview.com/symbols/DRI/",
-"status": "sırada",
-"last": 241.88,
+"status": "kullanılmadı",
+"last": 243.34,
 "cond": {
 "open": 244.86,
-"vwap": 241.65,
-"px": 241.88,
+"vwap": 241.88,
+"px": 243.34,
 "ok": false,
 "need": [
 "fiyat açılışın (244.86) altında"
 ],
-"at": "23:28"
+"at": "02:46"
 }
 },
 {
@@ -382,20 +399,21 @@
 }
 ],
 "tv": "https://www.tradingview.com/symbols/SHOP/",
-"status": "sırada",
-"last": 178.95,
+"status": "kullanılmadı",
+"last": 178.55,
 "cond": {
 "open": 175.07,
-"vwap": 177.05,
-"px": 178.95,
+"vwap": 177.4,
+"px": 178.55,
 "ok": true,
 "need": [],
-"at": "23:28"
+"at": "02:46"
 }
 }
 ],
 "sent": [
-"night-2026-12-23T16:40:27Z"
+"night-2026-12-23T16:40:27Z",
+"eod"
 ],
 "market": {
 "regime": "düşüş",
@@ -404,7 +422,7 @@
 "SPY 50 günlük ortalamanın altında"
 ],
 "caution": [],
-"spy": 0.23,
+"spy": 0.41,
 "morning": "Gün ortası notu (~11:39 NY): Piyasa sakin ve karışık; SPY +%0,2, QQQ +%0,5, IWM -%0,1; VIX 16,5 (-%5). Kasım PCE yıllık %3,8 ile beklentinin (%3,7) hafif üstünde, çekirdek %3,4 ile beklentide; 10 yıllık faiz %5,04. Trump çip ihracat yasasına mesafeli konuştu, çip hisseleri açılıştaki kaybı büyük ölçüde geri aldı; Çin'in nadir toprak ihracatını kısıtlayabileceği haberi risk olarak duruyor. Trump'ın İran'a yakın vadede yeni askeri hareket planı olmadığını söylemesiyle petrol ~%3 geriledi (WTI ~81 $). Yeni konut satışları (562 bin, beklenti 650 bin) ve dayanıklı mal siparişleri (-%1,6) zayıf. SPY hâlâ 50 günlük ortalamanın altında; yarın seans 13:00'te kapanıyor, cuma tatil, hacim zayıf. Ciddi bozulma yok: 'dur' değil, temkinli. Not: bu sabahki analiz dosyasının süresi dolduğu için okunamadı; bu dosya baştan hazırlandı, sabahki kararlar taşınamadı.",
 "flag": "dikkat",
 "sectors": {
@@ -416,7 +434,7 @@
 "note": "Gün ortası: Sektör farkları küçük. Sanayi (XLI +%0,5) ve Gayrimenkul (XLRE +%0,4) hem artıda hem 20 ve 50 günlük ortalamaların üstünde. Belirgin zayıf sektör yok; tüketici takdiri hafif ekside (XLY -%0,1), konut verisi zayıf. Teknoloji (XLK +%0,2) toparlandı, ancak çip yasası belirsizliği sürüyor."
 }
 },
-"updated": "2026-12-23T20:29:22+00:00",
+"updated": "2026-12-23T23:48:00+00:00",
 "history": {
 "days": 20,
 "n": 3,
