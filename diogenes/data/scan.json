@@ -1,47 +1,47 @@
 {
-"generated": "2026-12-30T20:45:18+00:00",
+"generated": "2026-12-30T20:52:17+00:00",
 "ny_date": "2026-12-30",
-"ny_time": "15:44",
+"ny_time": "15:51",
 "market": {
 "SPY": {
-"last": 729.68,
-"chg": -0.9,
-"chg5": 0.13,
+"last": 730.32,
+"chg": -0.81,
+"chg5": 0.22,
 "trend": "aşağı",
 "recovering": true,
-"intraday": -0.89,
+"intraday": -0.81,
 "above_vwap": false,
-"vwap": 731.16,
+"vwap": 731.14,
 "first30": -0.01,
-"dd60": -6.34
+"dd60": -6.26
 },
 "QQQ": {
-"last": 669.28,
-"chg": -0.81,
-"chg5": 0.01,
+"last": 669.72,
+"chg": -0.74,
+"chg5": 0.08,
 "trend": "aşağı",
 "recovering": true,
-"intraday": -0.8,
+"intraday": -0.74,
 "above_vwap": false,
-"vwap": 670.97,
+"vwap": 670.94,
 "first30": 0.34
 },
 "IWM": {
-"last": 262.35,
-"chg": -1.59,
-"chg5": -1.22,
+"last": 262.46,
+"chg": -1.55,
+"chg5": -1.17,
 "trend": "aşağı",
 "recovering": false,
-"intraday": -1.59,
+"intraday": -1.55,
 "above_vwap": false,
-"vwap": 262.99,
+"vwap": 262.98,
 "first30": -0.4
 },
 "VIX": {
-"last": 17.06,
-"chg": 9.71
+"last": 16.94,
+"chg": 8.94
 },
-"breadth": 45,
+"breadth": 46,
 "shield": [
 "SPY 50 günlük ortalamanın altında"
 ],
@@ -51,7 +51,7 @@
 "week_flag": null
 },
 "macro_today": [],
-"universe": 677,
+"universe": 676,
 "tradeable": 184,
 "movers": 186,
 "night": {
@@ -516,7 +516,7 @@
 "fast": false,
 "ema": true,
 "hot": true,
-"vwap": false,
+"vwap": true,
 "inplay": false
 },
 "entry": 73.97,
@@ -525,7 +525,7 @@
 "rr": 1.54,
 "net_rr": 1.41,
 "qty": 135.189,
-"risk": 59.09,
+"risk": 59.08,
 "fee_share": 0.05,
 "zone": [
 73.57,
@@ -533,10 +533,10 @@
 ],
 "formed": "2026-12-29 14:30:00-05:00",
 "status": "geri çekilme bekleniyor",
-"last": 74.11,
+"last": 74.22,
 "prev_close": 74.25,
-"chg_live": -0.2,
-"relvol": 0.82,
+"chg_live": -0.04,
+"relvol": 0.68,
 "vwap": 74.14,
 "backtest": {
 "n": 2,
@@ -619,21 +619,16 @@
 "msg": "Geri çekilmede süpürüp kapatma (işlem dışı)"
 },
 {
-"key": "vwap",
-"msg": "Fiyat VWAP altında"
-},
-{
 "key": "grade_a",
 "msg": "Derece A (A+ değil)"
 }
 ],
 "rule_keys": [
 "sweep",
-"vwap",
 "grade_a"
 ],
 "blocked_tags": [],
-"scenario": "Neden: 15dk order flow (73.57–73.97), not A, RS 82, sıcak sektör #1, göreli hacim 0.82×, haber olumlu. Olasılık: kazançla kapanma ≈ %55, beklenen değer 0.286R/işlem (60 günlük backtest, komisyonlu, büzülmüş). Plan A: 73.97'den dolunca hedef 74.61 (sonraki likidite). Plan B: 73.56 altına inerse çık, tartışma yok. Zaman: 120 dk içinde +0,5R görmezse senaryo zayıflar; en geç 15:55 NY'de çık. Olumsuz haber gelirse ve kârdaysa stop girişe.",
+"scenario": "Neden: 15dk order flow (73.57–73.97), not A, RS 82, sıcak sektör #1, göreli hacim 0.68×, haber olumlu. Olasılık: kazançla kapanma ≈ %55, beklenen değer 0.286R/işlem (60 günlük backtest, komisyonlu, büzülmüş). Plan A: 73.97'den dolunca hedef 74.61 (sonraki likidite). Plan B: 73.56 altına inerse çık, tartışma yok. Zaman: 120 dk içinde +0,5R görmezse senaryo zayıflar; en geç 15:55 NY'de çık. Olumsuz haber gelirse ve kârdaysa stop girişe.",
 "ticket": [
 "1) Limit ALIŞ: 135.189 adet @ 73.97 $ · geçerlilik: gün",
 "2) Dolunca STOP SATIŞ: 73.56 $ (Midas'ta stop emri yoksa bu fiyata alarm kur, gelince piyasa emriyle sat)",
@@ -643,7 +638,7 @@
 ],
 "sector": "Communication Services",
 "name": "Fox Corporation (Class A)",
-"score_rank": 54.629999999999995
+"score_rank": 57.349999999999994
 },
 {
 "symbol": "BB",
@@ -670,7 +665,7 @@
 "target": 14.3,
 "rr": 4.05,
 "net_rr": 3.9,
-"qty": 342.906,
+"qty": 342.733,
 "risk": 100.0,
 "fee_share": 0.03,
 "zone": [
@@ -681,8 +676,8 @@
 "status": "geri çekilme bekleniyor",
 "last": 14.43,
 "prev_close": 12.95,
-"chg_live": 11.45,
-"relvol": 3.81,
+"chg_live": 11.39,
+"relvol": 3.52,
 "vwap": 14.39,
 "backtest": null,
 "gap": 5.56,
@@ -765,9 +760,9 @@
 "grade_a"
 ],
 "blocked_tags": [],
-"scenario": "Neden: 15dk order flow (12.88–13.15), not A, RS 98, göreli hacim 3.81×, Yahoo: günün yükselenleri, en aktifler. Olasılık: kazançla kapanma ≈ %45, beklenen değer 0.301R/işlem (60 günlük backtest, komisyonlu, büzülmüş). Plan A: 13.15'den dolunca hedef 14.3 (sonraki likidite). Plan B: 12.87 altına inerse çık, tartışma yok. Zaman: 120 dk içinde +0,5R görmezse senaryo zayıflar; en geç 15:55 NY'de çık. Olumsuz haber gelirse ve kârdaysa stop girişe.",
+"scenario": "Neden: 15dk order flow (12.88–13.15), not A, RS 98, göreli hacim 3.52×, Yahoo: günün yükselenleri, en aktifler. Olasılık: kazançla kapanma ≈ %45, beklenen değer 0.301R/işlem (60 günlük backtest, komisyonlu, büzülmüş). Plan A: 13.15'den dolunca hedef 14.3 (sonraki likidite). Plan B: 12.87 altına inerse çık, tartışma yok. Zaman: 120 dk içinde +0,5R görmezse senaryo zayıflar; en geç 15:55 NY'de çık. Olumsuz haber gelirse ve kârdaysa stop girişe.",
 "ticket": [
-"1) Limit ALIŞ: 342.906 adet @ 13.15 $ · geçerlilik: gün",
+"1) Limit ALIŞ: 342.733 adet @ 13.15 $ · geçerlilik: gün",
 "2) Dolunca STOP SATIŞ: 12.87 $ (Midas'ta stop emri yoksa bu fiyata alarm kur, gelince piyasa emriyle sat)",
 "3) Hedef LİMİT SATIŞ: 14.3 $",
 "4) 15:55 NY'de (23:55 TR) hâlâ açıksa piyasa emriyle sat",
@@ -775,7 +770,7 @@
 ],
 "sector": "Hareketli",
 "name": "BlackBerry Limited",
-"score_rank": 53.339999999999996
+"score_rank": 52.76
 },
 {
 "symbol": "FOX",
@@ -794,7 +789,7 @@
 "fast": false,
 "ema": true,
 "hot": true,
-"vwap": false,
+"vwap": true,
 "inplay": false
 },
 "entry": 65.99,
@@ -803,7 +798,7 @@
 "rr": 1.5,
 "net_rr": 1.38,
 "qty": 151.549,
-"risk": 63.07,
+"risk": 63.09,
 "fee_share": 0.05,
 "zone": [
 65.6,
@@ -811,10 +806,10 @@
 ],
 "formed": "2026-12-29 14:30:00-05:00",
 "status": "geri çekilme bekleniyor",
-"last": 66.13,
+"last": 66.24,
 "prev_close": 66.26,
-"chg_live": -0.2,
-"relvol": 0.5,
+"chg_live": -0.04,
+"relvol": 0.44,
 "vwap": 66.15,
 "backtest": {
 "n": 2,
@@ -830,7 +825,7 @@
 "sum": 1.493
 },
 "gap": -0.17,
-"rs": 81,
+"rs": 80,
 "mgmt": "likidite",
 "be": false,
 "liq_target": true,
@@ -893,20 +888,15 @@
 "blocked": [],
 "violations": [
 {
-"key": "vwap",
-"msg": "Fiyat VWAP altında"
-},
-{
 "key": "grade_a",
 "msg": "Derece A (A+ değil)"
 }
 ],
 "rule_keys": [
-"vwap",
 "grade_a"
 ],
 "blocked_tags": [],
-"scenario": "Neden: 15dk order flow (65.6–65.99), not A, RS 81, sıcak sektör #1, göreli hacim 0.5×, haber olumlu. Olasılık: kazançla kapanma ≈ %46, beklenen değer 0.127R/işlem (60 günlük backtest, komisyonlu, büzülmüş). Plan A: 65.99'den dolunca hedef 66.58 (sonraki likidite). Plan B: 65.59 altına inerse çık, tartışma yok. Zaman: 120 dk içinde +0,5R görmezse senaryo zayıflar; en geç 15:55 NY'de çık. Olumsuz haber gelirse ve kârdaysa stop girişe.",
+"scenario": "Neden: 15dk order flow (65.6–65.99), not A, RS 80, sıcak sektör #1, göreli hacim 0.44×, haber olumlu. Olasılık: kazançla kapanma ≈ %46, beklenen değer 0.127R/işlem (60 günlük backtest, komisyonlu, büzülmüş). Plan A: 65.99'den dolunca hedef 66.58 (sonraki likidite). Plan B: 65.59 altına inerse çık, tartışma yok. Zaman: 120 dk içinde +0,5R görmezse senaryo zayıflar; en geç 15:55 NY'de çık. Olumsuz haber gelirse ve kârdaysa stop girişe.",
 "ticket": [
 "1) Limit ALIŞ: 151.549 adet @ 65.99 $ · geçerlilik: gün",
 "2) Dolunca STOP SATIŞ: 65.59 $ (Midas'ta stop emri yoksa bu fiyata alarm kur, gelince piyasa emriyle sat)",
@@ -916,7 +906,7 @@
 ],
 "sector": "Communication Services",
 "name": "Fox Corporation (Class B)",
-"score_rank": 47.5
+"score_rank": 50.28
 },
 {
 "symbol": "AVPT",
@@ -941,9 +931,9 @@
 "entry": 19.1,
 "stop": 18.86,
 "target": 20.29,
-"rr": 4.83,
-"net_rr": 4.65,
-"qty": 394.48,
+"rr": 4.84,
+"net_rr": 4.67,
+"qty": 395.478,
 "risk": 100.0,
 "fee_share": 0.03,
 "zone": [
@@ -952,11 +942,11 @@
 ],
 "formed": "2026-12-29 09:45:00-05:00",
 "status": "geri çekilme bekleniyor",
-"last": 21.94,
+"last": 21.97,
 "prev_close": 19.42,
-"chg_live": 12.98,
-"relvol": 5.69,
-"vwap": 21.76,
+"chg_live": 13.13,
+"relvol": 4.85,
+"vwap": 21.77,
 "backtest": null,
 "gap": 3.4,
 "rs": 98,
@@ -1037,9 +1027,9 @@
 "grade_b"
 ],
 "blocked_tags": [],
-"scenario": "Neden: 15dk order flow (18.88–19.1), not B, RS 98, göreli hacim 5.69×, Yahoo: günün yükselenleri. Olasılık: kazançla kapanma ≈ %45, beklenen değer 0.301R/işlem (60 günlük backtest, komisyonlu, büzülmüş). Plan A: 19.1'den dolunca hedef 20.29 (sonraki likidite). Plan B: 18.86 altına inerse çık, tartışma yok. Zaman: 120 dk içinde +0,5R görmezse senaryo zayıflar; en geç 15:55 NY'de çık. Olumsuz haber gelirse ve kârdaysa stop girişe.",
+"scenario": "Neden: 15dk order flow (18.88–19.1), not B, RS 98, göreli hacim 4.85×, Yahoo: günün yükselenleri. Olasılık: kazançla kapanma ≈ %45, beklenen değer 0.301R/işlem (60 günlük backtest, komisyonlu, büzülmüş). Plan A: 19.1'den dolunca hedef 20.29 (sonraki likidite). Plan B: 18.86 altına inerse çık, tartışma yok. Zaman: 120 dk içinde +0,5R görmezse senaryo zayıflar; en geç 15:55 NY'de çık. Olumsuz haber gelirse ve kârdaysa stop girişe.",
 "ticket": [
-"1) Limit ALIŞ: 394.48 adet @ 19.1 $ · geçerlilik: gün",
+"1) Limit ALIŞ: 395.478 adet @ 19.1 $ · geçerlilik: gün",
 "2) Dolunca STOP SATIŞ: 18.86 $ (Midas'ta stop emri yoksa bu fiyata alarm kur, gelince piyasa emriyle sat)",
 "3) Hedef LİMİT SATIŞ: 20.29 $",
 "4) 15:55 NY'de (23:55 TR) hâlâ açıksa piyasa emriyle sat",
@@ -1047,7 +1037,7 @@
 ],
 "sector": "Hareketli",
 "name": "AvePoint, Inc.",
-"score_rank": 46.47
+"score_rank": 46.19
 },
 {
 "symbol": "APP",
@@ -1074,7 +1064,7 @@
 "target": 509.68,
 "rr": 2.78,
 "net_rr": 2.66,
-"qty": 19.674,
+"qty": 19.657,
 "risk": 100.0,
 "fee_share": 0.03,
 "zone": [
@@ -1083,11 +1073,11 @@
 ],
 "formed": "2026-12-30 09:30:00-05:00",
 "status": "bölgede",
-"last": 495.33,
+"last": 494.55,
 "prev_close": 493.94,
-"chg_live": 0.28,
-"relvol": 0.57,
-"vwap": 498.04,
+"chg_live": 0.12,
+"relvol": 0.53,
+"vwap": 497.97,
 "backtest": null,
 "gap": 0.0,
 "rs": 99,
@@ -1122,28 +1112,28 @@
 "fresh": true
 },
 {
-"title": "APP Dec 2026 500.000 call (APP261231C00500000) Interactive Stock Chart",
-"link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9QQmp3eFJJdWV3YnJ0NmhJRWt5NXVVdTlUSDAwR2p5SkZWZGNfX3VsbXoxUUJJV2hvVXk1OEN3N0ljVW5wVF9YdjNjLXktaDh3cUJ5a0Y5eTRIMl9UTF9kTDZsOUw5Sl9J?oc=5",
-"source": "Yahoo Finance",
-"time": "2026-12-30T16:34:52+00:00",
-"via": "Google News",
-"tone": "nötr",
-"fresh": true
-},
-{
-"title": "APP261231C00505000 Interactive Stock Chart | APP Dec 2026 505.000 call Stock",
-"link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE10c0F1YjFVdUtMbUI0dkdZdFBhc1dRZ1FwY2R3RldKeldpbU83VEV1aWhhUVdsTUZRenI2SUFpWXVXUmxCdVBKTlFzV0VPSWdONnNickNBdzlwWVhFZVcw?oc=5",
-"source": "Yahoo Finance",
-"time": "2026-12-30T16:23:16+00:00",
-"via": "Google News",
-"tone": "nötr",
-"fresh": true
-},
-{
 "title": "ThinkAhead Corporation Launches ViatMi, a Private App for the Moments People Share",
 "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNZG1kWTNJUnJEUUNWbFJHV2ZUYW9DcENhWXM2VFhPNWxVV2RseGhXd25hU25MTlNSR3h3OHpHaE83SF9hOG1zcUd0blppUnh1X3lIUkpSdEFmZDF2d0MyMzQtVUFzUG0wVndkWE1Ga0cteUpValNmZG9IVTFjYXp3NUVkejJvdXJqRjVVVHFrVW1VWFo2RnQ4eXg4LXNmZjIzRWkxazE3ZEVGZTcwSnFCdm9sZTFOQnJ4R3UwRGI2U1ltelo0bTFxaktEY290UGFMMDVYY0VSSkg?oc=5",
 "source": "The Courier-Journal",
 "time": "2026-12-30T15:07:10+00:00",
+"via": "Google News",
+"tone": "nötr",
+"fresh": true
+},
+{
+"title": "Right on the Stock, Still Losing: Trader Wants Options Apps to Warn Clients",
+"link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNeFV4MDRpc1Yxc1VnYWFWcnYwdUVXdEFTUThUSGVJdVBsRGFsbDI4MHYzOVhOSm9pNmZ0bU9xWlROQlQzSHNDY0llakZHa1FVUkZ3YlM2TlNTT0pfSVhmQjFDeVNNU1d6RE9MdFFTVjNGZEFhTVJ6b2U0ME41bTl3bDQ2V1dnMlhxczlKcGxYTVpoX0VVQ1h3Vl81cXFCLWhWQk5KOEtfY3lqUTREWFJsV0R3?oc=5",
+"source": "Finance Magnates",
+"time": "2026-12-30T14:17:23+00:00",
+"via": "Google News",
+"tone": "nötr",
+"fresh": true
+},
+{
+"title": "Newmont vs. AppLovin: Gold-Miner Hedge vs. Whale 13F Darling—Pick Your 2027 Shock Absorber",
+"link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQaGtmZDBkajBVSGFlTVVVczFSenRuUGxvUGc1aGU1RmZzQVVRVjdLRXcxTHJFTjlrUDRuNGpWRm0yQVJHb21aSFlsdVlTZWpfTnlOWTlTQTBRQzNFdHNTMlQ4SV82N010TkJMQzNEWUFZM01iTTlCalZWeldmV1F0TW10M0tLQTdRVHlqWl9UOUZBNmFvaGFVaXBDeWRYNVFmcVdJbVQ0X3NrakU1SXh5NU04QjcwVUIydUZtZ0lEMmxVQWZ3VE13QzB6VQ?oc=5",
+"source": "24/7 Wall St.",
+"time": "2026-12-30T13:45:00+00:00",
 "via": "Google News",
 "tone": "nötr",
 "fresh": true
@@ -1171,9 +1161,9 @@
 "grade_a"
 ],
 "blocked_tags": [],
-"scenario": "Neden: 1s order flow (491.5–500.47), not A, RS 99, sıcak sektör #1, göreli hacim 0.57×. Olasılık: kazançla kapanma ≈ %45, beklenen değer 0.003R/işlem (60 günlük backtest, komisyonlu, büzülmüş). Plan A: 495.98'den dolunca hedef 509.68 (sonraki likidite). Plan B: 491.05 altına inerse çık, tartışma yok. Zaman: 120 dk içinde +0,5R görmezse senaryo zayıflar; en geç 15:55 NY'de çık. Olumsuz haber gelirse ve kârdaysa stop girişe.",
+"scenario": "Neden: 1s order flow (491.5–500.47), not A, RS 99, sıcak sektör #1, göreli hacim 0.53×. Olasılık: kazançla kapanma ≈ %45, beklenen değer 0.003R/işlem (60 günlük backtest, komisyonlu, büzülmüş). Plan A: 495.98'den dolunca hedef 509.68 (sonraki likidite). Plan B: 491.05 altına inerse çık, tartışma yok. Zaman: 120 dk içinde +0,5R görmezse senaryo zayıflar; en geç 15:55 NY'de çık. Olumsuz haber gelirse ve kârdaysa stop girişe.",
 "ticket": [
-"1) Limit ALIŞ: 19.674 adet @ 495.98 $ · geçerlilik: gün",
+"1) Limit ALIŞ: 19.657 adet @ 495.98 $ · geçerlilik: gün",
 "2) Dolunca STOP SATIŞ: 491.05 $ (Midas'ta stop emri yoksa bu fiyata alarm kur, gelince piyasa emriyle sat)",
 "3) Hedef LİMİT SATIŞ: 509.68 $",
 "4) 15:55 NY'de (23:55 TR) hâlâ açıksa piyasa emriyle sat",
@@ -1181,159 +1171,7 @@
 ],
 "sector": "Communication Services",
 "name": "AppLovin",
-"score_rank": 40.760000000000005
-},
-{
-"symbol": "LNG",
-"tf": "15dk",
-"grade": "A",
-"score": 2,
-"checks": {
-"htf": true,
-"liq": true,
-"of": true,
-"poi": true,
-"mom": true,
-"ind": true,
-"stair": false,
-"sweep": true,
-"fast": false,
-"ema": true,
-"hot": true,
-"vwap": true,
-"inplay": false
-},
-"entry": 314.63,
-"stop": 313.22,
-"target": 319.91,
-"rr": 3.74,
-"net_rr": 3.44,
-"qty": 31.782,
-"risk": 47.87,
-"fee_share": 0.06,
-"zone": [
-313.28,
-315.99
-],
-"formed": "2026-12-29 09:45:00-05:00",
-"status": "geri çekilme bekleniyor",
-"last": 319.02,
-"prev_close": 318.12,
-"chg_live": 0.28,
-"relvol": 0.49,
-"vwap": 318.45,
-"backtest": {
-"n": 2,
-"win": 0.0,
-"win_lo": 0.0,
-"avg": -0.331,
-"pf": 0.0,
-"maxdd": 0.66,
-"maxloss": 2,
-"total": -0.66,
-"shrunk": -0.055,
-"group": "çekirdek",
-"sum": -0.662
-},
-"gap": -0.0,
-"rs": 83,
-"mgmt": "likidite",
-"be": false,
-"liq_target": true,
-"sector_rank": 4,
-"d_atr": 7.01,
-"tv": "https://www.tradingview.com/symbols/LNG/",
-"group": "çekirdek",
-"prob": 38,
-"ev": -0.053,
-"sources": null,
-"claude": {
-"verdict": "nötr",
-"note": "Gün ortası (~11:40 NY): Hisse 318,35 $, +%0,1; açılıştan +%0,5. Bugün şirkete özel yeni haber bulunamadı.",
-"catalyst": "Şirkete özel yeni katalizör bulunamadı.",
-"risks": "Petrol bugün ~%2,5 düştü; enerji fiyatları ve Hürmüz haberleriyle oynaklık."
-},
-"earnings": "2027-02-25",
-"news": [
-{
-"title": "Here's How Much $1,000 Invested In Cheniere Energy 10 Years Ago Would Be Worth Today",
-"link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOTVV0N0FjYnFNYUJlb3U3ZVY2N0F1a3FYWEg1SE0tVXBfRjZJODdwVFNKM0ZVa1dFZTVwOERFd3lEQldyRjlXZGhpWmI3WEx1WVVVXzZJdWlhT0xDZndJYVNOb1NZREZYQXBOS0EtaEpRb21WcG1RX04zaFdfbFBMVWVHdUVDNlJBcmtZMEF0RXdPazJLLTk3aW9lN2pGRW5oUUdFTzJPUlpCd25FWEZtbUpiOU9pUjcxLU9Wb0E0UFJzSGg3?oc=5",
-"source": "Benzinga",
-"time": "2026-12-30T16:40:26+00:00",
-"via": "Google News",
-"tone": "nötr",
-"fresh": true
-},
-{
-"title": "ExxonMobil Holdings (XOM) Approves Final Investment Decision For Papua LNG",
-"link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPcno4aXR6cnhmYnpGVEhVdy1SdnZiUFF0LUZKLTZSbW5NZER2WUxJQ21kQ25paVZubW1sUnhWWU05bjdCYmZTZmd1QzBuYXdQZTExTGF4M1dTQ3dUZTVSVXRYeEpLVnFfN0J2UWxUdEEtanpGbWNQX2Rwczh6dU5kSTNEYVMzZ3QzLW4yaEVfd1ZhY01FZzV5ZjVsWQ?oc=5",
-"source": "Yahoo Finance",
-"time": "2026-12-30T16:05:37+00:00",
-"via": "Google News",
-"tone": "nötr",
-"fresh": true
-},
-{
-"title": "Sempra stock: FERC opens scoping for Port Arthur LNG North",
-"link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOU3ZmSlZadG03ZVBNLTAxUnRETE1sanIwWmo3a1RQblJLRExNQTQzSU5xTXhoaGRVRnN3a1dnWTBoeTBpOGNfZUlMQUpzU2w4OHBPMUpNN0JHOE5NemRBbVpGbnBoTHhyUDRQQXR2cG82UE1uZlg4cDc0MDlQZ3BySElsMzRtVm8zMDZydzJYUEZTTlNDWGQ3eTRTTzk5N1IzV09BNFdIdEY4ZGtpalpzb180VUxleTdLX1FEcQ?oc=5",
-"source": "AD HOC NEWS",
-"time": "2026-12-30T15:29:32+00:00",
-"via": "Google News",
-"tone": "nötr",
-"fresh": true
-},
-{
-"title": "LNG Expansion Might Change The Case For Investing In TotalEnergies Stock (ENXTPA:TTE)",
-"link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPZ2hVWVFSeGp0MjdoOGs4OXE2RHltM0RtcFVrWTBUMk1kMnZzalI1VGNxT0Q4OUx4LTFjUEV6LWlIc1Fxc0hLc1gzMkZTY1ZWMDVEdFAxaDVNcXFZVDZ3YUxRM0lIa3ZQWU41aUN4SHBmeUJNOVl6N1J5TUdkMm5zUjhDTElITHZ2YVNUalRqV1YyMVZvR0hPUGRtSWh3WXF3NGxWX1RUaFkzMUh2RmtCTUxyY1RQUDRrTHFyR3VlaHJxelVNOG9PWXYxQ3hNd9IB0wFBVV95cUxNbUtxcmZ4Vm1fNm9kVzU3RkdYX1Z0Vi1ESFBYVTBETndLcVhpVVFwc2hua0VnR21veTJOREIwN1lOT1didld3ekozR3BDc2szbEdSVU1Md1hvTlQ3WEhoTFRFVkVSQS1ib29zMjFhRmJvLTBtZlVESHFoNjdmZ0pBVnp0STJ5MUVUQkdWWGR0TUpvWGdFVTdfUHZPLTNCTnBNdFpXdXo1UGJIRE1oc01MNzZMTWRJY3NTTmpxcUc3MG40aE8ta3Q2bHkzaUg3TmxLTUFr?oc=5",
-"source": "Simply Wall St",
-"time": "2026-12-30T15:12:26+00:00",
-"via": "Google News",
-"tone": "nötr",
-"fresh": true
-},
-{
-"title": "LNG Dec 2026 297.500 put (LNG261231P00297500) Stock Price, News, Quote & History",
-"link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1aeHEzY2FKZk9xMjlGMVA5TTktWDhpU0FicmQxa2F2WmRqTE1RN1pRZzFUdDFRaTdubG5QWjM2MV9hWFpQdHZ4NVFOcm51Y2prY0tUM3pjRU84YWJ0akhxNXBLbDg?oc=5",
-"source": "Yahoo! Finance Canada",
-"time": "2026-12-30T14:38:50+00:00",
-"via": "Google News",
-"tone": "nötr",
-"fresh": true
-}
-],
-"catalyst": null,
-"blocked": [],
-"violations": [
-{
-"key": "sweep",
-"msg": "Geri çekilmede süpürüp kapatma (işlem dışı)"
-},
-{
-"key": "ev",
-"msg": "Beklenen değer -0.053R ≤ 0 (çekirdek grubunun 60 günlük sonucu)"
-},
-{
-"key": "grade_a",
-"msg": "Derece A (A+ değil)"
-}
-],
-"rule_keys": [
-"sweep",
-"ev",
-"grade_a"
-],
-"blocked_tags": [],
-"scenario": "Neden: 15dk order flow (313.28–315.99), not A, RS 83, sıcak sektör #4, göreli hacim 0.49×. Olasılık: kazançla kapanma ≈ %38, beklenen değer -0.053R/işlem (60 günlük backtest, komisyonlu, büzülmüş). Plan A: 314.63'den dolunca hedef 319.91 (sonraki likidite). Plan B: 313.22 altına inerse çık, tartışma yok. Zaman: 120 dk içinde +0,5R görmezse senaryo zayıflar; en geç 15:55 NY'de çık. Olumsuz haber gelirse ve kârdaysa stop girişe.",
-"ticket": [
-"1) Limit ALIŞ: 31.782 adet @ 314.63 $ · geçerlilik: gün",
-"2) Dolunca STOP SATIŞ: 313.22 $ (Midas'ta stop emri yoksa bu fiyata alarm kur, gelince piyasa emriyle sat)",
-"3) Hedef LİMİT SATIŞ: 319.91 $",
-"4) 15:55 NY'de (23:55 TR) hâlâ açıksa piyasa emriyle sat",
-"Emir verilmezse ya da 15:30 NY'ye kadar dolmazsa iptal et"
-],
-"sector": "Energy",
-"name": "Cheniere Energy",
-"score_rank": 40.559999999999995
+"score_rank": 40.68000000000001
 },
 {
 "symbol": "NTAP",
@@ -1352,15 +1190,15 @@
 "fast": false,
 "ema": true,
 "hot": true,
-"vwap": false,
+"vwap": true,
 "inplay": false
 },
 "entry": 202.14,
-"stop": 199.36,
+"stop": 199.35,
 "target": 208.0,
 "rr": 2.1,
 "net_rr": 2.01,
-"qty": 34.842,
+"qty": 34.827,
 "risk": 100.0,
 "fee_share": 0.03,
 "zone": [
@@ -1369,11 +1207,11 @@
 ],
 "formed": "2026-12-29 13:15:00-05:00",
 "status": "geri çekilme bekleniyor",
-"last": 205.17,
+"last": 205.61,
 "prev_close": 201.59,
-"chg_live": 1.78,
-"relvol": 0.83,
-"vwap": 205.44,
+"chg_live": 1.99,
+"relvol": 0.73,
+"vwap": 205.45,
 "backtest": {
 "n": 1,
 "win": 0.0,
@@ -1422,19 +1260,10 @@
 "fresh": true
 },
 {
-"title": "NTAP Feb 2027 115.000 put (NTAP270219P00115000) interactive stock chart",
-"link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE82SzVRZFZiQkt1cVA4NkxRVmFWU1pMb1ZFdkRLa1lDbWs0OWRqcURoYlZHcmQ1NllmM3RSUnVJNkZOYks5ZWdEcEhvMjJVTnpNZEhnN0o2eVRlcjVBdWVUSUNYRFdqejRhR0hXeml3?oc=5",
-"source": "Yahoo Finance UK",
-"time": "2026-12-30T11:46:14+00:00",
-"via": "Google News",
-"tone": "nötr",
-"fresh": true
-},
-{
-"title": "NTAP Feb 2027 95.000 put (NTAP270219P00095000) stock price, news, quote and history",
-"link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFB4NF8wQzJ2QVliYUZrdnRqSkJqUS1OS19WQ2l1YkpjbkdyVy1SOUQ1MjZWQ3JsVlNocWZvNkZwenQ1N3JONm0xSnV6SF9hUlpsNG5GVmhoc0RNZmliNVNySmRJX25sUQ?oc=5",
-"source": "Yahoo Finance Australia",
-"time": "2026-12-30T05:22:04+00:00",
+"title": "Victory Pioneer Mid Cap Value VCT Portfolio's NetApp Inc(NTAP) Holding History",
+"link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPOFc1SHZzbjFtLXBsWG00bkZULXR1aE9nandQMVZDazgybHBIR1NOQ19JU284ZzZTMDhCWkZlRXNSdzEwTlVQcEhQU2UzVThfTlJPS1ZMQS1Va1paZnBSb3F6R3o1Qk1vMXpfRUNJM3RHSl9MRzVwbXplQ1E2Ql9rM3cxNU50SXZHZUh0LXFwWDQ0ZXJiLXNham96MjRGOTlKRTlj?oc=5",
+"source": "GuruFocus",
+"time": "2026-12-30T04:35:39+00:00",
 "via": "Google News",
 "tone": "nötr",
 "fresh": true
@@ -1447,6 +1276,15 @@
 "via": "Google News",
 "tone": "nötr",
 "fresh": false
+},
+{
+"title": "NetApp's $347M Free Cash Flow: Can Strong Growth Sustain Gains?",
+"link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNY3hlQ01NcDltWjFYR3lRZXdsMWw2YTJsNjZvQU5td2RlT1o3UVdqdGtBUmlCcnVoa1JWRFduQmxmY2dMeXVDQ1YyQ2psRjN6U3NXX2pWTW9PN09SZU1xejlrWldvcXltLTZETERBZ1d0VjdhUjdDQVMxME9jdTJsY1ZQQ29TdlJFUGZJdUJscGJEcXFiNF9ZNGF1ZWZXSWU4c1pvSlFqUEtBRDlCSW4wYlAtUHFuN28?oc=5",
+"source": "TradingView",
+"time": "2026-12-29T13:30:00+00:00",
+"via": "Google News",
+"tone": "nötr",
+"fresh": false
 }
 ],
 "catalyst": null,
@@ -1455,10 +1293,6 @@
 {
 "key": "sweep",
 "msg": "Geri çekilmede süpürüp kapatma (işlem dışı)"
-},
-{
-"key": "vwap",
-"msg": "Fiyat VWAP altında"
 },
 {
 "key": "ev",
@@ -1475,23 +1309,22 @@
 ],
 "rule_keys": [
 "sweep",
-"vwap",
 "ev",
 "rs",
 "grade_a"
 ],
 "blocked_tags": [],
-"scenario": "Neden: 15dk order flow (199.45–202.14), not A, RS 38, sıcak sektör #2, göreli hacim 0.83×, Yahoo: teknoloji büyüme. Olasılık: kazançla kapanma ≈ %41, beklenen değer -0.018R/işlem (60 günlük backtest, komisyonlu, büzülmüş). Plan A: 202.14'den dolunca hedef 208.0 (sonraki likidite). Plan B: 199.36 altına inerse çık, tartışma yok. Zaman: 120 dk içinde +0,5R görmezse senaryo zayıflar; en geç 15:55 NY'de çık. Olumsuz haber gelirse ve kârdaysa stop girişe.",
+"scenario": "Neden: 15dk order flow (199.45–202.14), not A, RS 38, sıcak sektör #2, göreli hacim 0.73×, Yahoo: teknoloji büyüme. Olasılık: kazançla kapanma ≈ %41, beklenen değer -0.018R/işlem (60 günlük backtest, komisyonlu, büzülmüş). Plan A: 202.14'den dolunca hedef 208.0 (sonraki likidite). Plan B: 199.35 altına inerse çık, tartışma yok. Zaman: 120 dk içinde +0,5R görmezse senaryo zayıflar; en geç 15:55 NY'de çık. Olumsuz haber gelirse ve kârdaysa stop girişe.",
 "ticket": [
-"1) Limit ALIŞ: 34.842 adet @ 202.14 $ · geçerlilik: gün",
-"2) Dolunca STOP SATIŞ: 199.36 $ (Midas'ta stop emri yoksa bu fiyata alarm kur, gelince piyasa emriyle sat)",
+"1) Limit ALIŞ: 34.827 adet @ 202.14 $ · geçerlilik: gün",
+"2) Dolunca STOP SATIŞ: 199.35 $ (Midas'ta stop emri yoksa bu fiyata alarm kur, gelince piyasa emriyle sat)",
 "3) Hedef LİMİT SATIŞ: 208.0 $",
 "4) 15:55 NY'de (23:55 TR) hâlâ açıksa piyasa emriyle sat",
 "Emir verilmezse ya da 15:30 NY'ye kadar dolmazsa iptal et"
 ],
 "sector": "Information Technology",
 "name": "NetApp",
-"score_rank": 33.69
+"score_rank": 36.49
 },
 {
 "symbol": "DIS",
@@ -1516,10 +1349,10 @@
 "entry": 134.94,
 "stop": 134.53,
 "target": 136.63,
-"rr": 4.16,
+"rr": 4.15,
 "net_rr": 3.69,
 "qty": 74.107,
-"risk": 33.21,
+"risk": 33.24,
 "fee_share": 0.09,
 "zone": [
 134.55,
@@ -1527,10 +1360,10 @@
 ],
 "formed": "2026-12-30 15:30:00-05:00",
 "status": "geri çekilme bekleniyor",
-"last": 134.96,
+"last": 135.0,
 "prev_close": 135.5,
-"chg_live": -0.4,
-"relvol": 2.06,
+"chg_live": -0.37,
+"relvol": 1.76,
 "vwap": 135.1,
 "backtest": {
 "n": 1,
@@ -1584,30 +1417,30 @@
 "fresh": true
 },
 {
-"title": "DIS Dec 2026 142.000 put (DIS261231P00142000) Interactive Stock Chart - Yahoo Finance",
-"link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBCVWNQT2g2c1A0dWNjS05QRTV1bjAxS0VmVUdvZEN2cjRGeS1iSlE2cEgzLVNQU3JEY2I0d0JSSklpSE5CcHlfX3Q1UmlsbllOR1c4TjJXNm9weGhrRXk1YldSWExoX0kwUHVfQQ?oc=5",
-"source": "Yahoo! Finance Canada",
-"time": "2026-12-30T12:55:46+00:00",
-"via": "Google News",
-"tone": "nötr",
-"fresh": true
-},
-{
-"title": "Economic Events Calendar for:",
-"link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQOHFVcFdSRFJ3SVRXNkRpaUk5bkF6bVNab2VPSTlZQzc2cEFzV1BXaEN3eU9kVFo3OUpKVjYyOXlDbkpfd2pBdnpmUEhJamt6NVJacFZRUURrLTQ4N2FRSVliaEg0VC1SX2cyeWVFWFYteHVtdnhoMVMtZmFYV2g3QWwxcm9pQzlxZG03T3U2c0hVdw?oc=5",
-"source": "Yahoo Finance",
-"time": "2026-12-30T09:58:13+00:00",
-"via": "Google News",
-"tone": "nötr",
-"fresh": true
-},
-{
 "title": "Disney: The Bull Case Is Playing Out, But The Upside Is Fading (Rating Downgrade) (DIS)",
 "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOM1VqUnBoTkZEZ2p0U1Y5VDNRZWVDYmFEMFhwZ0g5Mko0Q0JiWHotOXIxWTJ2ZWRZbU1YSm5Kc1hZY0E4dThkX09KUklPV2l5TGZGcnZ0V3A1RTl0c0M2RDRMLWM5ZXlxdU90WWRaazdWRWZUZmdpOU10NlVUdkpBRFNscExVNGVneVlCd2xrMHRaYnF3b3hnLVlTY1FlUWV6ZjdUVTk3Si13UGlpbTRyNnlONm9iMDlYaEE?oc=5",
 "source": "Seeking Alpha",
 "time": "2026-12-30T08:34:55+00:00",
 "via": "Google News",
 "tone": "olumsuz",
+"fresh": true
+},
+{
+"title": "Economic Events Calendar for:",
+"link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQeVU3c3dkb24tTnZ3OUZXZ24xS0hKN0kxLVdlaEwyMFdDRVNtVHBiUmVmSURJUzFxeEhKYUtnM0Etb2hNVlhPTHl0TXN0VW42SDhLVWpvTE9RSUxfcnVVYlh5TlNuME1waGVXYU1lSEJpY0dlT3F1ZnJhN3cwejVYQ1RsZjNQUkd1emhRUzdxWFVkUQ?oc=5",
+"source": "Yahoo Finance",
+"time": "2026-12-30T08:26:35+00:00",
+"via": "Google News",
+"tone": "nötr",
+"fresh": true
+},
+{
+"title": "Walt Disney (DIS) Is Getting Fresh Attention, What Is Behind It?",
+"link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNUjgxSk1JVjdLN1gzckFpNy1ydnB5UlFsTFB1M243bkFIc3JYNnBxRTJ0YXhHU3NzMm1WTFM2WXBfcjFvdkJGaDJWM0J0ZFJ4ZkxDcUdsTWFvcEU0bktrY1hpNGk0WFhUdVdTckhOQVlydFlPenNhVzA2bE9yNzNwOGRqUnFWcmNud3dERnVuTWNNdmVITWEwMXBB?oc=5",
+"source": "Yahoo Finance",
+"time": "2026-12-30T02:09:00+00:00",
+"via": "Google News",
+"tone": "nötr",
 "fresh": true
 }
 ],
@@ -1638,7 +1471,7 @@
 "grade_b"
 ],
 "blocked_tags": [],
-"scenario": "Neden: 15dk order flow (134.55–134.94), not B, RS 93, sıcak sektör #1, göreli hacim 2.06×, haber olumsuz. Olasılık: kazançla kapanma ≈ %41, beklenen değer -0.01R/işlem (60 günlük backtest, komisyonlu, büzülmüş). Plan A: 134.94'den dolunca hedef 136.63 (sonraki likidite). Plan B: 134.53 altına inerse çık, tartışma yok. Zaman: 120 dk içinde +0,5R görmezse senaryo zayıflar; en geç 15:55 NY'de çık. Olumsuz haber gelirse ve kârdaysa stop girişe.",
+"scenario": "Neden: 15dk order flow (134.55–134.94), not B, RS 93, sıcak sektör #1, göreli hacim 1.76×, haber olumsuz. Olasılık: kazançla kapanma ≈ %41, beklenen değer -0.01R/işlem (60 günlük backtest, komisyonlu, büzülmüş). Plan A: 134.94'den dolunca hedef 136.63 (sonraki likidite). Plan B: 134.53 altına inerse çık, tartışma yok. Zaman: 120 dk içinde +0,5R görmezse senaryo zayıflar; en geç 15:55 NY'de çık. Olumsuz haber gelirse ve kârdaysa stop girişe.",
 "ticket": [
 "1) Limit ALIŞ: 74.107 adet @ 134.94 $ · geçerlilik: gün",
 "2) Dolunca STOP SATIŞ: 134.53 $ (Midas'ta stop emri yoksa bu fiyata alarm kur, gelince piyasa emriyle sat)",
@@ -1648,7 +1481,7 @@
 ],
 "sector": "Communication Services",
 "name": "Walt Disney Company (The)",
-"score_rank": 33.67
+"score_rank": 33.07
 },
 {
 "symbol": "NDAQ",
@@ -1663,7 +1496,7 @@
 "mom": true,
 "ind": false,
 "stair": false,
-"sweep": true,
+"sweep": false,
 "fast": false,
 "ema": true,
 "hot": false,
@@ -1676,7 +1509,7 @@
 "rr": 2.07,
 "net_rr": 1.9,
 "qty": 86.941,
-"risk": 55.04,
+"risk": 55.18,
 "fee_share": 0.05,
 "zone": [
 114.44,
@@ -1684,11 +1517,11 @@
 ],
 "formed": "2026-12-29 09:30:00-05:00",
 "status": "geri çekilme bekleniyor",
-"last": 115.54,
+"last": 115.53,
 "prev_close": 115.51,
-"chg_live": 0.03,
-"relvol": 0.59,
-"vwap": 115.3,
+"chg_live": 0.02,
+"relvol": 0.51,
+"vwap": 115.32,
 "backtest": {
 "n": 5,
 "win": 40.0,
@@ -1766,20 +1599,15 @@
 "blocked": [],
 "violations": [
 {
-"key": "sweep",
-"msg": "Geri çekilmede süpürüp kapatma (işlem dışı)"
-},
-{
 "key": "grade_b",
 "msg": "Derece B (A+ değil)"
 }
 ],
 "rule_keys": [
-"sweep",
 "grade_b"
 ],
 "blocked_tags": [],
-"scenario": "Neden: 15dk order flow (114.44–115.02), not B, RS 91, göreli hacim 0.59×. Olasılık: kazançla kapanma ≈ %44, beklenen değer 0.095R/işlem (60 günlük backtest, komisyonlu, büzülmüş). Plan A: 115.02'den dolunca hedef 116.26 (sonraki likidite). Plan B: 114.42 altına inerse çık, tartışma yok. Zaman: 120 dk içinde +0,5R görmezse senaryo zayıflar; en geç 15:55 NY'de çık. Olumsuz haber gelirse ve kârdaysa stop girişe.",
+"scenario": "Neden: 15dk order flow (114.44–115.02), not B, RS 91, göreli hacim 0.51×. Olasılık: kazançla kapanma ≈ %44, beklenen değer 0.095R/işlem (60 günlük backtest, komisyonlu, büzülmüş). Plan A: 115.02'den dolunca hedef 116.26 (sonraki likidite). Plan B: 114.42 altına inerse çık, tartışma yok. Zaman: 120 dk içinde +0,5R görmezse senaryo zayıflar; en geç 15:55 NY'de çık. Olumsuz haber gelirse ve kârdaysa stop girişe.",
 "ticket": [
 "1) Limit ALIŞ: 86.941 adet @ 115.02 $ · geçerlilik: gün",
 "2) Dolunca STOP SATIŞ: 114.42 $ (Midas'ta stop emri yoksa bu fiyata alarm kur, gelince piyasa emriyle sat)",
@@ -1789,7 +1617,7 @@
 ],
 "sector": "Financials",
 "name": "Nasdaq, Inc.",
-"score_rank": 31.939999999999998
+"score_rank": 31.779999999999998
 },
 {
 "symbol": "TSLA",
@@ -1817,7 +1645,7 @@
 "rr": 4.46,
 "net_rr": 4.27,
 "qty": 25.95,
-"risk": 84.81,
+"risk": 84.78,
 "fee_share": 0.04,
 "zone": [
 382.33,
@@ -1825,10 +1653,10 @@
 ],
 "formed": "2026-12-30 15:15:00-05:00",
 "status": "geri çekilme bekleniyor",
-"last": 386.3,
+"last": 386.49,
 "prev_close": 384.24,
-"chg_live": 0.54,
-"relvol": 1.0,
+"chg_live": 0.59,
+"relvol": 0.94,
 "vwap": 385.91,
 "backtest": null,
 "gap": 0.98,
@@ -1921,7 +1749,7 @@
 "grade_b"
 ],
 "blocked_tags": [],
-"scenario": "Neden: 15dk order flow (382.33–385.35), not B, RS 63, göreli hacim 1.0×, haber olumsuz, Yahoo: en aktifler. Olasılık: kazançla kapanma ≈ %45, beklenen değer 0.003R/işlem (60 günlük backtest, komisyonlu, büzülmüş). Plan A: 385.35'den dolunca hedef 399.41 (sonraki likidite). Plan B: 382.2 altına inerse çık, tartışma yok. Zaman: 120 dk içinde +0,5R görmezse senaryo zayıflar; en geç 15:55 NY'de çık. Olumsuz haber gelirse ve kârdaysa stop girişe.",
+"scenario": "Neden: 15dk order flow (382.33–385.35), not B, RS 63, göreli hacim 0.94×, haber olumsuz, Yahoo: en aktifler. Olasılık: kazançla kapanma ≈ %45, beklenen değer 0.003R/işlem (60 günlük backtest, komisyonlu, büzülmüş). Plan A: 385.35'den dolunca hedef 399.41 (sonraki likidite). Plan B: 382.2 altına inerse çık, tartışma yok. Zaman: 120 dk içinde +0,5R görmezse senaryo zayıflar; en geç 15:55 NY'de çık. Olumsuz haber gelirse ve kârdaysa stop girişe.",
 "ticket": [
 "1) Limit ALIŞ: 25.95 adet @ 385.35 $ · geçerlilik: gün",
 "2) Dolunca STOP SATIŞ: 382.2 $ (Midas'ta stop emri yoksa bu fiyata alarm kur, gelince piyasa emriyle sat)",
@@ -1931,103 +1759,121 @@
 ],
 "sector": "Consumer Discretionary",
 "name": "Tesla, Inc.",
-"score_rank": 28.63
+"score_rank": 28.509999999999998
 },
 {
-"symbol": "PGR",
+"symbol": "LNG",
 "tf": "15dk",
 "grade": "B",
-"score": 1,
+"score": 0,
 "checks": {
 "htf": true,
 "liq": true,
 "of": true,
-"poi": true,
-"mom": true,
+"poi": false,
+"mom": false,
 "ind": false,
 "stair": false,
-"sweep": true,
+"sweep": false,
 "fast": false,
 "ema": true,
-"hot": false,
+"hot": true,
 "vwap": true,
 "inplay": false
 },
-"entry": 231.2,
-"stop": 230.73,
-"target": 232.71,
-"rr": 3.18,
-"net_rr": 2.65,
-"qty": 43.252,
-"risk": 23.49,
-"fee_share": 0.13,
+"entry": 318.27,
+"stop": 317.24,
+"target": 319.43,
+"rr": 1.12,
+"net_rr": 0.94,
+"qty": 31.419,
+"risk": 35.47,
+"fee_share": 0.08,
 "zone": [
-230.76,
-231.65
+317.3,
+319.25
 ],
-"formed": "2026-12-29 11:00:00-05:00",
-"status": "geri çekilme bekleniyor",
-"last": 231.84,
-"prev_close": 232.33,
-"chg_live": -0.21,
-"relvol": 0.7,
-"vwap": 231.76,
-"backtest": null,
-"gap": -0.31,
-"rs": 71,
+"formed": "2026-12-30 15:45:00-05:00",
+"status": "bölgede",
+"last": 318.95,
+"prev_close": 318.12,
+"chg_live": 0.26,
+"relvol": 0.43,
+"vwap": 318.5,
+"backtest": {
+"n": 2,
+"win": 0.0,
+"win_lo": 0.0,
+"avg": -0.331,
+"pf": 0.0,
+"maxdd": 0.66,
+"maxloss": 2,
+"total": -0.66,
+"shrunk": -0.055,
+"group": "çekirdek",
+"sum": -0.662
+},
+"gap": -0.0,
+"rs": 83,
 "mgmt": "likidite",
 "be": false,
 "liq_target": true,
-"sector_rank": 9,
-"d_atr": 3.82,
-"tv": "https://www.tradingview.com/symbols/PGR/",
+"sector_rank": 4,
+"d_atr": 7.01,
+"tv": "https://www.tradingview.com/symbols/LNG/",
 "group": "çekirdek",
-"prob": 45,
-"ev": 0.003,
+"prob": 38,
+"ev": -0.053,
 "sources": null,
-"earnings": "2027-01-27",
+"claude": {
+"verdict": "nötr",
+"note": "Gün ortası (~11:40 NY): Hisse 318,35 $, +%0,1; açılıştan +%0,5. Bugün şirkete özel yeni haber bulunamadı.",
+"catalyst": "Şirkete özel yeni katalizör bulunamadı.",
+"risks": "Petrol bugün ~%2,5 düştü; enerji fiyatları ve Hürmüz haberleriyle oynaklık."
+},
+"earnings": "2027-02-25",
 "news": [
 {
-"title": "Progressive (NYSE:PGR) Reports Third Quarter Underwriting and Premium Results: Stock in a Busy Session",
-"link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOLXpkZGd5ZEhsT1hKcENTQzVXV2tJYS1oZ0dnUVVQMmo1Z2o3U1E3VEdCTzFMbGJJSUx1UW5RMzN1T2NXZzRjem9kR3FjNUF6SkduTHlMdWI4aXBxYk5XdFVSWmpyZEdnTXNwbTYzTEdTNnBkdmhTQkVkUHBER3ZfZEhuT2hqNFo4YjRuSjRzS3M1c2JkM2s0b1pEeVh0R0JWWmRYQThMOGpsbmoweDc1TDVpXy1DOVljZWpNSlM5M2dSZ3BVNEs1ZW42V1o?oc=5",
-"source": "kalkine.ca",
-"time": "2026-12-30T19:04:00+00:00",
+"title": "Here's How Much $1,000 Invested In Cheniere Energy 10 Years Ago Would Be Worth Today",
+"link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOTVV0N0FjYnFNYUJlb3U3ZVY2N0F1a3FYWEg1SE0tVXBfRjZJODdwVFNKM0ZVa1dFZTVwOERFd3lEQldyRjlXZGhpWmI3WEx1WVVVXzZJdWlhT0xDZndJYVNOb1NZREZYQXBOS0EtaEpRb21WcG1RX04zaFdfbFBMVWVHdUVDNlJBcmtZMEF0RXdPazJLLTk3aW9lN2pGRW5oUUdFTzJPUlpCd25FWEZtbUpiOU9pUjcxLU9Wb0E0UFJzSGg3?oc=5",
+"source": "Benzinga",
+"time": "2026-12-30T16:40:26+00:00",
 "via": "Google News",
 "tone": "nötr",
 "fresh": true
 },
 {
-"title": "Progressive (NYSE:PGR) Stock Slips Today Following $1.2 Billion Fetch Pet Insurance Deal",
-"link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPMDFiaE9qRWlXWHM2dGVleFl2aFIyV0hTc2Rtam5ZWllaWUwwck40TlN6U2pPSEt0WXlWcms5X1JCbXJuS2FsMlA0NGVxbWVfZzU3V3ozYVJiajZ2ZGwwbTVSZTR3aTRoc0ZkUjBiQ3IxeDQza0tBWEthMG02ZGszNXZ1NG5LRnFRdEFMakl2Mm5Fa0t5aTVGLVY5Ni1zSk1uOGZ4aGJzMHlxT2c5V1FBdHM4ODU5UDJ1RUE?oc=5",
-"source": "kalkine.com",
-"time": "2026-12-30T18:43:00+00:00",
+"title": "ExxonMobil Holdings (XOM) Approves Final Investment Decision For Papua LNG",
+"link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPcno4aXR6cnhmYnpGVEhVdy1SdnZiUFF0LUZKLTZSbW5NZER2WUxJQ21kQ25paVZubW1sUnhWWU05bjdCYmZTZmd1QzBuYXdQZTExTGF4M1dTQ3dUZTVSVXRYeEpLVnFfN0J2UWxUdEEtanpGbWNQX2Rwczh6dU5kSTNEYVMzZ3QzLW4yaEVfd1ZhY01FZzV5ZjVsWQ?oc=5",
+"source": "Yahoo Finance",
+"time": "2026-12-30T16:05:37+00:00",
 "via": "Google News",
 "tone": "nötr",
 "fresh": true
 },
 {
-"title": "Progressive (NYSE:PGR) Stock Edges Higher Today as Investors Weigh $1.2 Billion Fetch Pet Insurance Deal",
-"link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPZjM1S1ZEbnBwTHItMHZ4QWg4LVl1QjNHRDlQWm51Zmk4eTJGQUc0c3o0RDlTbDlQcERSUXhyUVJZcjg1LTJleFZwSEJQQUU3VThYaDU4aXdZa0U1bDdFLUxZblFBa05BVUdSQjBYdWhLZFdKOHpBWk00RUVqOFZ4MnI2bU13ZUg2RGZiMGt5TjJ0emhET1FKYlFfNXV4NUtKVjFBOTVycHFQcXJNX2JCWTlobE5ra19SRTJBQTJXbzhhWlhQRzZMNFFHekItZjQ?oc=5",
-"source": "kalkine.com",
-"time": "2026-12-30T15:16:00+00:00",
+"title": "Sempra stock: FERC opens scoping for Port Arthur LNG North",
+"link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOU3ZmSlZadG03ZVBNLTAxUnRETE1sanIwWmo3a1RQblJLRExNQTQzSU5xTXhoaGRVRnN3a1dnWTBoeTBpOGNfZUlMQUpzU2w4OHBPMUpNN0JHOE5NemRBbVpGbnBoTHhyUDRQQXR2cG82UE1uZlg4cDc0MDlQZ3BySElsMzRtVm8zMDZydzJYUEZTTlNDWGQ3eTRTTzk5N1IzV09BNFdIdEY4ZGtpalpzb180VUxleTdLX1FEcQ?oc=5",
+"source": "AD HOC NEWS",
+"time": "2026-12-30T15:29:32+00:00",
 "via": "Google News",
 "tone": "nötr",
 "fresh": true
 },
 {
-"title": "Progressive: The Economics Behind The $1.2 Billion Fetch Acquisition (NYSE:PGR)",
-"link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQMU9WSkxvUkZwZUJpWGlYZjNZdFYyeWNLVERhS3JVMzdxVHMyNDZEWklFMUhybFZma09TaWtGMENMeXdVQUlTLVVGUUlYX2xSaW1COFJGY0dtLUgtX1l0MFQ3ZlktRTFTM1J4ampmODBSQVpYYmJoY1plVGdvb0lxZ2Y2bVpMVW5jRXNiaTJCaDhsNS16QjJ2OGdSSHlZTTc2SnkzQi1n?oc=5",
-"source": "Seeking Alpha",
-"time": "2026-12-30T10:10:31+00:00",
+"title": "LNG Expansion Might Change The Case For Investing In TotalEnergies Stock (ENXTPA:TTE)",
+"link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPZ2hVWVFSeGp0MjdoOGs4OXE2RHltM0RtcFVrWTBUMk1kMnZzalI1VGNxT0Q4OUx4LTFjUEV6LWlIc1Fxc0hLc1gzMkZTY1ZWMDVEdFAxaDVNcXFZVDZ3YUxRM0lIa3ZQWU41aUN4SHBmeUJNOVl6N1J5TUdkMm5zUjhDTElITHZ2YVNUalRqV1YyMVZvR0hPUGRtSWh3WXF3NGxWX1RUaFkzMUh2RmtCTUxyY1RQUDRrTHFyR3VlaHJxelVNOG9PWXYxQ3hNd9IB0wFBVV95cUxNbUtxcmZ4Vm1fNm9kVzU3RkdYX1Z0Vi1ESFBYVTBETndLcVhpVVFwc2hua0VnR21veTJOREIwN1lOT1didld3ekozR3BDc2szbEdSVU1Md1hvTlQ3WEhoTFRFVkVSQS1ib29zMjFhRmJvLTBtZlVESHFoNjdmZ0pBVnp0STJ5MUVUQkdWWGR0TUpvWGdFVTdfUHZPLTNCTnBNdFpXdXo1UGJIRE1oc01MNzZMTWRJY3NTTmpxcUc3MG40aE8ta3Q2bHkzaUg3TmxLTUFr?oc=5",
+"source": "Simply Wall St",
+"time": "2026-12-30T15:12:26+00:00",
 "via": "Google News",
 "tone": "nötr",
 "fresh": true
 },
 {
-"title": "PGR Holds $226.77 Support, Eyes $241.33 Resistance",
-"link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPdDNCSVNJLWxBRlA2NzlwT20waU5adXRqSllFWV9wc0tvU29majBTbVlsMl9jSW56Nm1hV1Y0ZXhZMmtRbGFWSnRYMW45ZzFiMkhhbldqVmRyWGtCRFBLT0hXdWhNOWJuNEVwanR4bTBZQnRMZDNlZnNwbEpfMjNXTHlWbjZaNXpseDlOQ3FRWG5mbTFmaFRjak5URHBudUp1aFBWQmpydGhSZ1pyV1lKLUNHdEctRmRUUzJLV1czbG1iX0F1MnZReEFTMTZsdDZQUVRvZzExbU04czVmdnVaU1dGcXo?oc=5",
-"source": "Stock Traders Daily",
-"time": "2026-12-30T07:44:03+00:00",
+"title": "LNG Dec 2026 297.500 put (LNG261231P00297500) Stock Price, News, Quote & History",
+"link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1aeHEzY2FKZk9xMjlGMVA5TTktWDhpU0FicmQxa2F2WmRqTE1RN1pRZzFUdDFRaTdubG5QWjM2MV9hWFpQdHZ4NVFOcm51Y2prY0tUM3pjRU84YWJ0akhxNXBLbDg?oc=5",
+"source": "Yahoo! Finance Canada",
+"time": "2026-12-30T14:38:50+00:00",
 "via": "Google News",
 "tone": "nötr",
 "fresh": true
@@ -2037,8 +1883,16 @@
 "blocked": [],
 "violations": [
 {
-"key": "sweep",
-"msg": "Geri çekilmede süpürüp kapatma (işlem dışı)"
+"key": "poi",
+"msg": "Giriş ucuz yarıda değil"
+},
+{
+"key": "rr",
+"msg": "Ödül/risk 1:1.12 < 1:1.5"
+},
+{
+"key": "ev",
+"msg": "Beklenen değer -0.053R ≤ 0 (çekirdek grubunun 60 günlük sonucu)"
 },
 {
 "key": "grade_b",
@@ -2046,21 +1900,23 @@
 }
 ],
 "rule_keys": [
-"sweep",
+"poi",
+"rr",
+"ev",
 "grade_b"
 ],
 "blocked_tags": [],
-"scenario": "Neden: 15dk order flow (230.76–231.65), not B, RS 71, göreli hacim 0.7×. Olasılık: kazançla kapanma ≈ %45, beklenen değer 0.003R/işlem (60 günlük backtest, komisyonlu, büzülmüş). Plan A: 231.2'den dolunca hedef 232.71 (sonraki likidite). Plan B: 230.73 altına inerse çık, tartışma yok. Zaman: 120 dk içinde +0,5R görmezse senaryo zayıflar; en geç 15:55 NY'de çık. Olumsuz haber gelirse ve kârdaysa stop girişe.",
+"scenario": "Neden: 15dk order flow (317.3–319.25), not B, RS 83, sıcak sektör #4, göreli hacim 0.43×. Olasılık: kazançla kapanma ≈ %38, beklenen değer -0.053R/işlem (60 günlük backtest, komisyonlu, büzülmüş). Plan A: 318.27'den dolunca hedef 319.43 (sonraki likidite). Plan B: 317.24 altına inerse çık, tartışma yok. Zaman: 120 dk içinde +0,5R görmezse senaryo zayıflar; en geç 15:55 NY'de çık. Olumsuz haber gelirse ve kârdaysa stop girişe.",
 "ticket": [
-"1) Limit ALIŞ: 43.252 adet @ 231.2 $ · geçerlilik: gün",
-"2) Dolunca STOP SATIŞ: 230.73 $ (Midas'ta stop emri yoksa bu fiyata alarm kur, gelince piyasa emriyle sat)",
-"3) Hedef LİMİT SATIŞ: 232.71 $",
+"1) Limit ALIŞ: 31.419 adet @ 318.27 $ · geçerlilik: gün",
+"2) Dolunca STOP SATIŞ: 317.24 $ (Midas'ta stop emri yoksa bu fiyata alarm kur, gelince piyasa emriyle sat)",
+"3) Hedef LİMİT SATIŞ: 319.43 $",
 "4) 15:55 NY'de (23:55 TR) hâlâ açıksa piyasa emriyle sat",
 "Emir verilmezse ya da 15:30 NY'ye kadar dolmazsa iptal et"
 ],
-"sector": "Financials",
-"name": "Progressive Corporation",
-"score_rank": 27.209999999999997
+"sector": "Energy",
+"name": "Cheniere Energy",
+"score_rank": 27.94
 },
 {
 "symbol": "LDOS",
@@ -2084,10 +1940,10 @@
 },
 "entry": 139.61,
 "stop": 137.13,
-"target": 142.67,
-"rr": 1.23,
-"net_rr": 1.16,
-"qty": 39.096,
+"target": 142.95,
+"rr": 1.34,
+"net_rr": 1.27,
+"qty": 39.064,
 "risk": 100.0,
 "fee_share": 0.03,
 "zone": [
@@ -2096,11 +1952,11 @@
 ],
 "formed": "2026-12-30 14:30:00-05:00",
 "status": "geri çekilme bekleniyor",
-"last": 142.6,
+"last": 142.86,
 "prev_close": 139.73,
-"chg_live": 2.05,
-"relvol": 0.86,
-"vwap": 141.61,
+"chg_live": 2.24,
+"relvol": 0.71,
+"vwap": 141.69,
 "backtest": null,
 "gap": -0.14,
 "rs": 80,
@@ -2108,7 +1964,7 @@
 "be": false,
 "liq_target": true,
 "sector_rank": 5,
-"d_atr": 3.52,
+"d_atr": 3.54,
 "tv": "https://www.tradingview.com/symbols/LDOS/",
 "group": "çekirdek",
 "prob": 45,
@@ -2171,7 +2027,7 @@
 },
 {
 "key": "rr",
-"msg": "Ödül/risk 1:1.23 < 1:1.5"
+"msg": "Ödül/risk 1:1.34 < 1:1.5"
 },
 {
 "key": "news",
@@ -2189,17 +2045,17 @@
 "grade_b"
 ],
 "blocked_tags": [],
-"scenario": "Neden: 1s order flow (137.25–141.98), not B, RS 80, göreli hacim 0.86×, haber olumsuz. Olasılık: kazançla kapanma ≈ %45, beklenen değer 0.003R/işlem (60 günlük backtest, komisyonlu, büzülmüş). Plan A: 139.61'den dolunca hedef 142.67 (sonraki likidite). Plan B: 137.13 altına inerse çık, tartışma yok. Zaman: 120 dk içinde +0,5R görmezse senaryo zayıflar; en geç 15:55 NY'de çık. Olumsuz haber gelirse ve kârdaysa stop girişe.",
+"scenario": "Neden: 1s order flow (137.25–141.98), not B, RS 80, göreli hacim 0.71×, haber olumsuz. Olasılık: kazançla kapanma ≈ %45, beklenen değer 0.003R/işlem (60 günlük backtest, komisyonlu, büzülmüş). Plan A: 139.61'den dolunca hedef 142.95 (sonraki likidite). Plan B: 137.13 altına inerse çık, tartışma yok. Zaman: 120 dk içinde +0,5R görmezse senaryo zayıflar; en geç 15:55 NY'de çık. Olumsuz haber gelirse ve kârdaysa stop girişe.",
 "ticket": [
-"1) Limit ALIŞ: 39.096 adet @ 139.61 $ · geçerlilik: gün",
+"1) Limit ALIŞ: 39.064 adet @ 139.61 $ · geçerlilik: gün",
 "2) Dolunca STOP SATIŞ: 137.13 $ (Midas'ta stop emri yoksa bu fiyata alarm kur, gelince piyasa emriyle sat)",
-"3) Hedef LİMİT SATIŞ: 142.67 $",
+"3) Hedef LİMİT SATIŞ: 142.95 $",
 "4) 15:55 NY'de (23:55 TR) hâlâ açıksa piyasa emriyle sat",
 "Emir verilmezse ya da 15:30 NY'ye kadar dolmazsa iptal et"
 ],
 "sector": "Industrials",
 "name": "Leidos",
-"score_rank": 26.94
+"score_rank": 26.750000000000004
 },
 {
 "symbol": "LHX",
@@ -2215,7 +2071,7 @@
 "ind": false,
 "stair": false,
 "sweep": true,
-"fast": true,
+"fast": false,
 "ema": true,
 "hot": false,
 "vwap": true,
@@ -2225,21 +2081,21 @@
 "stop": 272.02,
 "target": 277.83,
 "rr": 2.84,
-"net_rr": 2.65,
+"net_rr": 2.64,
 "qty": 36.559,
-"risk": 58.2,
+"risk": 58.32,
 "fee_share": 0.05,
 "zone": [
 272.06,
 275.0
 ],
 "formed": "2026-12-29 09:45:00-05:00",
-"status": "bölgede",
-"last": 274.99,
+"status": "geri çekilme bekleniyor",
+"last": 275.71,
 "prev_close": 273.84,
-"chg_live": 0.42,
-"relvol": 0.56,
-"vwap": 274.63,
+"chg_live": 0.68,
+"relvol": 0.47,
+"vwap": 274.67,
 "backtest": {
 "n": 2,
 "win": 50.0,
@@ -2341,7 +2197,7 @@
 "grade_b"
 ],
 "blocked_tags": [],
-"scenario": "Neden: 15dk order flow (272.06–275.0), not B, RS 79, göreli hacim 0.56×. Olasılık: kazançla kapanma ≈ %46, beklenen değer -0.022R/işlem (60 günlük backtest, komisyonlu, büzülmüş). Plan A: 273.53'den dolunca hedef 277.83 (sonraki likidite). Plan B: 272.02 altına inerse çık, tartışma yok. Zaman: 120 dk içinde +0,5R görmezse senaryo zayıflar; en geç 15:55 NY'de çık. Olumsuz haber gelirse ve kârdaysa stop girişe.",
+"scenario": "Neden: 15dk order flow (272.06–275.0), not B, RS 79, göreli hacim 0.47×. Olasılık: kazançla kapanma ≈ %46, beklenen değer -0.022R/işlem (60 günlük backtest, komisyonlu, büzülmüş). Plan A: 273.53'den dolunca hedef 277.83 (sonraki likidite). Plan B: 272.02 altına inerse çık, tartışma yok. Zaman: 120 dk içinde +0,5R görmezse senaryo zayıflar; en geç 15:55 NY'de çık. Olumsuz haber gelirse ve kârdaysa stop girişe.",
 "ticket": [
 "1) Limit ALIŞ: 36.559 adet @ 273.53 $ · geçerlilik: gün",
 "2) Dolunca STOP SATIŞ: 272.02 $ (Midas'ta stop emri yoksa bu fiyata alarm kur, gelince piyasa emriyle sat)",
@@ -2351,7 +2207,131 @@
 ],
 "sector": "Industrials",
 "name": "L3Harris",
-"score_rank": 26.75
+"score_rank": 26.560000000000002
+},
+{
+"symbol": "PGR",
+"tf": "15dk",
+"grade": "B",
+"score": 0,
+"checks": {
+"htf": true,
+"liq": true,
+"of": true,
+"poi": true,
+"mom": false,
+"ind": false,
+"stair": false,
+"sweep": false,
+"fast": false,
+"ema": true,
+"hot": false,
+"vwap": true,
+"inplay": false
+},
+"entry": 231.62,
+"stop": 231.2,
+"target": 232.46,
+"rr": 1.99,
+"net_rr": 1.57,
+"qty": 43.174,
+"risk": 21.21,
+"fee_share": 0.14,
+"zone": [
+231.23,
+232.01
+],
+"formed": "2026-12-30 15:45:00-05:00",
+"status": "geri çekilme bekleniyor",
+"last": 232.03,
+"prev_close": 232.33,
+"chg_live": -0.13,
+"relvol": 0.6,
+"vwap": 231.77,
+"backtest": null,
+"gap": -0.31,
+"rs": 70,
+"mgmt": "likidite",
+"be": false,
+"liq_target": true,
+"sector_rank": 9,
+"d_atr": 3.82,
+"tv": "https://www.tradingview.com/symbols/PGR/",
+"group": "çekirdek",
+"prob": 45,
+"ev": 0.003,
+"sources": null,
+"earnings": "2027-01-27",
+"news": [
+{
+"title": "Progressive (NYSE:PGR) Reports Third Quarter Underwriting and Premium Results: Stock in a Busy Session",
+"link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOLXpkZGd5ZEhsT1hKcENTQzVXV2tJYS1oZ0dnUVVQMmo1Z2o3U1E3VEdCTzFMbGJJSUx1UW5RMzN1T2NXZzRjem9kR3FjNUF6SkduTHlMdWI4aXBxYk5XdFVSWmpyZEdnTXNwbTYzTEdTNnBkdmhTQkVkUHBER3ZfZEhuT2hqNFo4YjRuSjRzS3M1c2JkM2s0b1pEeVh0R0JWWmRYQThMOGpsbmoweDc1TDVpXy1DOVljZWpNSlM5M2dSZ3BVNEs1ZW42V1o?oc=5",
+"source": "kalkine.ca",
+"time": "2026-12-30T19:04:00+00:00",
+"via": "Google News",
+"tone": "nötr",
+"fresh": true
+},
+{
+"title": "Progressive (NYSE:PGR) Stock Slips Today Following $1.2 Billion Fetch Pet Insurance Deal",
+"link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPMDFiaE9qRWlXWHM2dGVleFl2aFIyV0hTc2Rtam5ZWllaWUwwck40TlN6U2pPSEt0WXlWcms5X1JCbXJuS2FsMlA0NGVxbWVfZzU3V3ozYVJiajZ2ZGwwbTVSZTR3aTRoc0ZkUjBiQ3IxeDQza0tBWEthMG02ZGszNXZ1NG5LRnFRdEFMakl2Mm5Fa0t5aTVGLVY5Ni1zSk1uOGZ4aGJzMHlxT2c5V1FBdHM4ODU5UDJ1RUE?oc=5",
+"source": "kalkine.com",
+"time": "2026-12-30T18:43:00+00:00",
+"via": "Google News",
+"tone": "nötr",
+"fresh": true
+},
+{
+"title": "Progressive (NYSE:PGR) Stock Edges Higher Today as Investors Weigh $1.2 Billion Fetch Pet Insurance Deal",
+"link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPZjM1S1ZEbnBwTHItMHZ4QWg4LVl1QjNHRDlQWm51Zmk4eTJGQUc0c3o0RDlTbDlQcERSUXhyUVJZcjg1LTJleFZwSEJQQUU3VThYaDU4aXdZa0U1bDdFLUxZblFBa05BVUdSQjBYdWhLZFdKOHpBWk00RUVqOFZ4MnI2bU13ZUg2RGZiMGt5TjJ0emhET1FKYlFfNXV4NUtKVjFBOTVycHFQcXJNX2JCWTlobE5ra19SRTJBQTJXbzhhWlhQRzZMNFFHekItZjQ?oc=5",
+"source": "kalkine.com",
+"time": "2026-12-30T15:16:00+00:00",
+"via": "Google News",
+"tone": "nötr",
+"fresh": true
+},
+{
+"title": "Progressive: The Economics Behind The $1.2 Billion Fetch Acquisition (NYSE:PGR)",
+"link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQMU9WSkxvUkZwZUJpWGlYZjNZdFYyeWNLVERhS3JVMzdxVHMyNDZEWklFMUhybFZma09TaWtGMENMeXdVQUlTLVVGUUlYX2xSaW1COFJGY0dtLUgtX1l0MFQ3ZlktRTFTM1J4ampmODBSQVpYYmJoY1plVGdvb0lxZ2Y2bVpMVW5jRXNiaTJCaDhsNS16QjJ2OGdSSHlZTTc2SnkzQi1n?oc=5",
+"source": "Seeking Alpha",
+"time": "2026-12-30T10:10:31+00:00",
+"via": "Google News",
+"tone": "nötr",
+"fresh": true
+},
+{
+"title": "PGR Holds $226.77 Support, Eyes $241.33 Resistance",
+"link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPdDNCSVNJLWxBRlA2NzlwT20waU5adXRqSllFWV9wc0tvU29majBTbVlsMl9jSW56Nm1hV1Y0ZXhZMmtRbGFWSnRYMW45ZzFiMkhhbldqVmRyWGtCRFBLT0hXdWhNOWJuNEVwanR4bTBZQnRMZDNlZnNwbEpfMjNXTHlWbjZaNXpseDlOQ3FRWG5mbTFmaFRjak5URHBudUp1aFBWQmpydGhSZ1pyV1lKLUNHdEctRmRUUzJLV1czbG1iX0F1MnZReEFTMTZsdDZQUVRvZzExbU04czVmdnVaU1dGcXo?oc=5",
+"source": "Stock Traders Daily",
+"time": "2026-12-30T07:44:03+00:00",
+"via": "Google News",
+"tone": "nötr",
+"fresh": true
+}
+],
+"catalyst": null,
+"blocked": [],
+"violations": [
+{
+"key": "grade_b",
+"msg": "Derece B (A+ değil)"
+}
+],
+"rule_keys": [
+"grade_b"
+],
+"blocked_tags": [],
+"scenario": "Neden: 15dk order flow (231.23–232.01), not B, RS 70, göreli hacim 0.6×. Olasılık: kazançla kapanma ≈ %45, beklenen değer 0.003R/işlem (60 günlük backtest, komisyonlu, büzülmüş). Plan A: 231.62'den dolunca hedef 232.46 (sonraki likidite). Plan B: 231.2 altına inerse çık, tartışma yok. Zaman: 120 dk içinde +0,5R görmezse senaryo zayıflar; en geç 15:55 NY'de çık. Olumsuz haber gelirse ve kârdaysa stop girişe.",
+"ticket": [
+"1) Limit ALIŞ: 43.174 adet @ 231.62 $ · geçerlilik: gün",
+"2) Dolunca STOP SATIŞ: 231.2 $ (Midas'ta stop emri yoksa bu fiyata alarm kur, gelince piyasa emriyle sat)",
+"3) Hedef LİMİT SATIŞ: 232.46 $",
+"4) 15:55 NY'de (23:55 TR) hâlâ açıksa piyasa emriyle sat",
+"Emir verilmezse ya da 15:30 NY'ye kadar dolmazsa iptal et"
+],
+"sector": "Financials",
+"name": "Progressive Corporation",
+"score_rank": 25.830000000000002
 },
 {
 "symbol": "ALL",
@@ -2379,7 +2359,7 @@
 "rr": 1.76,
 "net_rr": 1.68,
 "qty": 38.171,
-"risk": 98.43,
+"risk": 98.46,
 "fee_share": 0.03,
 "zone": [
 259.51,
@@ -2387,11 +2367,11 @@
 ],
 "formed": "2026-12-29 11:00:00-05:00",
 "status": "bölgede",
-"last": 263.61,
+"last": 263.75,
 "prev_close": 264.74,
-"chg_live": -0.43,
-"relvol": 0.29,
-"vwap": 264.09,
+"chg_live": -0.37,
+"relvol": 0.24,
+"vwap": 264.07,
 "backtest": null,
 "gap": 0.02,
 "rs": 83,
@@ -2408,6 +2388,24 @@
 "earnings": "2027-02-03",
 "news": [
 {
+"title": "Bitmine stock rises 2.2% but remains below all three daily averages",
+"link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9FazFadXYtUUYwbTMxRUF5V3ZjbFVjY1YzWUttWXZoSk9zc2pyMHg1N0FpMFFJZ2lqVTJvYVNEZTBUQ3NsSEhqVWFuWVRwZW9UVHdYOHg5RGZDZ1U?oc=5",
+"source": "Cryptonews.net",
+"time": "2026-12-30T20:43:50+00:00",
+"via": "Google News",
+"tone": "nötr",
+"fresh": true
+},
+{
+"title": "Plug Power Has Lost Nearly All of Its Value From the Peak. Here's the 2027 Number That Would Show the Turnaround Is Real.",
+"link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxNSkhOMDBGclJHT3YzOTlsM1JwaGtMV25Ubk9lY04zcm5NMllYQjVTY25FSXBKZFNlczFLenZqOVh1b1RvcWxFMHBzTXFZV2VWOFA2MmdvWDdvMWVFMnRxZzhNTHVBRXExeGxGSGREdkhZSDR1TUlzeG4zek1vcE9kazU0akFfcEhMZzVXZEtudWxvaFhQTHFPcFBXRzlVa3NUWi1BUjRUMEZwdmZLNm5LN2FCeXZsdHBWNWNxZ2NETy05Z01GRTNSV1NCVDhlZzFxVmJJSGJpLVhrMnhCZHc0eEFnZGdkb25sUmh5N3hIRVdYZ3M?oc=5",
+"source": "The Motley Fool",
+"time": "2026-12-30T19:41:01+00:00",
+"via": "Google News",
+"tone": "nötr",
+"fresh": true
+},
+{
 "title": "Dow Falls 1% as All Three Major US Stock Indexes Decline",
 "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1OX3Q3SnNEZ0JZYXloRFpsb0xYQ29QT3pXejBhUzNIVktrMVVkMHJ2R00zWEV4b294WllCdGViN3NJUjdWQUkxbEpWcmgwNFE4ZUp6UHM3Q0ZLQQ?oc=5",
 "source": "TOKENPOST",
@@ -2417,37 +2415,19 @@
 "fresh": true
 },
 {
+"title": "Pakistan Stock Market News, PSX Business News & Updates",
+"link": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE40QlduNXZKNko0SXFOR1RzYUNxR19oUWdQdmxxdVhTbGNMMGRFaFd5Z0ktSG45QWlhbUhNMTRmVkxBRjg?oc=5",
+"source": "Investify",
+"time": "2026-12-30T18:44:38+00:00",
+"via": "Google News",
+"tone": "nötr",
+"fresh": true
+},
+{
 "title": "Palo Alto Networks Stock Soars 187% in 2026 as $4.5B AI Deal Tests Rally",
 "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFAyMHVIWHF1SXpka0ZkMURsNFhLOHRxUzJOUFRNSUktY3Q5eGN1SWhaUDhNMGlzZXJSSWRJY0RtSFE1czJ2V0lYZVpSbzFBRmlMRzBxc3R5dC1raFVUalBjdkFvRC1ocmFkMm5wSm95OHdkVkcybEE?oc=5",
 "source": "BigGo Finance",
 "time": "2026-12-30T18:25:00+00:00",
-"via": "Google News",
-"tone": "nötr",
-"fresh": true
-},
-{
-"title": "BlackBerry Soars 12% as Google’s Gemini Code Theft Lifts Cyber Stocks: Google Urges “Collective Defense”",
-"link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOdUFSX3poa2NwSUxuRUhOd0l2T3ZPbG9XM2dMX21QRERFSzhPcEJvVko3MENpVjhZcWZBenEzVWNvUXd5Vm5WRmpIWnFBTFNYZUlJc01zc2g4QXRtLXBtcFJEZk9ISzN3UUxwQnpuNHA2cjJhSnJiTXZROGFWMWZ1TUtrYm9rdTdMeUpjQTNKakdCMVoxUEkxOHFzRnJOZkxvM3FyWWZ3YTVETkhtbjYxQzBseERyaWluLU5BVnJhUTYzNVE?oc=5",
-"source": "TIKR.com",
-"time": "2026-12-30T17:57:12+00:00",
-"via": "Google News",
-"tone": "nötr",
-"fresh": true
-},
-{
-"title": "AvePoint Stock Hits All-Time High As Cybersecurity Rally Gains Momentum: What's Going On?",
-"link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNMWdZdDJnaVcxWHBLS1I2Vm1GdmN6ZFVaYmlHY3A4TEVKU2EzbDM5TEFudGNNWnZCcVFnd0FGX1hCWURsNFpFcFV3WnRfdVBmTVhtbVc2RnRQdUNHUWtuTUhHZndzWmoxLTFsY2JKd3pHQnBPNmJVT0NEX29vYlB3emZVQVExTWl3TTBiQ1dYVzNadVJsT2x4Wmp1b2dFWnY5RVV5YWFYTnYzRUoyOE9vZjVSMEpUZGR1Vnp4Z0J4WTZsYV81Q0NVSmJqSlN4RjkteS1HNE1sT1lwRDR4U0oyTg?oc=5",
-"source": "Benzinga",
-"time": "2026-12-30T17:53:48+00:00",
-"via": "Google News",
-"tone": "nötr",
-"fresh": true
-},
-{
-"title": "Pakistan Stock Market News, PSX Business News & Updates",
-"link": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE40QlduNXZKNko0SXFOR1RzYUNxR19oUWdQdmxxdVhTbGNMMGRFaFd5Z0ktSG45QWlhbUhNMTRmVkxBRjg?oc=5",
-"source": "Investify",
-"time": "2026-12-30T17:46:32+00:00",
 "via": "Google News",
 "tone": "nötr",
 "fresh": true
@@ -2475,7 +2455,7 @@
 "grade_b"
 ],
 "blocked_tags": [],
-"scenario": "Neden: 15dk order flow (259.51–264.44), not B, RS 83, göreli hacim 0.29×. Olasılık: kazançla kapanma ≈ %45, beklenen değer 0.003R/işlem (60 günlük backtest, komisyonlu, büzülmüş). Plan A: 261.97'den dolunca hedef 266.39 (sonraki likidite). Plan B: 259.47 altına inerse çık, tartışma yok. Zaman: 120 dk içinde +0,5R görmezse senaryo zayıflar; en geç 15:55 NY'de çık. Olumsuz haber gelirse ve kârdaysa stop girişe.",
+"scenario": "Neden: 15dk order flow (259.51–264.44), not B, RS 83, göreli hacim 0.24×. Olasılık: kazançla kapanma ≈ %45, beklenen değer 0.003R/işlem (60 günlük backtest, komisyonlu, büzülmüş). Plan A: 261.97'den dolunca hedef 266.39 (sonraki likidite). Plan B: 259.47 altına inerse çık, tartışma yok. Zaman: 120 dk içinde +0,5R görmezse senaryo zayıflar; en geç 15:55 NY'de çık. Olumsuz haber gelirse ve kârdaysa stop girişe.",
 "ticket": [
 "1) Limit ALIŞ: 38.171 adet @ 261.97 $ · geçerlilik: gün",
 "2) Dolunca STOP SATIŞ: 259.47 $ (Midas'ta stop emri yoksa bu fiyata alarm kur, gelince piyasa emriyle sat)",
@@ -2485,7 +2465,7 @@
 ],
 "sector": "Financials",
 "name": "Allstate",
-"score_rank": 23.619999999999997
+"score_rank": 23.52
 }
 ],
 "watch": [
@@ -2493,11 +2473,11 @@
 "symbol": "S",
 "name": "S",
 "sector": "Information Technology",
-"last": 39.61,
+"last": 39.5,
 "prev_close": 36.58,
-"chg_live": 8.28,
-"chg5": 16.55,
-"relvol": 7.15,
+"chg_live": 7.98,
+"chg5": 16.2,
+"relvol": 6.32,
 "trend": "yukarı",
 "tv": "https://www.tradingview.com/symbols/S/"
 },
@@ -2505,11 +2485,11 @@
 "symbol": "AVPT",
 "name": "AvePoint, Inc.",
 "sector": "Hareketli",
-"last": 21.94,
+"last": 21.97,
 "prev_close": 19.42,
-"chg_live": 12.98,
-"chg5": 14.61,
-"relvol": 5.69,
+"chg_live": 13.13,
+"chg5": 14.67,
+"relvol": 4.85,
 "trend": "yukarı",
 "tv": "https://www.tradingview.com/symbols/AVPT/"
 },
@@ -2517,11 +2497,11 @@
 "symbol": "YOU",
 "name": "Clear Secure",
 "sector": "Information Technology",
-"last": 58.11,
+"last": 58.27,
 "prev_close": 59.76,
-"chg_live": -2.76,
-"chg5": 3.23,
-"relvol": 4.42,
+"chg_live": -2.49,
+"chg5": 3.45,
+"relvol": 3.72,
 "trend": "yukarı",
 "tv": "https://www.tradingview.com/symbols/YOU/"
 },
@@ -2531,9 +2511,9 @@
 "sector": "Hareketli",
 "last": 14.43,
 "prev_close": 12.95,
-"chg_live": 11.45,
+"chg_live": 11.39,
 "chg5": 10.28,
-"relvol": 3.81,
+"relvol": 3.52,
 "trend": "yukarı",
 "tv": "https://www.tradingview.com/symbols/BB/"
 },
@@ -2541,13 +2521,49 @@
 "symbol": "RBRK",
 "name": "Rubrik, Inc.",
 "sector": "Hareketli",
-"last": 164.29,
+"last": 163.87,
 "prev_close": 149.42,
-"chg_live": 9.95,
-"chg5": 17.03,
-"relvol": 2.8,
+"chg_live": 9.67,
+"chg5": 16.79,
+"relvol": 2.42,
 "trend": "yukarı",
 "tv": "https://www.tradingview.com/symbols/RBRK/"
+},
+{
+"symbol": "BAX",
+"name": "Baxter International",
+"sector": "Health Care",
+"last": 25.82,
+"prev_close": 25.89,
+"chg_live": -0.29,
+"chg5": -1.77,
+"relvol": 2.39,
+"trend": "yukarı",
+"tv": "https://www.tradingview.com/symbols/BAX/"
+},
+{
+"symbol": "KODK",
+"name": "Eastman Kodak Company",
+"sector": "Hareketli",
+"last": 10.87,
+"prev_close": 10.88,
+"chg_live": -0.09,
+"chg5": -0.64,
+"relvol": 2.37,
+"trend": "yukarı",
+"tv": "https://www.tradingview.com/symbols/KODK/"
+},
+{
+"symbol": "OKTA",
+"name": "Okta, Inc.",
+"sector": "Information Technology",
+"last": 253.9,
+"prev_close": 242.5,
+"chg_live": 4.7,
+"chg5": 12.37,
+"relvol": 2.35,
+"trend": "yukarı",
+"tv": "https://www.tradingview.com/symbols/OKTA/"
 },
 {
 "symbol": "CMBT",
@@ -2556,32 +2572,20 @@
 "last": 21.79,
 "prev_close": 21.71,
 "chg_live": 0.37,
-"chg5": 6.69,
-"relvol": 2.72,
+"chg5": 6.76,
+"relvol": 2.34,
 "trend": "yukarı",
 "tv": "https://www.tradingview.com/symbols/CMBT/"
-},
-{
-"symbol": "OKTA",
-"name": "Okta, Inc.",
-"sector": "Information Technology",
-"last": 254.46,
-"prev_close": 242.5,
-"chg_live": 4.93,
-"chg5": 12.56,
-"relvol": 2.72,
-"trend": "yukarı",
-"tv": "https://www.tradingview.com/symbols/OKTA/"
 },
 {
 "symbol": "ATEN",
 "name": "A10 Networks, Inc.",
 "sector": "Hareketli",
-"last": 48.79,
+"last": 49.0,
 "prev_close": 47.29,
-"chg_live": 3.17,
-"chg5": 7.68,
-"relvol": 2.52,
+"chg_live": 3.62,
+"chg5": 8.16,
+"relvol": 2.09,
 "trend": "yukarı",
 "tv": "https://www.tradingview.com/symbols/ATEN/"
 },
@@ -2589,35 +2593,23 @@
 "symbol": "HAWK",
 "name": "HawkEye 360, Inc.",
 "sector": "Hareketli",
-"last": 22.18,
+"last": 22.27,
 "prev_close": 21.49,
-"chg_live": 3.23,
-"chg5": -0.14,
-"relvol": 2.49,
+"chg_live": 3.65,
+"chg5": 0.25,
+"relvol": 2.06,
 "trend": "yukarı",
 "tv": "https://www.tradingview.com/symbols/HAWK/"
-},
-{
-"symbol": "BAX",
-"name": "Baxter International",
-"sector": "Health Care",
-"last": 25.7,
-"prev_close": 25.89,
-"chg_live": -0.73,
-"chg5": -2.17,
-"relvol": 2.4,
-"trend": "yukarı",
-"tv": "https://www.tradingview.com/symbols/BAX/"
 },
 {
 "symbol": "BSX",
 "name": "Boston Scientific",
 "sector": "Health Care",
-"last": 45.44,
+"last": 45.49,
 "prev_close": 46.01,
-"chg_live": -1.23,
-"chg5": -0.88,
-"relvol": 2.39,
+"chg_live": -1.14,
+"chg5": -0.77,
+"relvol": 2.04,
 "trend": "yukarı",
 "tv": "https://www.tradingview.com/symbols/BSX/"
 },
@@ -2625,11 +2617,11 @@
 "symbol": "GEN",
 "name": "Gen Digital",
 "sector": "Information Technology",
-"last": 34.69,
+"last": 34.83,
 "prev_close": 33.33,
-"chg_live": 4.08,
-"chg5": 6.77,
-"relvol": 2.14,
+"chg_live": 4.5,
+"chg5": 7.17,
+"relvol": 1.82,
 "trend": "yukarı",
 "tv": "https://www.tradingview.com/symbols/GEN/"
 },
@@ -2637,11 +2629,11 @@
 "symbol": "DIS",
 "name": "Walt Disney Company (The)",
 "sector": "Communication Services",
-"last": 134.96,
+"last": 135.0,
 "prev_close": 135.5,
-"chg_live": -0.4,
-"chg5": 2.11,
-"relvol": 2.06,
+"chg_live": -0.37,
+"chg5": 2.16,
+"relvol": 1.76,
 "trend": "yukarı",
 "tv": "https://www.tradingview.com/symbols/DIS/"
 },
@@ -2649,325 +2641,349 @@
 "symbol": "ABT",
 "name": "Abbott Laboratories",
 "sector": "Health Care",
-"last": 111.25,
+"last": 111.54,
 "prev_close": 106.98,
-"chg_live": 4.0,
-"chg5": 5.01,
-"relvol": 1.99,
+"chg_live": 4.26,
+"chg5": 5.18,
+"relvol": 1.74,
 "trend": "yukarı",
 "tv": "https://www.tradingview.com/symbols/ABT/"
-},
-{
-"symbol": "KODK",
-"name": "Eastman Kodak Company",
-"sector": "Hareketli",
-"last": 10.9,
-"prev_close": 10.88,
-"chg_live": 0.15,
-"chg5": -0.3,
-"relvol": 1.79,
-"trend": "yukarı",
-"tv": "https://www.tradingview.com/symbols/KODK/"
-},
-{
-"symbol": "REPL",
-"name": "Replimune Group",
-"sector": "Health Care",
-"last": 22.7,
-"prev_close": 23.94,
-"chg_live": -5.18,
-"chg5": -3.2,
-"relvol": 1.75,
-"trend": "yukarı",
-"tv": "https://www.tradingview.com/symbols/REPL/"
-},
-{
-"symbol": "TENB",
-"name": "Tenable Holdings, Inc.",
-"sector": "Hareketli",
-"last": 62.6,
-"prev_close": 59.51,
-"chg_live": 5.19,
-"chg5": 14.58,
-"relvol": 1.7,
-"trend": "yukarı",
-"tv": "https://www.tradingview.com/symbols/TENB/"
-},
-{
-"symbol": "NET",
-"name": "NET",
-"sector": "Information Technology",
-"last": 416.76,
-"prev_close": 397.54,
-"chg_live": 4.83,
-"chg5": 7.25,
-"relvol": 1.67,
-"trend": "yukarı",
-"tv": "https://www.tradingview.com/symbols/NET/"
 },
 {
 "symbol": "SPCX",
 "name": "SpaceX",
 "sector": "Industrials",
-"last": 150.37,
+"last": 150.71,
 "prev_close": 154.5,
-"chg_live": -2.68,
-"chg5": 0.03,
-"relvol": 1.65,
+"chg_live": -2.45,
+"chg5": 0.27,
+"relvol": 1.5,
 "trend": "yukarı",
 "tv": "https://www.tradingview.com/symbols/SPCX/"
+},
+{
+"symbol": "NET",
+"name": "NET",
+"sector": "Information Technology",
+"last": 416.95,
+"prev_close": 397.54,
+"chg_live": 4.88,
+"chg5": 7.34,
+"relvol": 1.47,
+"trend": "yukarı",
+"tv": "https://www.tradingview.com/symbols/NET/"
+},
+{
+"symbol": "TENB",
+"name": "Tenable Holdings, Inc.",
+"sector": "Hareketli",
+"last": 62.57,
+"prev_close": 59.51,
+"chg_live": 5.14,
+"chg5": 14.61,
+"relvol": 1.47,
+"trend": "yukarı",
+"tv": "https://www.tradingview.com/symbols/TENB/"
+},
+{
+"symbol": "REPL",
+"name": "Replimune Group",
+"sector": "Health Care",
+"last": 22.77,
+"prev_close": 23.94,
+"chg_live": -4.87,
+"chg5": -2.86,
+"relvol": 1.44,
+"trend": "yukarı",
+"tv": "https://www.tradingview.com/symbols/REPL/"
 },
 {
 "symbol": "SPY",
 "name": "SPY",
 "sector": "ETF",
-"last": 729.71,
+"last": 730.3,
 "prev_close": 736.27,
-"chg_live": -0.89,
-"chg5": 0.13,
-"relvol": 1.61,
+"chg_live": -0.81,
+"chg5": 0.22,
+"relvol": 1.44,
 "trend": "yukarı",
 "tv": "https://www.tradingview.com/symbols/SPY/"
-},
-{
-"symbol": "BDX",
-"name": "Becton Dickinson",
-"sector": "Health Care",
-"last": 214.01,
-"prev_close": 214.39,
-"chg_live": -0.18,
-"chg5": 2.59,
-"relvol": 1.57,
-"trend": "yukarı",
-"tv": "https://www.tradingview.com/symbols/BDX/"
-},
-{
-"symbol": "EIX",
-"name": "Edison International",
-"sector": "Utilities",
-"last": 64.01,
-"prev_close": 64.92,
-"chg_live": -1.4,
-"chg5": -0.12,
-"relvol": 1.57,
-"trend": "yukarı",
-"tv": "https://www.tradingview.com/symbols/EIX/"
-},
-{
-"symbol": "RMD",
-"name": "ResMed",
-"sector": "Health Care",
-"last": 237.93,
-"prev_close": 239.62,
-"chg_live": -0.71,
-"chg5": -0.4,
-"relvol": 1.57,
-"trend": "yukarı",
-"tv": "https://www.tradingview.com/symbols/RMD/"
 },
 {
 "symbol": "CRWD",
 "name": "CrowdStrike",
 "sector": "Information Technology",
-"last": 273.35,
+"last": 272.79,
 "prev_close": 263.13,
-"chg_live": 3.88,
-"chg5": 7.78,
-"relvol": 1.56,
+"chg_live": 3.67,
+"chg5": 7.56,
+"relvol": 1.41,
 "trend": "yukarı",
 "tv": "https://www.tradingview.com/symbols/CRWD/"
-},
-{
-"symbol": "JBS",
-"name": "JBS N.V.",
-"sector": "Hareketli",
-"last": 14.22,
-"prev_close": 13.65,
-"chg_live": 4.14,
-"chg5": 4.64,
-"relvol": 1.51,
-"trend": "yukarı",
-"tv": "https://www.tradingview.com/symbols/JBS/"
 },
 {
 "symbol": "NTSK",
 "name": "Netskope, Inc.",
 "sector": "Hareketli",
-"last": 44.83,
+"last": 44.82,
 "prev_close": 41.49,
-"chg_live": 8.06,
-"chg5": 15.48,
-"relvol": 1.49,
+"chg_live": 8.03,
+"chg5": 15.33,
+"relvol": 1.35,
 "trend": "yukarı",
 "tv": "https://www.tradingview.com/symbols/NTSK/"
-},
-{
-"symbol": "V",
-"name": "Visa Inc.",
-"sector": "Financials",
-"last": 443.01,
-"prev_close": 446.89,
-"chg_live": -0.87,
-"chg5": 0.98,
-"relvol": 1.48,
-"trend": "yukarı",
-"tv": "https://www.tradingview.com/symbols/V/"
-},
-{
-"symbol": "ZS",
-"name": "ZS",
-"sector": "Information Technology",
-"last": 305.79,
-"prev_close": 293.71,
-"chg_live": 4.11,
-"chg5": 8.17,
-"relvol": 1.45,
-"trend": "yukarı",
-"tv": "https://www.tradingview.com/symbols/ZS/"
 },
 {
 "symbol": "PANW",
 "name": "Palo Alto Networks",
 "sector": "Information Technology",
-"last": 523.46,
+"last": 522.47,
 "prev_close": 507.71,
-"chg_live": 3.1,
-"chg5": 6.2,
-"relvol": 1.44,
+"chg_live": 2.91,
+"chg5": 6.05,
+"relvol": 1.32,
 "trend": "yukarı",
 "tv": "https://www.tradingview.com/symbols/PANW/"
 },
 {
-"symbol": "MAA",
-"name": "Mid-America Apartment Communities",
-"sector": "Real Estate",
-"last": 120.05,
-"prev_close": 121.98,
-"chg_live": -1.58,
-"chg5": 0.29,
-"relvol": 1.4,
+"symbol": "RMD",
+"name": "ResMed",
+"sector": "Health Care",
+"last": 238.1,
+"prev_close": 239.62,
+"chg_live": -0.63,
+"chg5": -0.23,
+"relvol": 1.31,
 "trend": "yukarı",
-"tv": "https://www.tradingview.com/symbols/MAA/"
+"tv": "https://www.tradingview.com/symbols/RMD/"
 },
 {
-"symbol": "XLC",
-"name": "XLC",
-"sector": "ETF",
-"last": 114.5,
-"prev_close": 116.02,
-"chg_live": -1.31,
-"chg5": -1.48,
-"relvol": 1.4,
+"symbol": "V",
+"name": "Visa Inc.",
+"sector": "Financials",
+"last": 443.31,
+"prev_close": 446.89,
+"chg_live": -0.8,
+"chg5": 1.03,
+"relvol": 1.31,
 "trend": "yukarı",
-"tv": "https://www.tradingview.com/symbols/XLC/"
+"tv": "https://www.tradingview.com/symbols/V/"
+},
+{
+"symbol": "JBS",
+"name": "JBS N.V.",
+"sector": "Hareketli",
+"last": 14.24,
+"prev_close": 13.65,
+"chg_live": 4.36,
+"chg5": 4.93,
+"relvol": 1.3,
+"trend": "yukarı",
+"tv": "https://www.tradingview.com/symbols/JBS/"
 },
 {
 "symbol": "AGLT",
 "name": "Agility Robotics, Inc.",
 "sector": "Hareketli",
-"last": 13.36,
+"last": 13.33,
 "prev_close": 14.71,
-"chg_live": -9.18,
-"chg5": -15.52,
-"relvol": 1.37,
+"chg_live": -9.38,
+"chg5": -15.55,
+"relvol": 1.28,
 "trend": "yukarı",
 "tv": "https://www.tradingview.com/symbols/AGLT/"
 },
 {
-"symbol": "AKAM",
-"name": "Akamai Technologies",
-"sector": "Information Technology",
-"last": 125.17,
-"prev_close": 122.0,
-"chg_live": 2.6,
-"chg5": 5.52,
-"relvol": 1.36,
+"symbol": "BDX",
+"name": "Becton Dickinson",
+"sector": "Health Care",
+"last": 213.85,
+"prev_close": 214.39,
+"chg_live": -0.25,
+"chg5": 2.56,
+"relvol": 1.28,
 "trend": "yukarı",
-"tv": "https://www.tradingview.com/symbols/AKAM/"
+"tv": "https://www.tradingview.com/symbols/BDX/"
+},
+{
+"symbol": "ZS",
+"name": "ZS",
+"sector": "Information Technology",
+"last": 305.25,
+"prev_close": 293.71,
+"chg_live": 3.93,
+"chg5": 7.87,
+"relvol": 1.28,
+"trend": "yukarı",
+"tv": "https://www.tradingview.com/symbols/ZS/"
 },
 {
 "symbol": "IWM",
 "name": "IWM",
 "sector": "ETF",
-"last": 262.35,
+"last": 262.45,
 "prev_close": 266.58,
-"chg_live": -1.59,
-"chg5": -1.22,
-"relvol": 1.36,
+"chg_live": -1.55,
+"chg5": -1.17,
+"relvol": 1.25,
 "trend": "yukarı",
 "tv": "https://www.tradingview.com/symbols/IWM/"
 },
 {
-"symbol": "DHR",
-"name": "Danaher Corporation",
-"sector": "Health Care",
-"last": 236.79,
-"prev_close": 239.68,
-"chg_live": -1.21,
-"chg5": -0.28,
-"relvol": 1.33,
+"symbol": "EIX",
+"name": "Edison International",
+"sector": "Utilities",
+"last": 64.22,
+"prev_close": 64.92,
+"chg_live": -1.08,
+"chg5": 0.25,
+"relvol": 1.24,
 "trend": "yukarı",
-"tv": "https://www.tradingview.com/symbols/DHR/"
+"tv": "https://www.tradingview.com/symbols/EIX/"
+},
+{
+"symbol": "XLC",
+"name": "XLC",
+"sector": "ETF",
+"last": 114.56,
+"prev_close": 116.02,
+"chg_live": -1.26,
+"chg5": -1.46,
+"relvol": 1.23,
+"trend": "yukarı",
+"tv": "https://www.tradingview.com/symbols/XLC/"
 },
 {
 "symbol": "DAL",
 "name": "Delta Air Lines",
 "sector": "Industrials",
-"last": 84.96,
+"last": 85.0,
 "prev_close": 83.14,
-"chg_live": 2.19,
-"chg5": 3.24,
-"relvol": 1.31,
+"chg_live": 2.23,
+"chg5": 3.34,
+"relvol": 1.2,
 "trend": "yukarı",
 "tv": "https://www.tradingview.com/symbols/DAL/"
-},
-{
-"symbol": "FTNT",
-"name": "Fortinet",
-"sector": "Information Technology",
-"last": 214.34,
-"prev_close": 208.01,
-"chg_live": 3.04,
-"chg5": 8.92,
-"relvol": 1.31,
-"trend": "yukarı",
-"tv": "https://www.tradingview.com/symbols/FTNT/"
-},
-{
-"symbol": "CHKP",
-"name": "Check Point Software Technologi",
-"sector": "Hareketli",
-"last": 195.6,
-"prev_close": 189.71,
-"chg_live": 3.1,
-"chg5": 9.34,
-"relvol": 1.29,
-"trend": "yukarı",
-"tv": "https://www.tradingview.com/symbols/CHKP/"
 },
 {
 "symbol": "PLTR",
 "name": "Palantir Technologies",
 "sector": "Information Technology",
-"last": 212.74,
+"last": 212.68,
 "prev_close": 208.53,
-"chg_live": 2.02,
-"chg5": 3.37,
-"relvol": 1.29,
+"chg_live": 1.99,
+"chg5": 3.38,
+"relvol": 1.2,
 "trend": "yukarı",
 "tv": "https://www.tradingview.com/symbols/PLTR/"
 },
 {
-"symbol": "MO",
-"name": "Altria",
-"sector": "Consumer Staples",
-"last": 77.32,
-"prev_close": 77.78,
-"chg_live": -0.58,
-"chg5": 1.2,
-"relvol": 1.27,
+"symbol": "AKAM",
+"name": "Akamai Technologies",
+"sector": "Information Technology",
+"last": 125.27,
+"prev_close": 122.0,
+"chg_live": 2.68,
+"chg5": 5.64,
+"relvol": 1.17,
 "trend": "yukarı",
-"tv": "https://www.tradingview.com/symbols/MO/"
+"tv": "https://www.tradingview.com/symbols/AKAM/"
+},
+{
+"symbol": "FTNT",
+"name": "Fortinet",
+"sector": "Information Technology",
+"last": 214.21,
+"prev_close": 208.01,
+"chg_live": 2.98,
+"chg5": 8.93,
+"relvol": 1.15,
+"trend": "yukarı",
+"tv": "https://www.tradingview.com/symbols/FTNT/"
+},
+{
+"symbol": "DHR",
+"name": "Danaher Corporation",
+"sector": "Health Care",
+"last": 237.25,
+"prev_close": 239.68,
+"chg_live": -1.01,
+"chg5": -0.09,
+"relvol": 1.1,
+"trend": "yukarı",
+"tv": "https://www.tradingview.com/symbols/DHR/"
+},
+{
+"symbol": "CHKP",
+"name": "Check Point Software Technologi",
+"sector": "Hareketli",
+"last": 195.64,
+"prev_close": 189.71,
+"chg_live": 3.13,
+"chg5": 9.36,
+"relvol": 1.09,
+"trend": "yukarı",
+"tv": "https://www.tradingview.com/symbols/CHKP/"
+},
+{
+"symbol": "MAA",
+"name": "Mid-America Apartment Communities",
+"sector": "Real Estate",
+"last": 120.26,
+"prev_close": 121.98,
+"chg_live": -1.41,
+"chg5": 0.51,
+"relvol": 1.09,
+"trend": "yukarı",
+"tv": "https://www.tradingview.com/symbols/MAA/"
+},
+{
+"symbol": "VST",
+"name": "Vistra Corp.",
+"sector": "Utilities",
+"last": 142.85,
+"prev_close": 146.81,
+"chg_live": -2.69,
+"chg5": -3.59,
+"relvol": 1.08,
+"trend": "yukarı",
+"tv": "https://www.tradingview.com/symbols/VST/"
+},
+{
+"symbol": "PLAY",
+"name": "Dave & Buster's Entertainment, ",
+"sector": "Hareketli",
+"last": 10.72,
+"prev_close": 9.95,
+"chg_live": 7.69,
+"chg5": 33.5,
+"relvol": 1.07,
+"trend": "yukarı",
+"tv": "https://www.tradingview.com/symbols/PLAY/"
+},
+{
+"symbol": "RBLX",
+"name": "RBLX",
+"sector": "Communication Services",
+"last": 79.04,
+"prev_close": 78.98,
+"chg_live": 0.08,
+"chg5": 4.81,
+"relvol": 1.07,
+"trend": "yukarı",
+"tv": "https://www.tradingview.com/symbols/RBLX/"
+},
+{
+"symbol": "AMZN",
+"name": "Amazon",
+"sector": "Consumer Discretionary",
+"last": 271.83,
+"prev_close": 273.99,
+"chg_live": -0.79,
+"chg5": -0.36,
+"relvol": 1.06,
+"trend": "yukarı",
+"tv": "https://www.tradingview.com/symbols/AMZN/"
 },
 {
 "symbol": "CARS",
@@ -2977,57 +2993,93 @@
 "prev_close": 17.08,
 "chg_live": -0.44,
 "chg5": 0.44,
-"relvol": 1.26,
+"relvol": 1.06,
 "trend": "yukarı",
 "tv": "https://www.tradingview.com/symbols/CARS/"
+},
+{
+"symbol": "MO",
+"name": "Altria",
+"sector": "Consumer Staples",
+"last": 77.31,
+"prev_close": 77.78,
+"chg_live": -0.6,
+"chg5": 1.2,
+"relvol": 1.06,
+"trend": "yukarı",
+"tv": "https://www.tradingview.com/symbols/MO/"
 },
 {
 "symbol": "NRG",
 "name": "NRG Energy",
 "sector": "Utilities",
-"last": 106.74,
+"last": 106.95,
 "prev_close": 107.61,
-"chg_live": -0.81,
-"chg5": -1.08,
-"relvol": 1.26,
+"chg_live": -0.61,
+"chg5": -0.83,
+"relvol": 1.05,
 "trend": "yukarı",
 "tv": "https://www.tradingview.com/symbols/NRG/"
-},
-{
-"symbol": "VST",
-"name": "Vistra Corp.",
-"sector": "Utilities",
-"last": 142.7,
-"prev_close": 146.81,
-"chg_live": -2.8,
-"chg5": -3.77,
-"relvol": 1.24,
-"trend": "yukarı",
-"tv": "https://www.tradingview.com/symbols/VST/"
-},
-{
-"symbol": "AON",
-"name": "Aon plc",
-"sector": "Financials",
-"last": 326.43,
-"prev_close": 331.05,
-"chg_live": -1.4,
-"chg5": 1.01,
-"relvol": 1.21,
-"trend": "yukarı",
-"tv": "https://www.tradingview.com/symbols/AON/"
 },
 {
 "symbol": "HPQ",
 "name": "HP Inc.",
 "sector": "Information Technology",
-"last": 31.86,
+"last": 31.97,
 "prev_close": 32.68,
-"chg_live": -2.49,
-"chg5": 0.31,
-"relvol": 1.21,
+"chg_live": -2.19,
+"chg5": 0.52,
+"relvol": 1.04,
 "trend": "yukarı",
 "tv": "https://www.tradingview.com/symbols/HPQ/"
+},
+{
+"symbol": "AON",
+"name": "Aon plc",
+"sector": "Financials",
+"last": 326.53,
+"prev_close": 331.05,
+"chg_live": -1.37,
+"chg5": 1.06,
+"relvol": 1.02,
+"trend": "yukarı",
+"tv": "https://www.tradingview.com/symbols/AON/"
+},
+{
+"symbol": "CLF",
+"name": "Cleveland-Cliffs Inc.",
+"sector": "Hareketli",
+"last": 13.63,
+"prev_close": 13.81,
+"chg_live": -1.3,
+"chg5": 5.61,
+"relvol": 1.0,
+"trend": "yukarı",
+"tv": "https://www.tradingview.com/symbols/CLF/"
+},
+{
+"symbol": "SAIL",
+"name": "SailPoint, Inc.",
+"sector": "Hareketli",
+"last": 29.47,
+"prev_close": 28.22,
+"chg_live": 4.43,
+"chg5": 6.8,
+"relvol": 0.99,
+"trend": "yukarı",
+"tv": "https://www.tradingview.com/symbols/SAIL/"
+},
+{
+"symbol": "TSN",
+"name": "Tyson Foods",
+"sector": "Consumer Staples",
+"last": 63.96,
+"prev_close": 64.55,
+"chg_live": -0.91,
+"chg5": 2.77,
+"relvol": 0.99,
+"trend": "yukarı",
+"tv": "https://www.tradingview.com/symbols/TSN/"
 },
 {
 "symbol": "ULCC",
@@ -3035,179 +3087,107 @@
 "sector": "Hareketli",
 "last": 8.68,
 "prev_close": 8.11,
-"chg_live": 7.03,
-"chg5": 7.62,
-"relvol": 1.21,
+"chg_live": 6.97,
+"chg5": 7.37,
+"relvol": 0.99,
 "trend": "yukarı",
 "tv": "https://www.tradingview.com/symbols/ULCC/"
-},
-{
-"symbol": "PLAY",
-"name": "Dave & Buster's Entertainment, ",
-"sector": "Hareketli",
-"last": 10.76,
-"prev_close": 9.95,
-"chg_live": 8.09,
-"chg5": 34.19,
-"relvol": 1.2,
-"trend": "yukarı",
-"tv": "https://www.tradingview.com/symbols/PLAY/"
-},
-{
-"symbol": "TSN",
-"name": "Tyson Foods",
-"sector": "Consumer Staples",
-"last": 64.05,
-"prev_close": 64.55,
-"chg_live": -0.77,
-"chg5": 2.89,
-"relvol": 1.2,
-"trend": "yukarı",
-"tv": "https://www.tradingview.com/symbols/TSN/"
-},
-{
-"symbol": "AMZN",
-"name": "Amazon",
-"sector": "Consumer Discretionary",
-"last": 271.36,
-"prev_close": 273.99,
-"chg_live": -0.96,
-"chg5": -0.54,
-"relvol": 1.17,
-"trend": "yukarı",
-"tv": "https://www.tradingview.com/symbols/AMZN/"
-},
-{
-"symbol": "SAIL",
-"name": "SailPoint, Inc.",
-"sector": "Hareketli",
-"last": 29.53,
-"prev_close": 28.22,
-"chg_live": 4.66,
-"chg5": 6.87,
-"relvol": 1.14,
-"trend": "yukarı",
-"tv": "https://www.tradingview.com/symbols/SAIL/"
-},
-{
-"symbol": "PEG",
-"name": "Public Service Enterprise Group",
-"sector": "Utilities",
-"last": 74.29,
-"prev_close": 75.42,
-"chg_live": -1.5,
-"chg5": -0.03,
-"relvol": 1.12,
-"trend": "yukarı",
-"tv": "https://www.tradingview.com/symbols/PEG/"
-},
-{
-"symbol": "TRGP",
-"name": "Targa Resources",
-"sector": "Energy",
-"last": 317.74,
-"prev_close": 320.14,
-"chg_live": -0.75,
-"chg5": 1.69,
-"relvol": 1.12,
-"trend": "yukarı",
-"tv": "https://www.tradingview.com/symbols/TRGP/"
-},
-{
-"symbol": "CLF",
-"name": "Cleveland-Cliffs Inc.",
-"sector": "Hareketli",
-"last": 13.56,
-"prev_close": 13.81,
-"chg_live": -1.77,
-"chg5": 4.95,
-"relvol": 1.1,
-"trend": "yukarı",
-"tv": "https://www.tradingview.com/symbols/CLF/"
-},
-{
-"symbol": "EXR",
-"name": "Extra Space Storage",
-"sector": "Real Estate",
-"last": 157.14,
-"prev_close": 158.98,
-"chg_live": -1.16,
-"chg5": 0.51,
-"relvol": 1.06,
-"trend": "yukarı",
-"tv": "https://www.tradingview.com/symbols/EXR/"
 },
 {
 "symbol": "NCLH",
 "name": "Norwegian Cruise Line Holdings",
 "sector": "Consumer Discretionary",
-"last": 17.94,
+"last": 18.02,
 "prev_close": 17.61,
-"chg_live": 1.9,
-"chg5": -2.39,
-"relvol": 1.06,
+"chg_live": 2.36,
+"chg5": -2.02,
+"relvol": 0.96,
 "trend": "yukarı",
 "tv": "https://www.tradingview.com/symbols/NCLH/"
 },
 {
-"symbol": "TPR",
-"name": "Tapestry, Inc.",
-"sector": "Consumer Discretionary",
-"last": 132.23,
-"prev_close": 133.83,
-"chg_live": -1.2,
-"chg5": 7.97,
-"relvol": 1.05,
+"symbol": "TRGP",
+"name": "Targa Resources",
+"sector": "Energy",
+"last": 318.35,
+"prev_close": 320.14,
+"chg_live": -0.56,
+"chg5": 1.96,
+"relvol": 0.95,
 "trend": "yukarı",
-"tv": "https://www.tradingview.com/symbols/TPR/"
+"tv": "https://www.tradingview.com/symbols/TRGP/"
+},
+{
+"symbol": "PEG",
+"name": "Public Service Enterprise Group",
+"sector": "Utilities",
+"last": 74.36,
+"prev_close": 75.42,
+"chg_live": -1.41,
+"chg5": 0.1,
+"relvol": 0.94,
+"trend": "yukarı",
+"tv": "https://www.tradingview.com/symbols/PEG/"
+},
+{
+"symbol": "TSLA",
+"name": "Tesla, Inc.",
+"sector": "Consumer Discretionary",
+"last": 386.49,
+"prev_close": 384.24,
+"chg_live": 0.59,
+"chg5": -1.47,
+"relvol": 0.94,
+"trend": "yukarı",
+"tv": "https://www.tradingview.com/symbols/TSLA/"
 },
 {
 "symbol": "ABBV",
 "name": "AbbVie",
 "sector": "Health Care",
-"last": 292.27,
+"last": 292.54,
 "prev_close": 295.04,
-"chg_live": -0.94,
-"chg5": 1.42,
-"relvol": 1.04,
+"chg_live": -0.85,
+"chg5": 1.48,
+"relvol": 0.91,
 "trend": "yukarı",
 "tv": "https://www.tradingview.com/symbols/ABBV/"
 },
 {
-"symbol": "VMC",
-"name": "Vulcan Materials Company",
-"sector": "Materials",
-"last": 283.42,
-"prev_close": 287.69,
-"chg_live": -1.48,
-"chg5": 1.79,
-"relvol": 1.04,
+"symbol": "TPR",
+"name": "Tapestry, Inc.",
+"sector": "Consumer Discretionary",
+"last": 132.38,
+"prev_close": 133.83,
+"chg_live": -1.08,
+"chg5": 8.1,
+"relvol": 0.9,
 "trend": "yukarı",
-"tv": "https://www.tradingview.com/symbols/VMC/"
+"tv": "https://www.tradingview.com/symbols/TPR/"
 },
 {
-"symbol": "ROL",
-"name": "Rollins, Inc.",
-"sector": "Industrials",
-"last": 38.79,
-"prev_close": 39.03,
-"chg_live": -0.6,
-"chg5": 2.29,
-"relvol": 1.03,
+"symbol": "WOLF",
+"name": "Wolfspeed, Inc.",
+"sector": "Hareketli",
+"last": 27.39,
+"prev_close": 25.91,
+"chg_live": 5.69,
+"chg5": 1.56,
+"relvol": 0.9,
 "trend": "yukarı",
-"tv": "https://www.tradingview.com/symbols/ROL/"
+"tv": "https://www.tradingview.com/symbols/WOLF/"
 },
 {
-"symbol": "MA",
-"name": "Mastercard",
-"sector": "Financials",
-"last": 676.39,
-"prev_close": 683.18,
-"chg_live": -0.99,
-"chg5": 0.96,
-"relvol": 1.02,
+"symbol": "CCL",
+"name": "Carnival Corporation",
+"sector": "Consumer Discretionary",
+"last": 30.25,
+"prev_close": 29.85,
+"chg_live": 1.32,
+"chg5": -0.95,
+"relvol": 0.88,
 "trend": "yukarı",
-"tv": "https://www.tradingview.com/symbols/MA/"
+"tv": "https://www.tradingview.com/symbols/CCL/"
 }
 ],
 "gainers": [
@@ -3215,11 +3195,11 @@
 "symbol": "AVPT",
 "name": "AvePoint, Inc.",
 "sector": "Hareketli",
-"last": 21.94,
+"last": 21.97,
 "prev_close": 19.42,
-"chg_live": 12.98,
-"chg5": 14.61,
-"relvol": 5.69,
+"chg_live": 13.13,
+"chg5": 14.67,
+"relvol": 4.85,
 "trend": "yukarı",
 "tv": "https://www.tradingview.com/symbols/AVPT/"
 },
@@ -3229,9 +3209,9 @@
 "sector": "Hareketli",
 "last": 14.43,
 "prev_close": 12.95,
-"chg_live": 11.45,
+"chg_live": 11.39,
 "chg5": 10.28,
-"relvol": 3.81,
+"relvol": 3.52,
 "trend": "yukarı",
 "tv": "https://www.tradingview.com/symbols/BB/"
 },
@@ -3239,23 +3219,35 @@
 "symbol": "RBRK",
 "name": "Rubrik, Inc.",
 "sector": "Hareketli",
-"last": 164.29,
+"last": 163.87,
 "prev_close": 149.42,
-"chg_live": 9.95,
-"chg5": 17.03,
-"relvol": 2.8,
+"chg_live": 9.67,
+"chg5": 16.79,
+"relvol": 2.42,
 "trend": "yukarı",
 "tv": "https://www.tradingview.com/symbols/RBRK/"
+},
+{
+"symbol": "NTSK",
+"name": "Netskope, Inc.",
+"sector": "Hareketli",
+"last": 44.82,
+"prev_close": 41.49,
+"chg_live": 8.03,
+"chg5": 15.33,
+"relvol": 1.35,
+"trend": "yukarı",
+"tv": "https://www.tradingview.com/symbols/NTSK/"
 },
 {
 "symbol": "S",
 "name": "S",
 "sector": "Information Technology",
-"last": 39.61,
+"last": 39.5,
 "prev_close": 36.58,
-"chg_live": 8.28,
-"chg5": 16.55,
-"relvol": 7.15,
+"chg_live": 7.98,
+"chg5": 16.2,
+"relvol": 6.32,
 "trend": "yukarı",
 "tv": "https://www.tradingview.com/symbols/S/"
 },
@@ -3263,25 +3255,13 @@
 "symbol": "PLAY",
 "name": "Dave & Buster's Entertainment, ",
 "sector": "Hareketli",
-"last": 10.76,
+"last": 10.72,
 "prev_close": 9.95,
-"chg_live": 8.09,
-"chg5": 34.19,
-"relvol": 1.2,
+"chg_live": 7.69,
+"chg5": 33.5,
+"relvol": 1.07,
 "trend": "yukarı",
 "tv": "https://www.tradingview.com/symbols/PLAY/"
-},
-{
-"symbol": "NTSK",
-"name": "Netskope, Inc.",
-"sector": "Hareketli",
-"last": 44.83,
-"prev_close": 41.49,
-"chg_live": 8.06,
-"chg5": 15.48,
-"relvol": 1.49,
-"trend": "yukarı",
-"tv": "https://www.tradingview.com/symbols/NTSK/"
 },
 {
 "symbol": "ULCC",
@@ -3289,9 +3269,9 @@
 "sector": "Hareketli",
 "last": 8.68,
 "prev_close": 8.11,
-"chg_live": 7.03,
-"chg5": 7.62,
-"relvol": 1.21,
+"chg_live": 6.97,
+"chg5": 7.37,
+"relvol": 0.99,
 "trend": "yukarı",
 "tv": "https://www.tradingview.com/symbols/ULCC/"
 },
@@ -3301,9 +3281,9 @@
 "sector": "Hareketli",
 "last": 27.39,
 "prev_close": 25.91,
-"chg_live": 5.71,
-"chg5": 1.69,
-"relvol": 0.98,
+"chg_live": 5.69,
+"chg5": 1.56,
+"relvol": 0.9,
 "trend": "yukarı",
 "tv": "https://www.tradingview.com/symbols/WOLF/"
 },
@@ -3311,32 +3291,29 @@
 "symbol": "TENB",
 "name": "Tenable Holdings, Inc.",
 "sector": "Hareketli",
-"last": 62.6,
+"last": 62.57,
 "prev_close": 59.51,
-"chg_live": 5.19,
-"chg5": 14.58,
-"relvol": 1.7,
+"chg_live": 5.14,
+"chg5": 14.61,
+"relvol": 1.47,
 "trend": "yukarı",
 "tv": "https://www.tradingview.com/symbols/TENB/"
 },
 {
-"symbol": "OKTA",
-"name": "Okta, Inc.",
+"symbol": "NET",
+"name": "NET",
 "sector": "Information Technology",
-"last": 254.46,
-"prev_close": 242.5,
-"chg_live": 4.93,
-"chg5": 12.56,
-"relvol": 2.72,
+"last": 416.95,
+"prev_close": 397.54,
+"chg_live": 4.88,
+"chg5": 7.34,
+"relvol": 1.47,
 "trend": "yukarı",
-"tv": "https://www.tradingview.com/symbols/OKTA/"
+"tv": "https://www.tradingview.com/symbols/NET/"
 }
 ],
 "paper_log": [
-"RSI(2) kapanışta · CVNA: Piyasa fiyatından alındı 77.88 · stop 68.54 · hedef 97.34 · kural dışı: shield",
-"IBS dönüşü (kapanışta) · DG: Piyasa fiyatından alındı 142.36 · stop 133.82 · hedef 177.93 · kural dışı: shield",
-"RSI(2) kapanışta · EW: Piyasa fiyatından alındı 104.3 · stop 91.79 · hedef 130.36 · kural dışı: shield",
-"RSI(2) kapanışta · META: Piyasa fiyatından alındı 703.77 · stop 619.36 · hedef 879.62 · kural dışı: shield"
+"Garanti saati geçti ama sert kuralları geçen aday yok: hak boş kaldı."
 ],
 "config": {
 "start_equity": 10000,
@@ -3786,22 +3763,31 @@
 "rsi2": [],
 "ibs": [
 {
-"symbol": "DG",
-"entry": 142.29,
-"stop": 133.75,
-"target": 177.86,
-"horizon": "swing",
-"blocked": [],
-"score": -0.0
-},
-{
-"symbol": "ABBV",
-"entry": 292.27,
-"stop": 274.73,
-"target": 365.33,
+"symbol": "TSN",
+"entry": 63.96,
+"stop": 60.12,
+"target": 79.95,
 "horizon": "swing",
 "blocked": [],
 "score": -0.007
+},
+{
+"symbol": "CHTR",
+"entry": 179.9,
+"stop": 169.11,
+"target": 224.87,
+"horizon": "swing",
+"blocked": [],
+"score": -0.019
+},
+{
+"symbol": "AMT",
+"entry": 197.17,
+"stop": 185.34,
+"target": 246.46,
+"horizon": "swing",
+"blocked": [],
+"score": -0.022
 },
 {
 "symbol": "RKT",
@@ -3810,45 +3796,36 @@
 "target": 18.29,
 "horizon": "swing",
 "blocked": [],
-"score": -0.008
+"score": -0.023
 },
 {
-"symbol": "AMT",
-"entry": 197.38,
-"stop": 185.54,
-"target": 246.73,
+"symbol": "KODK",
+"entry": 10.87,
+"stop": 10.22,
+"target": 13.59,
 "horizon": "swing",
 "blocked": [],
-"score": -0.025
-},
-{
-"symbol": "DLTR",
-"entry": 149.42,
-"stop": 140.45,
-"target": 186.77,
-"horizon": "swing",
-"blocked": [],
-"score": -0.028
+"score": -0.026
 }
 ],
 "rsi2c": [
 {
 "symbol": "CVNA",
-"entry": 77.82,
-"stop": 68.48,
-"target": 97.28,
+"entry": 77.97,
+"stop": 68.61,
+"target": 97.46,
 "horizon": "swing",
 "blocked": [],
-"score": -3.079
+"score": -3.284
 },
 {
 "symbol": "EW",
-"entry": 104.25,
-"stop": 91.74,
-"target": 130.31,
+"entry": 104.32,
+"stop": 91.8,
+"target": 130.4,
 "horizon": "swing",
 "blocked": [],
-"score": -3.597
+"score": -3.796
 },
 {
 "symbol": "RKT",
@@ -3861,21 +3838,21 @@
 },
 {
 "symbol": "META",
-"entry": 703.42,
-"stop": 619.01,
-"target": 879.27,
+"entry": 704.84,
+"stop": 620.25,
+"target": 881.04,
 "horizon": "swing",
 "blocked": [],
-"score": -5.852
+"score": -6.193
 },
 {
-"symbol": "BAX",
-"entry": 25.7,
-"stop": 22.62,
-"target": 32.13,
+"symbol": "CHWY",
+"entry": 25.85,
+"stop": 22.75,
+"target": 32.31,
 "horizon": "swing",
 "blocked": [],
-"score": -6.562
+"score": -6.852
 }
 ],
 "bnfc": [],
