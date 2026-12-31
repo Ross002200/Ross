@@ -142,21 +142,34 @@
 "fee": 1.5
 },
 "day": {
-"state": "işlemde",
+"state": "bitti",
 "gate": "kapalı",
 "gate_why": "SPY 50 günlük ortalamanın altında",
-"active": "YOU",
+"active": null,
 "stops": 0,
-"wins": 0,
-"trades": [],
-"net": 0.0,
-"fees": 0.0,
+"wins": 1,
+"trades": [
+{
+"symbol": "YOU",
+"status": "gün sonu",
+"entry": 58.13,
+"exit": 58.2,
+"pct": 0.12,
+"pnl": -2.58,
+"qty": 6,
+"opened": "22:12",
+"closed": "03:50"
+}
+],
+"net": -2.58,
+"fees": 3.0,
 "events": {
 "data": false,
 "fomc": false,
 "names": []
 },
-"opened_at_open": true
+"opened_at_open": true,
+"end_why": "seans kapandı"
 },
 "items": [
 {
@@ -221,8 +234,8 @@
 }
 ],
 "tv": "https://www.tradingview.com/symbols/YOU/",
-"status": "açık",
-"last": 58.27,
+"status": "gün sonu",
+"last": 58.2,
 "cond": {
 "open": 59.39,
 "vwap": 60.18,
@@ -245,7 +258,11 @@
 "pct": 1.17,
 "last_stop": false
 },
-"move_pct": 0.24
+"move_pct": 0.24,
+"exit": 58.2,
+"done_at": "03:50",
+"close_pct": 0.12,
+"pnl": -2.58
 },
 {
 "symbol": "CVNA",
@@ -306,23 +323,24 @@
 }
 ],
 "tv": "https://www.tradingview.com/symbols/CVNA/",
-"status": "sırada",
-"last": 77.97,
+"status": "kullanılmadı",
+"last": 78.07,
 "cond": {
 "open": 79.88,
-"vwap": 78.01,
-"px": 77.97,
+"vwap": 78.18,
+"px": 78.07,
 "ok": false,
 "need": [
-"fiyat VWAP'ın (78.01) altında",
+"fiyat VWAP'ın (78.18) altında",
 "fiyat açılışın (79.88) altında"
 ],
-"at": "23:51"
+"at": "03:50"
 }
 }
 ],
 "sent": [
-"night-2026-12-30T16:40:38Z"
+"night-2026-12-30T16:40:38Z",
+"eod"
 ],
 "market": {
 "regime": "düşüş",
@@ -331,7 +349,7 @@
 "SPY 50 günlük ortalamanın altında"
 ],
 "caution": [],
-"spy": -0.81,
+"spy": -0.9,
 "morning": "Gün ortası notu (~11:40 NY): Piyasa ekside: SPY -%0,6, QQQ -%0,5, IWM -%1,4; VIX 16,32. SPY 731,79 ile 50 günlük ortalamanın (~736,71) altında. Küçük hisseler en zayıf; 10 yıllık faiz ~%5,06. 14:00 NY'de Fed tutanakları var: oynaklık artabilir, piyasa ocakta artırıma ~%85 ihtimal veriyor. Chicago PMI 53,9 ile beklentinin (56) altında. Petrol stok artışıyla ~%2,5 düştü. Çipler zayıf (SMH -%1,2), siber güvenlik güçlü (CIBR +%4,0). Ciddi bozulma yok: 'dur' değil, seçici ol. Not: bu sabahki analiz dosyasının indirme süresi dolmuştu ve repoda bugünün listesi yoktu. Sabah kararları taşınamadı; dünkü kayıtlar, swing kaydı ve bugünün haberleri esas alındı.",
 "flag": "dikkat",
 "sectors": {
@@ -343,7 +361,7 @@
 "note": "Gün ortası: Bütün sektörler ekside, öne çıkan olumlu sektör yok. İletişim (XLC -%1,1; Alphabet baskısı) ve Kamu hizmetleri (XLU -%1,0; yüksek faiz) en zayıflar arasında. Teknoloji (XLK -%0,2) içinde ayrışma var: çipler zayıf, siber güvenlik güçlü. Enerji (XLE -%0,8) petrolle geriledi."
 }
 },
-"updated": "2026-12-30T20:52:13+00:00",
+"updated": "2026-12-31T00:51:00+00:00",
 "history": {
 "days": 20,
 "n": 5,
